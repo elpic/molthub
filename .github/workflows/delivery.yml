@@ -181,14 +181,14 @@ jobs:
           set -euo pipefail
           page="$RUNNER_TEMP/molthub-page.html"
           for _ in $(seq 1 120); do
-            if curl -fsSL "https://getmolthub.dev/?delivery=$GITHUB_RUN_ID" -o "$page"; then
+            if curl -fsSL "https://elpic.github.io/molthub/?delivery=$GITHUB_RUN_ID" -o "$page"; then
               if [ -z "$VERSION" ] || grep -q "$VERSION" "$page"; then
                 {
                   echo "### Delivered"
                   if [ -n "$VERSION" ]; then
-                    echo "https://getmolthub.dev/ shows $VERSION"
+                    echo "https://elpic.github.io/molthub/ shows $VERSION (canonical: https://getmolthub.dev/)"
                   else
-                    echo "https://getmolthub.dev/ is live"
+                    echo "https://elpic.github.io/molthub/ is live (canonical: https://getmolthub.dev/)"
                   fi
                 } >> "$GITHUB_STEP_SUMMARY"
                 exit 0
