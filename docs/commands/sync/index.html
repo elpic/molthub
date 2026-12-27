@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>molt sync: flush the offline queue</title>
-<meta name="description" content="molt reconciles unsynced fallback blocks automatically at session start. Use /molt/sync to force the merge when you do not want to wait.">
+<title>molthub sync: flush the offline queue</title>
+<meta name="description" content="molthub reconciles unsynced fallback blocks automatically at session start. Use /molthub/sync to force the merge when you do not want to wait.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/sync/">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/sync/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="molt sync: flush the offline queue">
-<meta property="og:description" content="molt reconciles unsynced fallback blocks automatically at session start. Use /molt/sync to force the merge when you do not want to wait.">
-<meta property="og:url" content="https://elpic.github.io/molt/docs/commands/sync/">
-<meta property="og:image" content="https://elpic.github.io/molt/og.png">
+<meta property="og:title" content="molthub sync: flush the offline queue">
+<meta property="og:description" content="molthub reconciles unsynced fallback blocks automatically at session start. Use /molthub/sync to force the merge when you do not want to wait.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/sync/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="molt sync: flush the offline queue">
-<meta name="twitter:description" content="molt reconciles unsynced fallback blocks automatically at session start. Use /molt/sync to force the merge when you do not want to wait.">
+<meta name="twitter:title" content="molthub sync: flush the offline queue">
+<meta name="twitter:description" content="molthub reconciles unsynced fallback blocks automatically at session start. Use /molthub/sync to force the merge when you do not want to wait.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -51,22 +52,26 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molt sync: flush the offline queue","description":"molt reconciles unsynced fallback blocks automatically at session start. Use /molt/sync to force the merge when you do not want to wait.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molt"},"mainEntityOfPage":"https://elpic.github.io/molt/docs/commands/sync/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub sync: flush the offline queue","description":"molthub reconciles unsynced fallback blocks automatically at session start. Use /molthub/sync to force the merge when you do not want to wait.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/sync/"}</script>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><a href="/molt/docs/commands/">commands</a>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../../">elpic</a><span>/</span><a href="../../../">molthub</a><span>/</span><a href="../../../docs/commands/">commands</a>
+  <nav><a href="../../../">Home</a><a href="../../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">command</p>
   <h1>sync</h1>
-  <p class="usage">/molt/sync</p>
+  <p class="usage">/molthub/sync</p>
   <p class="meta">Updated 2026-12-06 · reconciles</p>
-  <article><p>molt merges queued fallback changes at the start of the next session. <code>/molt/sync</code> forces that merge now.</p>
+  <article><p>molthub merges queued fallback changes at the start of the next session. <code>/molthub/sync</code> forces that merge now.</p>
 
 <h2>When a queue exists</h2>
-<p>When the gist is unreachable, molt writes a compact <code>molt:&lt;skill&gt;</code> block into harness memory and marks it <code>unsynced: true</code>. That block is a queue, not a second source of truth.</p>
+<p>When the gist is unreachable, molthub writes a compact <code>molthub:&lt;skill&gt;</code> block into harness memory and marks it <code>unsynced: true</code>. That block is a queue, not a second source of truth.</p>
 <ul>
 <li>You worked offline or without <code>gh</code> auth.</li>
 <li>A run changed a rule but could not reach GitHub.</li>
@@ -75,8 +80,8 @@
 
 <h2>What it does</h2>
 <ol>
-<li>Prunes files the store does not need: anything that is not <code>molt.md</code>, <code>rules-&lt;skill&gt;.yml</code>, <code>topic-*.md</code>, or <code>topics.yml</code> with topics behind it.</li>
-<li>Finds every <code>molt:&lt;skill&gt;</code> block marked <code>unsynced: true</code>.</li>
+<li>Prunes files the store does not need: anything that is not <code>molthub.md</code>, <code>rules-&lt;skill&gt;.yml</code>, <code>topic-*.md</code>, or <code>topics.yml</code> with topics behind it.</li>
+<li>Finds every <code>molthub:&lt;skill&gt;</code> block marked <code>unsynced: true</code>.</li>
 <li>Reads the matching gist file.</li>
 <li>Merges by rule id, keeping every evidence item.</li>
 <li>Writes the merged file and reads it back.</li>
@@ -84,11 +89,11 @@
 </ol>
 
 <h2>Usage</h2>
-<pre><code>/molt/sync</code></pre>
+<pre><code>/molthub/sync</code></pre>
 <p>It reports what pruned, what merged, what failed, and anything still queued. If GitHub is still unreachable, the queue stays intact and nothing is pruned.</p>
 
 <h2>Automatic path</h2>
-<p>The molt block in harness memory tells the agent to reconcile at session start, before it uses any rules. The installer also reports how many unsynced files it found. The command exists for the cases where you want the merge immediately.</p>
+<p>The molthub block in harness memory tells the agent to reconcile at session start, before it uses any rules. The installer also reports how many unsynced files it found. The command exists for the cases where you want the merge immediately.</p>
 
 <h2>Guardrails</h2>
 <ul>
@@ -97,9 +102,9 @@
 <li>If the read-back fails, the block stays unsynced.</li>
 <li>Do not create a local rules file as a workaround. That is the failure this command exists to prevent.</li>
 </ul></article>
-  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molt/sync</code>. Claude Code: <code>/molt:sync</code>. Install with <code>curl -fsSL https://elpic.github.io/molt/install.sh | bash</code>.</aside>
-  <p class="more"><a href="/molt/docs/commands/">All commands</a> · <a href="/molt/docs/">Guides</a> · <a href="/molt/">Home</a></p>
+  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molthub/sync</code>. Claude Code: <code>/molthub:sync</code>. Install with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>.</aside>
+  <p class="more"><a href="../../../docs/commands/">All commands</a> · <a href="../../../docs/">Guides</a> · <a href="../../../">Home</a></p>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../../">molthub</a><span>·</span><a href="../../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

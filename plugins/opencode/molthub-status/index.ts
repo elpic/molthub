@@ -5,6 +5,6 @@ import { Plugin } from "@opencode/plugin"
 // notice without a hook. This part exists so the directory is discovered as a
 // plugin and its `tui` part loads with it.
 export default Plugin.define({
-  id: "molt.status",
+  id: "molthub.status",
   setup() {},
 })

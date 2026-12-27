@@ -2,10 +2,10 @@
 # Run the behavior evals in evals/suites through promptfoo and OpenCode.
 #
 #   scripts/run-evals.sh                      # current working tree
-#   MOLT_PROMPT_REF=v0.7.0 scripts/run-evals.sh   # baseline prompt from a tag
-#   MOLT_EVAL_MODEL=openai/gpt-5 scripts/run-evals.sh
+#   MOLTHUB_PROMPT_REF=v0.7.0 scripts/run-evals.sh   # baseline prompt from a tag
+#   MOLTHUB_EVAL_MODEL=openai/gpt-5 scripts/run-evals.sh
 #   scripts/run-evals.sh --filter-pattern debugging
-#   scripts/run-evals.sh --local            # suites in ~/.molt-local/evals
+#   scripts/run-evals.sh --local            # suites in ~/.molthub-local/evals
 #
 # Requires Node (npx) and an OpenCode model that is signed in. Results land in
 # evals/results/ and a compact summary is appended to evals/history.jsonl.
@@ -15,12 +15,12 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VERSION="${PROMPTFOO_VERSION:-0.127.0}"
-LABEL="${MOLT_EVAL_LABEL:-manual}"
-REF="${MOLT_PROMPT_REF:-}"
-CONCURRENCY="${MOLT_EVAL_CONCURRENCY:-2}"
-LOCAL_DIR="${MOLT_LOCAL_DIR:-$HOME/.molt-local}"
-RESULTS_DIR="${MOLT_EVAL_RESULTS_DIR:-$ROOT/evals/results}"
-CONFIG="${MOLT_EVAL_CONFIG:-$ROOT/evals/promptfooconfig.yaml}"
+LABEL="${MOLTHUB_EVAL_LABEL:-manual}"
+REF="${MOLTHUB_PROMPT_REF:-}"
+CONCURRENCY="${MOLTHUB_EVAL_CONCURRENCY:-2}"
+LOCAL_DIR="${MOLTHUB_LOCAL_DIR:-$HOME/.molthub-local}"
+RESULTS_DIR="${MOLTHUB_EVAL_RESULTS_DIR:-$ROOT/evals/results}"
+CONFIG="${MOLTHUB_EVAL_CONFIG:-$ROOT/evals/promptfooconfig.yaml}"
 
 LOCAL=0
 PASSTHRU=()
@@ -44,7 +44,7 @@ if [ "$LOCAL" = 1 ]; then
   }
   CONFIG="$local_evals/promptfooconfig.yaml"
   {
-    echo "description: local molt behavior evals"
+    echo "description: local molthub behavior evals"
     echo ""
     echo "prompts:"
     echo "  - '{{input}}'"
@@ -61,8 +61,8 @@ if [ "$LOCAL" = 1 ]; then
     echo "evaluateOptions:"
     echo "  maxConcurrency: $CONCURRENCY"
   } > "$CONFIG"
-  RESULTS_DIR="${MOLT_EVAL_RESULTS_DIR:-$local_evals/results}"
-  export MOLT_EVAL_HISTORY="${MOLT_EVAL_HISTORY:-$local_evals/history.jsonl}"
+  RESULTS_DIR="${MOLTHUB_EVAL_RESULTS_DIR:-$local_evals/results}"
+  export MOLTHUB_EVAL_HISTORY="${MOLTHUB_EVAL_HISTORY:-$local_evals/history.jsonl}"
 fi
 
 # Python assertions run through `python`; use python3 where that is the only name.
@@ -78,7 +78,7 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 out="$RESULTS_DIR/${stamp}-${LABEL//\//-}.json"
 
 echo "behavior evals · label $LABEL · ref ${REF:-working tree}"
-[ -n "${MOLT_EVAL_MODEL:-}" ] && echo "model: $MOLT_EVAL_MODEL"
+[ -n "${MOLTHUB_EVAL_MODEL:-}" ] && echo "model: $MOLTHUB_EVAL_MODEL"
 
 status=0
 npx --yes "promptfoo@$VERSION" eval \
@@ -94,7 +94,7 @@ fi
 
 echo "results_file=$out"
 
-if [ "${MOLT_EVAL_SKIP_HISTORY:-0}" != "1" ]; then
+if [ "${MOLTHUB_EVAL_SKIP_HISTORY:-0}" != "1" ]; then
   python3 "$ROOT/scripts/eval_history.py" record "$out" --label "$LABEL" ${REF:+--ref "$REF"}
   python3 "$ROOT/scripts/eval_history.py" report
 fi

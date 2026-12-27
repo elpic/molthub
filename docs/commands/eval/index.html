@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>molt eval: prove the store is actually evolving</title>
-<meta name="description" content="Use /molt/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.">
+<title>molthub eval: prove the store is actually evolving</title>
+<meta name="description" content="Use /molthub/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/eval/">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/eval/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="molt eval: prove the store is actually evolving">
-<meta property="og:description" content="Use /molt/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.">
-<meta property="og:url" content="https://elpic.github.io/molt/docs/commands/eval/">
-<meta property="og:image" content="https://elpic.github.io/molt/og.png">
+<meta property="og:title" content="molthub eval: prove the store is actually evolving">
+<meta property="og:description" content="Use /molthub/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/eval/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="molt eval: prove the store is actually evolving">
-<meta name="twitter:description" content="Use /molt/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.">
+<meta name="twitter:title" content="molthub eval: prove the store is actually evolving">
+<meta name="twitter:description" content="Use /molthub/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -51,19 +52,23 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molt eval: prove the store is actually evolving","description":"Use /molt/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molt"},"mainEntityOfPage":"https://elpic.github.io/molt/docs/commands/eval/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub eval: prove the store is actually evolving","description":"Use /molthub/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/eval/"}</script>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><a href="/molt/docs/commands/">commands</a>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../../">elpic</a><span>/</span><a href="../../../">molthub</a><span>/</span><a href="../../../docs/commands/">commands</a>
+  <nav><a href="../../../">Home</a><a href="../../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">command</p>
   <h1>eval</h1>
-  <p class="usage">/molt/eval [--since N] [--strict] [--json]</p>
+  <p class="usage">/molthub/eval [--since N] [--strict] [--json]</p>
   <p class="meta">Updated 2026-12-06 · read-only</p>
-  <article><p><code>/molt/eval</code> answers one question: are these prompts actually learning, or just sitting there? It reads the store and, when the backend has history, compares the current rules with the newest revision at or before the window start.</p>
+  <article><p><code>/molthub/eval</code> answers one question: are these prompts actually learning, or just sitting there? It reads the store and, when the backend has history, compares the current rules with the newest revision at or before the window start.</p>
 
 <h2>What it measures</h2>
 <ul>
@@ -74,10 +79,10 @@
 </ul>
 
 <h2>Usage</h2>
-<pre><code>/molt/eval
-/molt/eval --since 90
-/molt/eval --strict
-/molt/eval --json</code></pre>
+<pre><code>/molthub/eval
+/molthub/eval --since 90
+/molthub/eval --strict
+/molthub/eval --json</code></pre>
 <p><code>--strict</code> exits non-zero when a skill is stagnant or decaying, or when health fails. Use it in a periodic check, not on every session.</p>
 
 <h2>Output</h2>
@@ -98,10 +103,10 @@ next: review one stuck skill and write one evidence-backed change.</code></pre>
 <p>It calls <code>store.sh</code>, so the same check works for a gist, a directory, or a custom backend. A backend without history reports <code>unknown</code> instead of pretending the rules are still. Gist history comes from a cached clone; a git-backed directory uses its own log.</p>
 
 <h2>What it does not do</h2>
-<p>It never writes. A proposal for a stuck skill belongs in <code>/molt/review</code> or <code>/molt/add</code>, where the evidence and the read-back are explicit.</p></article>
-  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molt/eval [--since N] [--strict] [--json]</code>. Claude Code: <code>/molt:eval [--since N] [--strict] [--json]</code>. Install with <code>curl -fsSL https://elpic.github.io/molt/install.sh | bash</code>.</aside>
-  <p class="more"><a href="/molt/docs/commands/">All commands</a> · <a href="/molt/docs/">Guides</a> · <a href="/molt/">Home</a></p>
+<p>It never writes. A proposal for a stuck skill belongs in <code>/molthub/review</code> or <code>/molthub/add</code>, where the evidence and the read-back are explicit.</p></article>
+  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molthub/eval [--since N] [--strict] [--json]</code>. Claude Code: <code>/molthub:eval [--since N] [--strict] [--json]</code>. Install with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>.</aside>
+  <p class="more"><a href="../../../docs/commands/">All commands</a> · <a href="../../../docs/">Guides</a> · <a href="../../../">Home</a></p>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../../">molthub</a><span>·</span><a href="../../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

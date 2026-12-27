@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>molt review: confirm, refine, or retire rules</title>
-<meta name="description" content="Use /molt/review to score one skill&#x27;s rules against EVAL.md, flag contradictions and stale rules, and apply changes only after approval.">
+<title>molthub review: confirm, refine, or retire rules</title>
+<meta name="description" content="Use /molthub/review to score one skill&#x27;s rules against EVAL.md, flag contradictions and stale rules, and apply changes only after approval.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/review/">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/review/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="molt review: confirm, refine, or retire rules">
-<meta property="og:description" content="Use /molt/review to score one skill&#x27;s rules against EVAL.md, flag contradictions and stale rules, and apply changes only after approval.">
-<meta property="og:url" content="https://elpic.github.io/molt/docs/commands/review/">
-<meta property="og:image" content="https://elpic.github.io/molt/og.png">
+<meta property="og:title" content="molthub review: confirm, refine, or retire rules">
+<meta property="og:description" content="Use /molthub/review to score one skill&#x27;s rules against EVAL.md, flag contradictions and stale rules, and apply changes only after approval.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/review/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="molt review: confirm, refine, or retire rules">
-<meta name="twitter:description" content="Use /molt/review to score one skill&#x27;s rules against EVAL.md, flag contradictions and stale rules, and apply changes only after approval.">
+<meta name="twitter:title" content="molthub review: confirm, refine, or retire rules">
+<meta name="twitter:description" content="Use /molthub/review to score one skill&#x27;s rules against EVAL.md, flag contradictions and stale rules, and apply changes only after approval.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -51,23 +52,27 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molt review: confirm, refine, or retire rules","description":"Use /molt/review to score one skill&#x27;s rules against EVAL.md, flag contradictions and stale rules, and apply changes only after approval.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molt"},"mainEntityOfPage":"https://elpic.github.io/molt/docs/commands/review/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub review: confirm, refine, or retire rules","description":"Use /molthub/review to score one skill&#x27;s rules against EVAL.md, flag contradictions and stale rules, and apply changes only after approval.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/review/"}</script>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><a href="/molt/docs/commands/">commands</a>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../../">elpic</a><span>/</span><a href="../../../">molthub</a><span>/</span><a href="../../../docs/commands/">commands</a>
+  <nav><a href="../../../">Home</a><a href="../../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">command</p>
   <h1>review</h1>
-  <p class="usage">/molt/review &lt;skill&gt;</p>
+  <p class="usage">/molthub/review &lt;skill&gt;</p>
   <p class="meta">Updated 2026-12-06 · proposes changes</p>
-  <article><p><code>/molt/review</code> scores one skill against its <code>EVAL.md</code> and proposes changes to its rules. It is read-only until you approve the diff.</p>
+  <article><p><code>/molthub/review</code> scores one skill against its <code>EVAL.md</code> and proposes changes to its rules. It is read-only until you approve the diff.</p>
 
 <h2>Usage</h2>
-<pre><code>/molt/review debugging
-/molt/review code-review</code></pre>
+<pre><code>/molthub/review debugging
+/molthub/review code-review</code></pre>
 
 <h2>What it checks</h2>
 <ul>
@@ -96,9 +101,9 @@
 
 <h2>Why approval first</h2>
 <p>A review is a judgment call about trade-offs. The point is to see the diff before the store changes, especially when two rules disagree. If the agent writes first, the history hides the decision.</p></article>
-  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molt/review &lt;skill&gt;</code>. Claude Code: <code>/molt:review &lt;skill&gt;</code>. Install with <code>curl -fsSL https://elpic.github.io/molt/install.sh | bash</code>.</aside>
-  <p class="more"><a href="/molt/docs/commands/">All commands</a> · <a href="/molt/docs/">Guides</a> · <a href="/molt/">Home</a></p>
+  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molthub/review &lt;skill&gt;</code>. Claude Code: <code>/molthub:review &lt;skill&gt;</code>. Install with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>.</aside>
+  <p class="more"><a href="../../../docs/commands/">All commands</a> · <a href="../../../docs/">Guides</a> · <a href="../../../">Home</a></p>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../../">molthub</a><span>·</span><a href="../../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

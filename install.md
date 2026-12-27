@@ -5,23 +5,23 @@
 For Claude Code and OpenCode:
 
 ```bash
-curl -fsSL https://elpic.github.io/molt/install.sh | bash
+curl -fsSL https://getmolthub.dev/install.sh | bash
 ```
 
-It clones into `~/.molt`, symlinks the skills, commands, and the OpenCode status
+It clones into `~/.molthub`, symlinks the skills, commands, and the OpenCode status
 plugin into both harnesses, creates a
 secret gist if `gh` is authenticated, seeds every skill file from its `SKILL.md`
 seed rules as Probation, and writes the `STORE:` pointer into
 `~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md`. The status plugin
-shows `Using molt <skill> — N active, M probation` when a skill loads.
+shows `Using molthub <skill> — N active, M probation` when a skill loads.
 
 ```bash
 # reuse an existing gist (id or URL)
 curl -fsSL .../install.sh | bash -s -- --store <gist-id>
 # or keep the store in a local directory
-curl -fsSL .../install.sh | bash -s -- --store file:~/molt-store
+curl -fsSL .../install.sh | bash -s -- --store file:~/molthub-store
 # or use any program that implements protocol/backend.md
-curl -fsSL .../install.sh | bash -s -- --store "cmd python3 ~/molt-backend.py"
+curl -fsSL .../install.sh | bash -s -- --store "cmd python3 ~/molthub-backend.py"
 # skills only, configure the store later
 curl -fsSL .../install.sh | bash -s -- --no-store
 # start from empty skill files; the first run of each skill seeds them
@@ -56,7 +56,7 @@ There is no installer beyond the bootstrap; the skills are files. Each folder ha
 at them.
 
 ```bash
-git clone https://github.com/elpic/molt ~/.molt
+git clone https://github.com/elpic/molthub ~/.molthub
 ```
 
 ## 1. Load the skills
@@ -65,7 +65,7 @@ git clone https://github.com/elpic/molt ~/.molt
 
 ```bash
 mkdir -p ~/.claude/skills
-for d in ~/.molt/skills/*/; do
+for d in ~/.molthub/skills/*/; do
   [ "$(basename "$d")" = "_template" ] && continue
   ln -sfn "$d" ~/.claude/skills/
 done
@@ -76,14 +76,14 @@ Project-scoped instead of global: use `.claude/skills/` in the repo.
 If your build does not follow directory symlinks, copy instead:
 
 ```bash
-cp -R ~/.molt/skills/* ~/.claude/skills/
+cp -R ~/.molthub/skills/* ~/.claude/skills/
 ```
 
 ### OpenCode
 
 ```bash
 mkdir -p ~/.config/opencode/skills
-for d in ~/.molt/skills/*/; do
+for d in ~/.molthub/skills/*/; do
   [ "$(basename "$d")" = "_template" ] && continue
   ln -sfn "$d" ~/.config/opencode/skills/
 done
@@ -97,74 +97,74 @@ Append the router to the instruction file your harness reads:
 
 ```bash
 # Codex
-cat ~/.molt/protocol/agents-router.md >> ~/.codex/AGENTS.md
+cat ~/.molthub/protocol/agents-router.md >> ~/.codex/AGENTS.md
 
 # Pi
-cat ~/.molt/protocol/agents-router.md >> ~/.pi/AGENTS.md
+cat ~/.molthub/protocol/agents-router.md >> ~/.pi/AGENTS.md
 
 # Gemini CLI
-cat ~/.molt/protocol/agents-router.md >> ~/.gemini/GEMINI.md
+cat ~/.molthub/protocol/agents-router.md >> ~/.gemini/GEMINI.md
 
 # Generic / project-scoped
-cat ~/.molt/protocol/agents-router.md >> AGENTS.md
+cat ~/.molthub/protocol/agents-router.md >> AGENTS.md
 ```
 
 For Cursor, either append the router to `AGENTS.md` or save it as
-`.cursor/rules/molt.mdc` with `alwaysApply: true` prefixed.
+`.cursor/rules/molthub.mdc` with `alwaysApply: true` prefixed.
 
 ### Commands
 
-The installer links every prompt file in `~/.molt/commands/molt/`:
+The installer links every prompt file in `~/.molthub/commands/molthub/`:
 
-<!-- molt:commands:start -->
+<!-- molthub:commands:start -->
 | Command | Claude Code | OpenCode | Purpose |
 |---|---|---|---|
-| inspect | `/molt:inspect [scope] [--open]` | `/molt/inspect [scope] [--open]` | List skills, rule counts, topics, confidence, and flags. Add `--open` to open the store in the browser. |
-| add | `/molt:add <skill> <rule>` | `/molt/add <skill> <rule>` | Write one rule with dated evidence, then read it back and prove it persisted. |
-| review | `/molt:review <skill>` | `/molt/review <skill>` | Score one skill and propose confirm, refine, or retire changes before writing. |
-| sync | `/molt:sync` | `/molt/sync` | Merge unsynced fallback blocks at session start or on demand. |
-| doctor | `/molt:doctor` | `/molt/doctor` | Check the pack, links, store pointer, and backend reachability. |
-| new | `/molt:new <name>` | `/molt/new <name>` | Scaffold a local skill without touching the shared pack. |
-| history | `/molt:history [skill] [--limit N] [--diff]` | `/molt/history [skill] [--limit N] [--diff]` | Read the store's revisions and the evidence item behind each rule change. |
-| clear | `/molt:clear <skill\|topic\|seeds\|all>` | `/molt/clear <skill\|topic\|seeds\|all>` | Remove a skill, a topic, the seed-only files, or everything. A versioned backend keeps every revision. |
-| eval | `/molt:eval [--since N] [--strict] [--json]` | `/molt/eval [--since N] [--strict] [--json]` | Score whether the store is evolving: evidence, additions, retirements, confidence, stale rules, and topics past review. `--strict` fails when a skill stalls. |
-| evals | `/molt:evals [skill] [--filter-pattern <regex>]` | `/molt/evals [skill] [--filter-pattern <regex>]` | Run the YAML behavior cases: input plus expected output, through promptfoo and OpenCode, with a pass-rate history that shows whether prompts improved. |
-<!-- molt:commands:end -->
+| inspect | `/molthub:inspect [scope] [--open]` | `/molthub/inspect [scope] [--open]` | List skills, rule counts, topics, confidence, and flags. Add `--open` to open the store in the browser. |
+| add | `/molthub:add <skill> <rule>` | `/molthub/add <skill> <rule>` | Write one rule with dated evidence, then read it back and prove it persisted. |
+| review | `/molthub:review <skill>` | `/molthub/review <skill>` | Score one skill and propose confirm, refine, or retire changes before writing. |
+| sync | `/molthub:sync` | `/molthub/sync` | Merge unsynced fallback blocks at session start or on demand. |
+| doctor | `/molthub:doctor` | `/molthub/doctor` | Check the pack, links, store pointer, and backend reachability. |
+| new | `/molthub:new <name>` | `/molthub/new <name>` | Scaffold a local skill without touching the shared pack. |
+| history | `/molthub:history [skill] [--limit N] [--diff]` | `/molthub/history [skill] [--limit N] [--diff]` | Read the store's revisions and the evidence item behind each rule change. |
+| clear | `/molthub:clear <skill\|topic\|seeds\|all>` | `/molthub/clear <skill\|topic\|seeds\|all>` | Remove a skill, a topic, the seed-only files, or everything. A versioned backend keeps every revision. |
+| eval | `/molthub:eval [--since N] [--strict] [--json]` | `/molthub/eval [--since N] [--strict] [--json]` | Score whether the store is evolving: evidence, additions, retirements, confidence, stale rules, and topics past review. `--strict` fails when a skill stalls. |
+| evals | `/molthub:evals [skill] [--filter-pattern <regex>]` | `/molthub/evals [skill] [--filter-pattern <regex>]` | Run the YAML behavior cases: input plus expected output, through promptfoo and OpenCode, with a pass-rate history that shows whether prompts improved. |
+<!-- molthub:commands:end -->
 
 Commands are prompts, not a runtime. They use the tools the agent already has.
 Skip them with `--no-commands`. Each command has a page at
-[`elpic.github.io/molt/docs/commands`](https://elpic.github.io/molt/docs/commands/).
+[`getmolthub.dev/docs/commands`](https://getmolthub.dev/docs/commands/).
 
 Manual link:
 
 ```bash
-mkdir -p ~/.claude/commands/molt ~/.config/opencode/commands/molt
-for f in ~/.molt/commands/molt/*.md; do
-  ln -sfn "$f" ~/.claude/commands/molt/
-  ln -sfn "$f" ~/.config/opencode/commands/molt/
+mkdir -p ~/.claude/commands/molthub ~/.config/opencode/commands/molthub
+for f in ~/.molthub/commands/molthub/*.md; do
+  ln -sfn "$f" ~/.claude/commands/molthub/
+  ln -sfn "$f" ~/.config/opencode/commands/molthub/
 done
 ```
 
-Local changes live in `~/.molt-local/`: `skills/` for local skills,
+Local changes live in `~/.molthub-local/`: `skills/` for local skills,
 `evals/suites/` and `evals/checks.py` for local behavior cases and checker
 overrides, and `evals/history.jsonl` for their pass rates. The installer links
-the skills, so they survive `git pull`. `/molt:new <name>` scaffolds one there.
+the skills, so they survive `git pull`. `/molthub:new <name>` scaffolds one there.
 Local evals run with `scripts/run-evals.sh --local`.
 
-`~/.molt` is a read-only clone. The installer refuses to update if it has local
+`~/.molthub` is a read-only clone. The installer refuses to update if it has local
 changes and points at the local layer instead.
 
 ## 2. Create the shared artifact
 
 One secret gist holds one file per skill and one file per topic, plus the
-`molt.md` store README. Nothing else: no other `README.md`, and `topics.yml` only
-once a topic exists. `molt.md` sorts before the rule files, and GitHub names the
-gist after its first file, so the header reads `molt`.
+`molthub.md` store README. Nothing else: no other `README.md`, and `topics.yml` only
+once a topic exists. `molthub.md` sorts before the rule files, and GitHub names the
+gist after its first file, so the header reads `molthub`.
 
 ```bash
-mkdir -p /tmp/molt
-bash ~/.molt/scripts/seed-store.sh --dir /tmp/molt   # molt.md + rules-<skill>.yml
-gh gist create --desc "molt" /tmp/molt/molt.md /tmp/molt/rules-*.yml
+mkdir -p /tmp/molthub
+bash ~/.molthub/scripts/seed-store.sh --dir /tmp/molthub   # molthub.md + rules-<skill>.yml
+gh gist create --desc "molthub" /tmp/molthub/molthub.md /tmp/molthub/rules-*.yml
 ```
 
 Copy the id from the printed URL (the last path segment) into the router's
@@ -218,7 +218,7 @@ Put that file in `MEMORY SLOT:`:
 | Codex | `~/.codex/AGENTS.md` or `./AGENTS.md` |
 | Pi | `./AGENTS.md` or `~/.pi/AGENTS.md` |
 | Gemini CLI | `~/.gemini/GEMINI.md` or `./GEMINI.md` |
-| Cursor | `.cursor/rules/molt.mdc` or `./AGENTS.md` |
+| Cursor | `.cursor/rules/molthub.mdc` or `./AGENTS.md` |
 
 Claude.ai is different: an artifact is conversation-scoped and not writable
 through a public API. If Claude.ai has a GitHub connector, use the gist;
@@ -228,7 +228,7 @@ otherwise treat its artifact as a Claude-only fallback.
 
 Start a **new session** and ask:
 
-> Read `rules-debugging.yml` from the molt gist and quote the first `active` rule.
+> Read `rules-debugging.yml` from the molthub gist and quote the first `active` rule.
 
 A working install reads the gist (or the fallback block) and quotes a rule. If
 the file is missing, it should offer to seed it.
@@ -254,7 +254,7 @@ should offer to create the topic file with sources.
 ## Updating the pack
 
 ```bash
-cd ~/.molt && git pull
+cd ~/.molthub && git pull
 ```
 
 The rules are in the gist, so updating the pack never touches them.
@@ -264,7 +264,7 @@ If a run that pulls a newer installer stops with
 updated the pack. Run the same command again; the fixed copy is on disk by then.
 
 To replace seed-only skill files from an older install with the curated seeds,
-run `~/.molt/scripts/seed-store.sh --reseed` once. Files with real evidence are
+run `~/.molthub/scripts/seed-store.sh --reseed` once. Files with real evidence are
 left alone. On the next install, a legacy `<skill>.yml` is renamed to
 `rules-<skill>.yml` before seeding, so its rules are kept. A legacy `<skill>.md`
 stops seeding and pruning until it is converted with
@@ -274,7 +274,7 @@ pruned; `--no-prune` keeps them.
 ## Moving to another machine
 
 ```bash
-git clone https://github.com/elpic/molt ~/.molt
+git clone https://github.com/elpic/molthub ~/.molthub
 ```
 
 Authenticate `gh`, re-add the symlinks or router, and use the same gist id. The
@@ -283,9 +283,9 @@ rules are already there.
 ## Uninstall
 
 ```bash
-rm -rf ~/.molt ~/.molt-local
+rm -rf ~/.molthub ~/.molthub-local
 find ~/.claude/skills ~/.config/opencode/skills -maxdepth 1 -type l -delete
-find ~/.claude/commands/molt ~/.config/opencode/commands/molt -maxdepth 1 -type l -delete 2>/dev/null
+find ~/.claude/commands/molthub ~/.config/opencode/commands/molthub -maxdepth 1 -type l -delete 2>/dev/null
 ```
 
 Remove the router block from the memory file. Delete the gist separately if you

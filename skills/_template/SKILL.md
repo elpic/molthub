@@ -1,6 +1,6 @@
 ---
 name: template
-description: "Template for a new molt skill. Copy this folder, rename it, and rewrite both files. Do not use it on a task."
+description: "Template for a new molthub skill. Copy this folder, rename it, and rewrite both files. Do not use it on a task."
 prefix: T
 ---
 

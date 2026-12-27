@@ -1,29 +1,30 @@
-# elpic/molt
+# elpic/molthub
 
 > Self-evolving agent skills with one shared gist. Claude Code, OpenCode, Codex, Pi, Gemini CLI, and Cursor read the same rules, and every run can improve them with sourced evidence.
 
 ## Pages
 
-- [Home](/): Install molt and read about the recall-act-evaluate-persist loop, seven bundled skills, harness setup, topic files, and guardrails.
+- [Self-evolving agent skills](https://getmolthub.dev/self-evolving-agent-skills/): How self-evolving agent skills work — recall, act, evaluate, persist, shared rule store, evidence, and guardrails.
+- [Home](/): Install molthub and read about the recall-act-evaluate-persist loop, seven bundled skills, harness setup, topic files, and guardrails.
 
 ## Documentation
 
-- [Repository](https://github.com/elpic/molt)
-- [Installation](https://github.com/elpic/molt/blob/main/install.md)
-- [Commands index](https://elpic.github.io/molt/docs/commands/)
-- [Protocol](https://github.com/elpic/molt/tree/main/protocol)
+- [Repository](https://github.com/elpic/molthub)
+- [Installation](https://github.com/elpic/molthub/blob/main/install.md)
+- [Commands index](https://getmolthub.dev/docs/commands/)
+- [Protocol](https://github.com/elpic/molthub/tree/main/protocol)
 
 ## Commands
 
-<!-- molt:commands:start -->
-- [inspect](https://elpic.github.io/molt/docs/commands/inspect/): list skills, rule counts, topics, confidence, and flags. Add `--open` to open the store in the browser.
-- [add](https://elpic.github.io/molt/docs/commands/add/): write one rule with dated evidence, then read it back and prove it persisted.
-- [review](https://elpic.github.io/molt/docs/commands/review/): score one skill and propose confirm, refine, or retire changes before writing.
-- [sync](https://elpic.github.io/molt/docs/commands/sync/): merge unsynced fallback blocks at session start or on demand.
-- [doctor](https://elpic.github.io/molt/docs/commands/doctor/): check the pack, links, store pointer, and backend reachability.
-- [new](https://elpic.github.io/molt/docs/commands/new/): scaffold a local skill without touching the shared pack.
-- [history](https://elpic.github.io/molt/docs/commands/history/): read the store's revisions and the evidence item behind each rule change.
-- [clear](https://elpic.github.io/molt/docs/commands/clear/): remove a skill, a topic, the seed-only files, or everything. A versioned backend keeps every revision.
-- [eval](https://elpic.github.io/molt/docs/commands/eval/): score whether the store is evolving: evidence, additions, retirements, confidence, stale rules, and topics past review. `--strict` fails when a skill stalls.
-- [evals](https://elpic.github.io/molt/docs/commands/evals/): run the YAML behavior cases: input plus expected output, through promptfoo and OpenCode, with a pass-rate history that shows whether prompts improved.
-<!-- molt:commands:end -->
+<!-- molthub:commands:start -->
+- [inspect](https://getmolthub.dev/docs/commands/inspect/): list skills, rule counts, topics, confidence, and flags. Add `--open` to open the store in the browser.
+- [add](https://getmolthub.dev/docs/commands/add/): write one rule with dated evidence, then read it back and prove it persisted.
+- [review](https://getmolthub.dev/docs/commands/review/): score one skill and propose confirm, refine, or retire changes before writing.
+- [sync](https://getmolthub.dev/docs/commands/sync/): merge unsynced fallback blocks at session start or on demand.
+- [doctor](https://getmolthub.dev/docs/commands/doctor/): check the pack, links, store pointer, and backend reachability.
+- [new](https://getmolthub.dev/docs/commands/new/): scaffold a local skill without touching the shared pack.
+- [history](https://getmolthub.dev/docs/commands/history/): read the store's revisions and the evidence item behind each rule change.
+- [clear](https://getmolthub.dev/docs/commands/clear/): remove a skill, a topic, the seed-only files, or everything. A versioned backend keeps every revision.
+- [eval](https://getmolthub.dev/docs/commands/eval/): score whether the store is evolving: evidence, additions, retirements, confidence, stale rules, and topics past review. `--strict` fails when a skill stalls.
+- [evals](https://getmolthub.dev/docs/commands/evals/): run the YAML behavior cases: input plus expected output, through promptfoo and OpenCode, with a pass-rate history that shows whether prompts improved.
+<!-- molthub:commands:end -->

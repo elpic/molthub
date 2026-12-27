@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The molt store client: one command surface for every backend.
+# The molthub store client: one command surface for every backend.
 #
 #   scripts/store.sh list
 #   scripts/store.sh read <name> [--rev <rev>]
@@ -9,7 +9,7 @@
 #   scripts/store.sh backend
 #   scripts/store.sh open
 #
-# Backends are selected by the STORE: line in harness memory, or MOLT_STORE:
+# Backends are selected by the STORE: line in harness memory, or MOLTHUB_STORE:
 #
 #   STORE: gist <id>                  a secret GitHub gist (default)
 #   STORE: file <path>                a directory of files
@@ -23,17 +23,17 @@ shopt -s nullglob
 
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 OPENCODE_DIR="${OPENCODE_CONFIG_DIR:-$HOME/.config/opencode}"
-CACHE_ROOT="${MOLT_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/molt}"
+CACHE_ROOT="${MOLTHUB_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/molthub}"
 
 BACKEND_KIND=""
 BACKEND_VALUE=""
-SPEC_OVERRIDE="${MOLT_STORE:-}"
+SPEC_OVERRIDE="${MOLTHUB_STORE:-}"
 
 say() { printf '%s\n' "$*"; }
 
 usage() {
   cat <<'EOF'
-Read and write the molt store through its backend.
+Read and write the molthub store through its backend.
 
   scripts/store.sh list
   scripts/store.sh read <name> [--rev <rev>]
@@ -43,7 +43,7 @@ Read and write the molt store through its backend.
   scripts/store.sh backend
   scripts/store.sh open
 
-The backend comes from MOLT_STORE or the STORE: line:
+The backend comes from MOLTHUB_STORE or the STORE: line:
   gist <id>, file <path>, or cmd <program> [args...].
 EOF
 }

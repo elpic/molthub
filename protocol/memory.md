@@ -12,7 +12,7 @@ It is also where the pointer lives: the `STORE:` line naming the gist.
 One managed block per skill, with an explicit sync state:
 
 ```markdown
-<!-- molt:debugging:start -->
+<!-- molthub:debugging:start -->
 unsynced: true
 updated: 2026-12-05
 skill: debugging
@@ -36,7 +36,7 @@ rules:
     evidence:
       - date: 2026-12-05
         note: the bisect was inconclusive without the seed
-<!-- molt:debugging:end -->
+<!-- molthub:debugging:end -->
 ```
 
 `unsynced: true` means: this block contains a change the gist does not have.
@@ -54,7 +54,7 @@ that changed, with short evidence notes. The gist file may be longer.
 | Codex | `~/.codex/AGENTS.md` or `./AGENTS.md` | every session |
 | Pi | `./AGENTS.md` or `~/.pi/AGENTS.md` | every session |
 | Gemini CLI | `~/.gemini/GEMINI.md` or `./GEMINI.md` | every session; `save_memory` writes it |
-| Cursor | `.cursor/rules/molt.mdc` or `./AGENTS.md` | as a project rule |
+| Cursor | `.cursor/rules/molthub.mdc` or `./AGENTS.md` | as a project rule |
 | Claude.ai | an artifact or project doc | within that conversation/project only |
 
 Claude.ai is different: an artifact is conversation-scoped and not writable
@@ -64,9 +64,9 @@ otherwise treat its artifact as a Claude-only fallback.
 
 ## Reading the fallback
 
-The harness has already loaded memory. Look for `molt:<skill>` in context. If it
+The harness has already loaded memory. Look for `molthub:<skill>` in context. If it
 is not there, open the slot and read the block, or search memory for
-`molt:<skill>`.
+`molthub:<skill>`.
 
 If the block is absent, there is nothing to reconcile; read the gist instead.
 

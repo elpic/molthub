@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>molt doctor: check the install</title>
-<meta name="description" content="Use /molt/doctor to verify the pack, skill links, command links, store pointer, and gist reachability, with the exact fix for each failure.">
+<title>molthub doctor: check the install</title>
+<meta name="description" content="Use /molthub/doctor to verify the pack, skill links, command links, store pointer, and gist reachability, with the exact fix for each failure.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/doctor/">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/doctor/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="molt doctor: check the install">
-<meta property="og:description" content="Use /molt/doctor to verify the pack, skill links, command links, store pointer, and gist reachability, with the exact fix for each failure.">
-<meta property="og:url" content="https://elpic.github.io/molt/docs/commands/doctor/">
-<meta property="og:image" content="https://elpic.github.io/molt/og.png">
+<meta property="og:title" content="molthub doctor: check the install">
+<meta property="og:description" content="Use /molthub/doctor to verify the pack, skill links, command links, store pointer, and gist reachability, with the exact fix for each failure.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/doctor/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="molt doctor: check the install">
-<meta name="twitter:description" content="Use /molt/doctor to verify the pack, skill links, command links, store pointer, and gist reachability, with the exact fix for each failure.">
+<meta name="twitter:title" content="molthub doctor: check the install">
+<meta name="twitter:description" content="Use /molthub/doctor to verify the pack, skill links, command links, store pointer, and gist reachability, with the exact fix for each failure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -51,35 +52,39 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molt doctor: check the install","description":"Use /molt/doctor to verify the pack, skill links, command links, store pointer, and gist reachability, with the exact fix for each failure.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molt"},"mainEntityOfPage":"https://elpic.github.io/molt/docs/commands/doctor/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub doctor: check the install","description":"Use /molthub/doctor to verify the pack, skill links, command links, store pointer, and gist reachability, with the exact fix for each failure.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/doctor/"}</script>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><a href="/molt/docs/commands/">commands</a>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../../">elpic</a><span>/</span><a href="../../../">molthub</a><span>/</span><a href="../../../docs/commands/">commands</a>
+  <nav><a href="../../../">Home</a><a href="../../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">command</p>
   <h1>doctor</h1>
-  <p class="usage">/molt/doctor</p>
+  <p class="usage">/molthub/doctor</p>
   <p class="meta">Updated 2026-12-06 · read-only</p>
-  <article><p><code>/molt/doctor</code> checks that the pack, the harness links, the store pointer, and the gist all line up. It is read-only and names the exact fix for each failure.</p>
+  <article><p><code>/molthub/doctor</code> checks that the pack, the harness links, the store pointer, and the gist all line up. It is read-only and names the exact fix for each failure.</p>
 
 <h2>What it checks</h2>
 <ul>
 <li><strong>Status.</strong> <code>scripts/status.py</code> reports the version, update state, store, skill count, and rules not changed in 30 days.</li>
-<li><strong>Pack.</strong> The install directory exists, is a clone of <code>elpic/molt</code>, and how far it is behind <code>origin/main</code>.</li>
+<li><strong>Pack.</strong> The install directory exists, is a clone of <code>elpic/molthub</code>, and how far it is behind <code>origin/main</code>.</li>
 <li><strong>Skills.</strong> Every <code>skills/*/SKILL.md</code>, <code>EVAL.md</code>, and <code>LEARNING.md</code> exists, including local skills.</li>
 <li><strong>Links.</strong> Claude Code and OpenCode skills directories contain symlinks into the pack.</li>
-<li><strong>Commands.</strong> The <code>molt/</code> command files are linked into both harnesses.</li>
+<li><strong>Commands.</strong> The <code>molthub/</code> command files are linked into both harnesses.</li>
 <li><strong>Store.</strong> The <code>STORE:</code> lines in both memory files match and name a known backend.</li>
 <li><strong>Backend.</strong> <code>store.sh backend</code> resolves and <code>store.sh list</code> returns the skill and topic files.</li>
-<li><strong>File set.</strong> It holds <code>molt.md</code>, <code>rules-&lt;skill&gt;.yml</code>, <code>topic-*.md</code>, and <code>topics.yml</code> when topics exist. Nothing else: no <code>README.md</code>, no <code>topics.yml</code> without topics, no stray exports.</li>
+<li><strong>File set.</strong> It holds <code>molthub.md</code>, <code>rules-&lt;skill&gt;.yml</code>, <code>topic-*.md</code>, and <code>topics.yml</code> when topics exist. Nothing else: no <code>README.md</code>, no <code>topics.yml</code> without topics, no stray exports.</li>
 <li><strong>Fallback.</strong> Any <code>unsynced: true</code> blocks are reported.</li>
 </ul>
 
 <h2>Usage</h2>
-<pre><code>/molt/doctor</code></pre>
+<pre><code>/molthub/doctor</code></pre>
 
 <h2>Output</h2>
 <pre><code>pack       OK  d96207f
@@ -92,15 +97,15 @@ result     install looks correct</code></pre>
 
 <h2>Common fixes</h2>
 <ul>
-<li><strong>Pack behind.</strong> Run <code>git -C ~/.molt pull --ff-only</code> or rerun the installer.</li>
+<li><strong>Pack behind.</strong> Run <code>git -C ~/.molthub pull --ff-only</code> or rerun the installer.</li>
 <li><strong>Missing links.</strong> Rerun <code>install.sh</code>. It is idempotent and reuses the store.</li>
 <li><strong>Gist unreachable.</strong> Run <code>gh auth status</code>, then <code>gh auth login</code>.</li>
 <li><strong>No store.</strong> Rerun with <code>--store &lt;gist-id&gt;</code>. Never invent a store.</li>
-<li><strong>Extra files in the gist.</strong> Run <code>bash ~/.molt/scripts/prune-store.sh</code>. A gist keeps a revision per write, so a prune is reversible.</li>
+<li><strong>Extra files in the gist.</strong> Run <code>bash ~/.molthub/scripts/prune-store.sh</code>. A gist keeps a revision per write, so a prune is reversible.</li>
 </ul></article>
-  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molt/doctor</code>. Claude Code: <code>/molt:doctor</code>. Install with <code>curl -fsSL https://elpic.github.io/molt/install.sh | bash</code>.</aside>
-  <p class="more"><a href="/molt/docs/commands/">All commands</a> · <a href="/molt/docs/">Guides</a> · <a href="/molt/">Home</a></p>
+  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molthub/doctor</code>. Claude Code: <code>/molthub:doctor</code>. Install with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>.</aside>
+  <p class="more"><a href="../../../docs/commands/">All commands</a> · <a href="../../../docs/">Guides</a> · <a href="../../../">Home</a></p>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../../">molthub</a><span>·</span><a href="../../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

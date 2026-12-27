@@ -3,7 +3,7 @@ description: Explain what changed in the YAML store and why
 disable-model-invocation: true
 ---
 
-Explain the history of the molt store: $ARGUMENTS
+Explain the history of the molthub store: $ARGUMENTS
 
 1. Read the `STORE:` line from harness memory.
 2. Run the history command:
@@ -12,7 +12,7 @@ Explain the history of the molt store: $ARGUMENTS
 bash <pack>/scripts/store.sh history [skill] [--limit N] [--diff]
 ```
 
-The client prints one block per revision with the YAML diff for the skill files. It reads gist history from a local clone in `~/.cache/molt`, a directory backend from its git repository, and a custom backend from whatever it reports.
+The client prints one block per revision with the YAML diff for the skill files. It reads gist history from a local clone in `~/.cache/molthub`, a directory backend from its git repository, and a custom backend from whatever it reports.
 
 3. Read the diff and summarize the fields that moved:
    - `+ id:` added, `- id:` removed;

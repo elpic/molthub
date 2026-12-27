@@ -11,17 +11,17 @@
 set -euo pipefail
 shopt -s nullglob
 
-PACK="${MOLT_DIR:-$HOME/.molt}"
-LOCAL="${MOLT_LOCAL_DIR:-$HOME/.molt-local}"
+PACK="${MOLTHUB_DIR:-$HOME/.molthub}"
+LOCAL="${MOLTHUB_LOCAL_DIR:-$HOME/.molthub-local}"
 
-STORE_SPEC="${MOLT_STORE:-}"
+STORE_SPEC="${MOLTHUB_STORE:-}"
 DRY_RUN=0
 WORK=""
 
 say() { printf '%s\n' "$*"; }
 
 store() {
-  MOLT_STORE="$STORE_SPEC" bash "$PACK/scripts/store.sh" "$@"
+  MOLTHUB_STORE="$STORE_SPEC" bash "$PACK/scripts/store.sh" "$@"
 }
 
 usage() {

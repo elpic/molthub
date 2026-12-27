@@ -9,7 +9,7 @@ fallback.
 ## 1. Recall
 
 Read the `STORE:` line from harness memory/router. Before loading the skill's
-file, check for a `molt:<skill>` block marked `unsynced: true`. If one exists and
+file, check for a `molthub:<skill>` block marked `unsynced: true`. If one exists and
 the store is reachable, reconcile it first: fetch, merge by rule id, write, read
 back, clear the flag. Do not wait for a manual sync.
 
@@ -23,7 +23,7 @@ bash <pack>/scripts/store.sh read rules-<skill>.yml
 backend, so this is the same command for a gist, a directory, or a custom
 program.
 
-Say so in one line before acting — `molt: debugging — 0 active, 6 probation` —
+Say so in one line before acting — `molthub: debugging — 0 active, 6 probation` —
 with the counts from the file you just read. The user should never have to guess
 whether a skill is in play.
 
@@ -41,7 +41,7 @@ history, not instruction.
 - **Central topic missing or thin** — research 1–3 primary sources before acting,
   write `topic-<slug>.md`, and add it to `topics.yml` (create it with
   `version: 1` and an empty `topics` list if absent).
-- **Gist unreachable** — read the `molt:<skill>` fallback block in harness
+- **Gist unreachable** — read the `molthub:<skill>` fallback block in harness
   memory. If it is marked `unsynced`, reconcile on the next reachable run. Defer
   topic updates.
 - **No store configured** — offer to create a gist; do not invent a local file.
@@ -92,9 +92,9 @@ on probation.
 Write the file back:
 
 ```bash
-mkdir -p /tmp/molt
-# write the document to /tmp/molt/rules-<skill>.yml first
-bash <pack>/scripts/store.sh write rules-<skill>.yml /tmp/molt/rules-<skill>.yml
+mkdir -p /tmp/molthub
+# write the document to /tmp/molthub/rules-<skill>.yml first
+bash <pack>/scripts/store.sh write rules-<skill>.yml /tmp/molthub/rules-<skill>.yml
 bash <pack>/scripts/store.sh read rules-<skill>.yml   # read back
 ```
 

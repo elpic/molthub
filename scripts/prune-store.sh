@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Remove files from the molt store that the store does not need.
+# Remove files from the molthub store that the store does not need.
 #
 # The expected set is closed:
 #
-#   molt.md           the store README
-#   rules-<skill>.yml       one per skill in the pack, plus .molt-local
+#   molthub.md           the store README
+#   rules-<skill>.yml       one per skill in the pack, plus .molthub-local
 #   topic-*.md        domain knowledge, kept as found
 #   topics.yml        only while at least one topic file exists
 #
@@ -19,25 +19,25 @@
 set -euo pipefail
 shopt -s nullglob
 
-PACK="${MOLT_DIR:-$HOME/.molt}"
-LOCAL="${MOLT_LOCAL_DIR:-$HOME/.molt-local}"
+PACK="${MOLTHUB_DIR:-$HOME/.molthub}"
+LOCAL="${MOLTHUB_LOCAL_DIR:-$HOME/.molthub-local}"
 
-STORE_SPEC="${MOLT_STORE:-}"
+STORE_SPEC="${MOLTHUB_STORE:-}"
 DRY_RUN=0
 
 say() { printf '%s\n' "$*"; }
 
 store() {
-  MOLT_STORE="$STORE_SPEC" bash "$PACK/scripts/store.sh" "$@"
+  MOLTHUB_STORE="$STORE_SPEC" bash "$PACK/scripts/store.sh" "$@"
 }
 
 usage() {
   cat <<'EOF'
-Remove files the molt store does not need.
+Remove files the molthub store does not need.
 
   scripts/prune-store.sh [--store <spec>] [--dry-run]
 
-Keeps molt.md, rules-<skill>.yml, topic-*.md, and topics.yml when topics exist.
+Keeps molthub.md, rules-<skill>.yml, topic-*.md, and topics.yml when topics exist.
 Removes the rest.
 EOF
 }
@@ -55,7 +55,7 @@ done
 is_expected() {
   local name="$1" skill
   case "$name" in
-    molt.md) return 0 ;;
+    molthub.md) return 0 ;;
     topic-*.md) return 0 ;;
     *.yml) ;;
     *) return 1 ;;

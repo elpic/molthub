@@ -2,7 +2,7 @@
 # cap long output and return finish_reason "length" for a 1,400-word draft, so
 # that skill is validated by its suite locally and by scripts/compare_medium.py.
 # Keep this list a subset of promptfooconfig.yaml.
-description: molt behavior evals — nightly subset
+description: molthub behavior evals — nightly subset
 
 prompts:
   - '{{input}}'

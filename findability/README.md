@@ -1,6 +1,6 @@
 # Findability report
 
-A scheduled GitHub Action checks where `https://elpic.github.io/molt/` ranks for
+A scheduled GitHub Action checks where `https://getmolthub.dev/` ranks for
 the keywords in [`keywords.txt`](keywords.txt), writes a small report plus a page brief, and
 comments both on a single `findability` issue.
 

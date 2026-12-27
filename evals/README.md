@@ -53,15 +53,15 @@ run pass; change the prompt or retire the expectation with a reason.
 
 ## Local cases
 
-Personal cases and checker overrides live in `~/.molt-local/evals/`, not in the
+Personal cases and checker overrides live in `~/.molthub-local/evals/`, not in the
 pack. Run them with:
 
 ```bash
 bash scripts/run-evals.sh --local
 ```
 
-The local runner generates its config from `~/.molt-local/evals/suites/*.yaml`,
-uses `~/.molt-local/evals/checks.py` (which re-exports the pack checks and
+The local runner generates its config from `~/.molthub-local/evals/suites/*.yaml`,
+uses `~/.molthub-local/evals/checks.py` (which re-exports the pack checks and
 overrides the local ones), and records history in the local layer. Pack CI only
 validates the pack suites.
 
@@ -69,15 +69,15 @@ validates the pack suites.
 
 A behavioral rule without a case is an untested instruction. When a run adds or
 refines a rule, add a case that fails without it, or say why it cannot be tested.
-`/molt/add` and `/molt/review` enforce the check, and `protocol/evolve.md` makes
+`/molthub/add` and `/molthub/review` enforce the check, and `protocol/evolve.md` makes
 it part of the loop. The nightly run then tells you whether the rule helped.
 
 ## Run
 
 ```bash
 bash scripts/run-evals.sh                        # working tree
-MOLT_PROMPT_REF=v0.7.0 bash scripts/run-evals.sh # released prompt
-MOLT_EVAL_MODEL=openai/gpt-5 bash scripts/run-evals.sh
+MOLTHUB_PROMPT_REF=v0.7.0 bash scripts/run-evals.sh # released prompt
+MOLTHUB_EVAL_MODEL=openai/gpt-5 bash scripts/run-evals.sh
 bash scripts/run-evals.sh --filter-pattern debugging
 ```
 
@@ -86,18 +86,18 @@ provider disables tools, so the model answers in text and the result reflects
 the prompt.
 
 The provider has two transports. Locally it calls `opencode run`. In CI it calls
-the OpenCode Zen chat API with `MOLT_EVAL_TRANSPORT=http`, `OPENCODE_API_KEY`,
-and `MOLT_EVAL_MODEL`, which avoids needing a signed-in CLI on the runner.
+the OpenCode Zen chat API with `MOLTHUB_EVAL_TRANSPORT=http`, `OPENCODE_API_KEY`,
+and `MOLTHUB_EVAL_MODEL`, which avoids needing a signed-in CLI on the runner.
 
 Environment:
 
 | Variable | Effect |
 |---|---|
-| `MOLT_PROMPT_REF` | read `SKILL.md` from a git ref, for a baseline run |
-| `MOLT_EVAL_MODEL` | pass `-m provider/model` to OpenCode |
-| `MOLT_EVAL_WITH_STORE` | `1` appends the live `rules-<skill>.yml` |
-| `MOLT_EVAL_CONCURRENCY` | parallel cases (default 2) |
-| `MOLT_EVAL_TIMEOUT_MS` | per-case timeout (default 180000) |
+| `MOLTHUB_PROMPT_REF` | read `SKILL.md` from a git ref, for a baseline run |
+| `MOLTHUB_EVAL_MODEL` | pass `-m provider/model` to OpenCode |
+| `MOLTHUB_EVAL_WITH_STORE` | `1` appends the live `rules-<skill>.yml` |
+| `MOLTHUB_EVAL_CONCURRENCY` | parallel cases (default 2) |
+| `MOLTHUB_EVAL_TIMEOUT_MS` | per-case timeout (default 180000) |
 | `PROMPTFOO_VERSION` | pin or upgrade promptfoo (default 0.127.0) |
 
 ## Evolution
@@ -114,7 +114,7 @@ read the delta. The history is committed; raw results are not.
 
 ## Comparison runs
 
-`scripts/compare_medium.py` runs the same briefs through two prompts — the molt
+`scripts/compare_medium.py` runs the same briefs through two prompts — the molthub
 skill and the writing guidance extracted from the current Medium workflow — and
 scores both with `evals/medium_review.py`. It is bounded: a timeout kills the
 process group. Use it when a skill claims to be better, and put the table in the
@@ -132,7 +132,7 @@ return `finish_reason: length` for a 1,400-word draft. Run its suite locally wit
 `run-evals.sh --filter-pattern medium` or use `scripts/compare_medium.py`, which
 has a bounded process-group timeout. The comparison and
 raw results go to the job summary and a 30-day artifact. It needs the
-`OPENCODE_CLIENT_ID` secret; the model comes from the `MOLT_EVAL_MODEL` repository
+`OPENCODE_CLIENT_ID` secret; the model comes from the `MOLTHUB_EVAL_MODEL` repository
 variable, the workflow input, or `deepseek-v4-flash` by default.
 
 ## Validate without a model

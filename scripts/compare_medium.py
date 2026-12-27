@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT / "evals"))
 import medium_review as review  # noqa: E402
 
 VARIANTS = {
-    "molt-medium-post": ROOT / "skills" / "medium-post" / "SKILL.md",
+    "molthub-medium-post": ROOT / "skills" / "medium-post" / "SKILL.md",
     "current-writing": ROOT / "evals" / "compare" / "baseline-writing.md",
 }
 CHECKS = [
@@ -63,9 +63,9 @@ LABELS = {
 
 
 def build_prompt(variant: str, text: str, brief: str) -> str:
-    if variant == "molt-medium-post":
+    if variant == "molthub-medium-post":
         header = (
-            'You are executing the molt skill "medium-post". Its procedure and seed rules follow.\n'
+            'You are executing the molthub skill "medium-post". Its procedure and seed rules follow.\n'
             "Follow them exactly. Do not use tools, edit files, or ask to continue; answer in text."
         )
     else:

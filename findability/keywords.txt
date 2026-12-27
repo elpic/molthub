@@ -1,4 +1,4 @@
-# Target queries for https://elpic.github.io/molt/
+# Target queries for https://getmolthub.dev/
 # One keyword per line. Comments and blank lines are ignored.
 agent skills
 ai agent skills

@@ -179,16 +179,16 @@ jobs:
           VERSION: ${{ steps.guard.outputs.deploy_version }}
         run: |
           set -euo pipefail
-          page="$RUNNER_TEMP/molt-page.html"
+          page="$RUNNER_TEMP/molthub-page.html"
           for _ in $(seq 1 120); do
-            if curl -fsSL "https://elpic.github.io/molt/?delivery=$GITHUB_RUN_ID" -o "$page"; then
+            if curl -fsSL "https://getmolthub.dev/?delivery=$GITHUB_RUN_ID" -o "$page"; then
               if [ -z "$VERSION" ] || grep -q "$VERSION" "$page"; then
                 {
                   echo "### Delivered"
                   if [ -n "$VERSION" ]; then
-                    echo "https://elpic.github.io/molt/ shows $VERSION"
+                    echo "https://getmolthub.dev/ shows $VERSION"
                   else
-                    echo "https://elpic.github.io/molt/ is live"
+                    echo "https://getmolthub.dev/ is live"
                   fi
                 } >> "$GITHUB_STEP_SUMMARY"
                 exit 0

@@ -25,11 +25,11 @@ permissions:
 
 env:
   PROMPTFOO_VERSION: "0.127.0"
-  MOLT_EVAL_TRANSPORT: http
-  MOLT_EVAL_MODEL: ${{ inputs.model || vars.MOLT_EVAL_MODEL || 'minimax-m2.7' }}
-  MOLT_EVAL_SKIP_HISTORY: "1"
-  MOLT_EVAL_CONCURRENCY: "2"
-  MOLT_EVAL_CONFIG: evals/nightly.yaml
+  MOLTHUB_EVAL_TRANSPORT: http
+  MOLTHUB_EVAL_MODEL: ${{ inputs.model || vars.MOLTHUB_EVAL_MODEL || 'minimax-m2.7' }}
+  MOLTHUB_EVAL_SKIP_HISTORY: "1"
+  MOLTHUB_EVAL_CONCURRENCY: "2"
+  MOLTHUB_EVAL_CONFIG: evals/nightly.yaml
 
 jobs:
   behavior:
@@ -77,7 +77,7 @@ jobs:
           set -euo pipefail
           tag=$(git describe --tags --abbrev=0 2>/dev/null || echo HEAD)
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          MOLT_PROMPT_REF="$tag" MOLT_EVAL_LABEL="baseline-$tag" \
+          MOLTHUB_PROMPT_REF="$tag" MOLTHUB_EVAL_LABEL="baseline-$tag" \
             bash scripts/run-evals.sh > baseline.log 2>&1 || true
           cat baseline.log
           sed -n 's/^results_file=//p' baseline.log > baseline.path
@@ -87,7 +87,7 @@ jobs:
         id: current
         run: |
           set -euo pipefail
-          MOLT_EVAL_LABEL=current \
+          MOLTHUB_EVAL_LABEL=current \
             bash scripts/run-evals.sh > current.log 2>&1 || true
           cat current.log
           sed -n 's/^results_file=//p' current.log > current.path
@@ -123,8 +123,8 @@ jobs:
             echo "## Behavior evals"
             echo ""
             echo "- baseline: ${{ steps.baseline.outputs.tag }}"
-            echo "- model: $MOLT_EVAL_MODEL"
-            echo "- transport: $MOLT_EVAL_TRANSPORT"
+            echo "- model: $MOLTHUB_EVAL_MODEL"
+            echo "- transport: $MOLTHUB_EVAL_TRANSPORT"
             echo ""
             cat compare.md 2>/dev/null || echo "comparison did not run"
           } >> "$GITHUB_STEP_SUMMARY"

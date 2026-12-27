@@ -1,11 +1,11 @@
 ---
-description: Merge unsynced molt fallback blocks into the YAML store. Runs automatically at session start; use this to force it.
+description: Merge unsynced molthub fallback blocks into the YAML store. Runs automatically at session start; use this to force it.
 disable-model-invocation: true
 ---
 
-Reconcile the molt fallback queue now, without waiting for the next session start.
+Reconcile the molthub fallback queue now, without waiting for the next session start.
 
-1. Find every `molt:<skill>` block in harness memory marked `unsynced: true`. The block holds YAML: `unsynced`, `updated`, and a `rules` list.
+1. Find every `molthub:<skill>` block in harness memory marked `unsynced: true`. The block holds YAML: `unsynced`, `updated`, and a `rules` list.
 2. For each block, read `rules-<skill>.yml` with `bash <pack>/scripts/store.sh read rules-<skill>.yml`.
 3. Merge by rule id:
    - keep every evidence item;

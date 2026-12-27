@@ -3,20 +3,20 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml"]
 # ///
-"""Convert a legacy Markdown molt rule file to the YAML store.
+"""Convert a legacy Markdown molthub rule file to the YAML store.
 
 Reads one `<skill>.md` from a gist or a local file, parses the Active,
 Probation, and Retired sections, and emits `rules-<skill>.yml` per
 protocol/rules-format.md. Read-only: it never edits the gist.
 
   uv run --no-project --with pyyaml scripts/migrate_rule_store.py \
-    --store <gist-id> --skill debugging --out /tmp/molt-yaml
+    --store <gist-id> --skill debugging --out /tmp/molthub-yaml
 
   uv run --no-project --with pyyaml scripts/migrate_rule_store.py \
     --file debugging.md --skill debugging --stdout
 
   uv run --no-project --with pyyaml scripts/migrate_rule_store.py \
-    --check /tmp/molt-yaml/rules-debugging.yml
+    --check /tmp/molthub-yaml/rules-debugging.yml
 """
 
 from __future__ import annotations
@@ -290,7 +290,7 @@ RuleDumper.add_representer(str, _represent_string)
 
 def to_yaml(document: dict) -> str:
     """Render the document with a stable header and key order."""
-    header = "# molt, one file per skill. Schema: protocol/rules-format.md\n"
+    header = "# molthub, one file per skill. Schema: protocol/rules-format.md\n"
     body = yaml.dump(
         document,
         Dumper=RuleDumper,
@@ -341,7 +341,7 @@ def main() -> int:
     parser.add_argument("--filename", help="gist file name, defaults to <skill>.md")
     parser.add_argument("--prefix", help="rule prefix, inferred from the ids")
     parser.add_argument("--updated", help="updated date, inferred from the file")
-    parser.add_argument("--out", type=Path, default=Path("/tmp/molt-yaml"))
+    parser.add_argument("--out", type=Path, default=Path("/tmp/molthub-yaml"))
     parser.add_argument("--stdout", action="store_true", help="print the YAML instead of writing it")
     parser.add_argument("--check", type=Path, help="validate an existing YAML file")
     args = parser.parse_args()

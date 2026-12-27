@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commands · molt</title>
-<meta name="description" content="Ten molt commands for reading, writing, reviewing, and syncing the shared rule store. Prompt files, not a runtime.">
+<title>Commands · molthub</title>
+<meta name="description" content="Ten molthub commands for reading, writing, reviewing, and syncing the shared rule store. Prompt files, not a runtime.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -35,29 +36,33 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><span>commands</span>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../">elpic</a><span>/</span><a href="../../">molthub</a><span>/</span><span>commands</span>
+  <nav><a href="../../">Home</a><a href="../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">commands</p>
   <h1>The store, from the prompt.</h1>
   <p class="lede">Ten prompt files for the shared rule store. They use the GitHub CLI you already have and do not run a server.</p>
   <ul class="guides">
-    <li><a href="/molt/docs/commands/inspect/">inspect</a><p>List skills, rule counts, topics, confidence, and flags. Add <code>--open</code> to open the store in the browser.</p></li>
-    <li><a href="/molt/docs/commands/add/">add</a><p>Write one rule with dated evidence, then read it back and prove it persisted.</p></li>
-    <li><a href="/molt/docs/commands/review/">review</a><p>Score one skill and propose confirm, refine, or retire changes before writing.</p></li>
-    <li><a href="/molt/docs/commands/sync/">sync</a><p>Merge unsynced fallback blocks at session start or on demand.</p></li>
-    <li><a href="/molt/docs/commands/doctor/">doctor</a><p>Check the pack, links, store pointer, and backend reachability.</p></li>
-    <li><a href="/molt/docs/commands/new/">new</a><p>Scaffold a local skill without touching the shared pack.</p></li>
-    <li><a href="/molt/docs/commands/history/">history</a><p>Read the store's revisions and the evidence item behind each rule change.</p></li>
-    <li><a href="/molt/docs/commands/clear/">clear</a><p>Remove a skill, a topic, the seed-only files, or everything. A versioned backend keeps every revision.</p></li>
-    <li><a href="/molt/docs/commands/eval/">eval</a><p>Score whether the store is evolving: evidence, additions, retirements, confidence, stale rules, and topics past review. <code>--strict</code> fails when a skill stalls.</p></li>
-    <li><a href="/molt/docs/commands/evals/">evals</a><p>Run the YAML behavior cases: input plus expected output, through promptfoo and OpenCode, with a pass-rate history that shows whether prompts improved.</p></li>
+    <li><a href="../../docs/commands/inspect/">inspect</a><p>List skills, rule counts, topics, confidence, and flags. Add <code>--open</code> to open the store in the browser.</p></li>
+    <li><a href="../../docs/commands/add/">add</a><p>Write one rule with dated evidence, then read it back and prove it persisted.</p></li>
+    <li><a href="../../docs/commands/review/">review</a><p>Score one skill and propose confirm, refine, or retire changes before writing.</p></li>
+    <li><a href="../../docs/commands/sync/">sync</a><p>Merge unsynced fallback blocks at session start or on demand.</p></li>
+    <li><a href="../../docs/commands/doctor/">doctor</a><p>Check the pack, links, store pointer, and backend reachability.</p></li>
+    <li><a href="../../docs/commands/new/">new</a><p>Scaffold a local skill without touching the shared pack.</p></li>
+    <li><a href="../../docs/commands/history/">history</a><p>Read the store's revisions and the evidence item behind each rule change.</p></li>
+    <li><a href="../../docs/commands/clear/">clear</a><p>Remove a skill, a topic, the seed-only files, or everything. A versioned backend keeps every revision.</p></li>
+    <li><a href="../../docs/commands/eval/">eval</a><p>Score whether the store is evolving: evidence, additions, retirements, confidence, stale rules, and topics past review. <code>--strict</code> fails when a skill stalls.</p></li>
+    <li><a href="../../docs/commands/evals/">evals</a><p>Run the YAML behavior cases: input plus expected output, through promptfoo and OpenCode, with a pass-rate history that shows whether prompts improved.</p></li>
   </ul>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../">molthub</a><span>·</span><a href="../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

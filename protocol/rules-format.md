@@ -2,12 +2,12 @@
 
 One `rules-<skill>.yml` per skill. The file is plain YAML, so a human, an agent, and a
 diff viewer all read the same thing. The canonical copy is in the shared gist;
-the offline fallback is a `molt:<skill>` block in harness memory.
+the offline fallback is a `molthub:<skill>` block in harness memory.
 
 ## Anatomy
 
 ```yaml
-# molt, one file per skill
+# molthub, one file per skill
 version: 1
 skill: debugging
 prefix: D
@@ -231,7 +231,7 @@ file and the schema are identical either way. Read and write it through
 `scripts/store.sh`, never `gh` or the filesystem directly.
 
 When the store is unreachable, the skill writes the same shape to a
-`molt:<skill>` block in harness memory and marks it `unsynced`; the next
+`molthub:<skill>` block in harness memory and marks it `unsynced`; the next
 reachable run merges it back.
 
 There is no `RULES.md` in the skill folder. See [`artifact.md`](artifact.md) for

@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>molt inspect: read the rule store</title>
-<meta name="description" content="Use /molt/inspect to list every skill, rule status, topic confidence, and unsynced fallback block. Add --open to open the gist in the browser.">
+<title>molthub inspect: read the rule store</title>
+<meta name="description" content="Use /molthub/inspect to list every skill, rule status, topic confidence, and unsynced fallback block. Add --open to open the gist in the browser.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/inspect/">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/inspect/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="molt inspect: read the rule store">
-<meta property="og:description" content="Use /molt/inspect to list every skill, rule status, topic confidence, and unsynced fallback block. Add --open to open the gist in the browser.">
-<meta property="og:url" content="https://elpic.github.io/molt/docs/commands/inspect/">
-<meta property="og:image" content="https://elpic.github.io/molt/og.png">
+<meta property="og:title" content="molthub inspect: read the rule store">
+<meta property="og:description" content="Use /molthub/inspect to list every skill, rule status, topic confidence, and unsynced fallback block. Add --open to open the gist in the browser.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/inspect/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="molt inspect: read the rule store">
-<meta name="twitter:description" content="Use /molt/inspect to list every skill, rule status, topic confidence, and unsynced fallback block. Add --open to open the gist in the browser.">
+<meta name="twitter:title" content="molthub inspect: read the rule store">
+<meta name="twitter:description" content="Use /molthub/inspect to list every skill, rule status, topic confidence, and unsynced fallback block. Add --open to open the gist in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -51,42 +52,46 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molt inspect: read the rule store","description":"Use /molt/inspect to list every skill, rule status, topic confidence, and unsynced fallback block. Add --open to open the gist in the browser.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molt"},"mainEntityOfPage":"https://elpic.github.io/molt/docs/commands/inspect/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub inspect: read the rule store","description":"Use /molthub/inspect to list every skill, rule status, topic confidence, and unsynced fallback block. Add --open to open the gist in the browser.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/inspect/"}</script>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><a href="/molt/docs/commands/">commands</a>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../../">elpic</a><span>/</span><a href="../../../">molthub</a><span>/</span><a href="../../../docs/commands/">commands</a>
+  <nav><a href="../../../">Home</a><a href="../../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">command</p>
   <h1>inspect</h1>
-  <p class="usage">/molt/inspect [scope] [--open]</p>
+  <p class="usage">/molthub/inspect [scope] [--open]</p>
   <p class="meta">Updated 2026-12-06 · read-only</p>
-  <article><p><code>/molt/inspect</code> is the read-only view of the store. It answers one question: what does molt know right now? It reads the gist and the fallback blocks, then prints a compact report. It never writes.</p>
+  <article><p><code>/molthub/inspect</code> is the read-only view of the store. It answers one question: what does molthub know right now? It reads the gist and the fallback blocks, then prints a compact report. It never writes.</p>
 
 <h2>What it shows</h2>
 <ul>
 <li><strong>Skills.</strong> Every <code>rules-&lt;skill&gt;.yml</code> in the gist with `active`, `probation`, and `retired` counts, the oldest evidence date, and any rule that has no evidence line.</li>
 <li><strong>Topics.</strong> <code>topic-*.md</code> files with confidence, updated date, and review after, read through <code>topics.yml</code> when it exists. Overdue topics are flagged.</li>
 <li><strong>Unseeded skills.</strong> Skills that have no file in the gist yet, so you know a first run will create one.</li>
-<li><strong>Fallback queue.</strong> Any <code>molt:&lt;skill&gt;</code> block marked <code>unsynced: true</code>.</li>
+<li><strong>Fallback queue.</strong> Any <code>molthub:&lt;skill&gt;</code> block marked <code>unsynced: true</code>.</li>
 </ul>
 
 <h2>Usage</h2>
-<pre><code>/molt/inspect
-/molt/inspect debugging
-/molt/inspect --open</code></pre>
+<pre><code>/molthub/inspect
+/molthub/inspect debugging
+/molthub/inspect --open</code></pre>
 <p>Scope it to one skill or one topic name. With no argument it reports everything.</p>
 
 <h2>Open the store</h2>
 <p><code>--open</code> asks the store client, <code>store.sh open</code>, to open the backend: a gist in the browser, a directory in the file manager, or whatever the custom backend supports. The report still prints, so you can inspect the summary and edit the raw files in one step.</p>
 
 <h2>How it finds the store</h2>
-<p>It reads the <code>STORE:</code> line from the molt block in harness memory and calls <code>store.sh</code>, which resolves a gist, a directory, or a custom program. If no store is configured it stops and tells you to run the installer with <code>--store</code> instead of guessing. If the backend is unreachable it reads the fallback blocks and says so.</p>
+<p>It reads the <code>STORE:</code> line from the molthub block in harness memory and calls <code>store.sh</code>, which resolves a gist, a directory, or a custom program. If no store is configured it stops and tells you to run the installer with <code>--store</code> instead of guessing. If the backend is unreachable it reads the fallback blocks and says so.</p>
 
 <h2>What it does not do</h2>
-<p>Inspect never seeds, repairs, or updates a rule. Use <code>/molt/add</code> to write one rule, <code>/molt/review</code> to change a skill after an evaluation, and <code>/molt/sync</code> to flush the fallback queue.</p>
+<p>Inspect never seeds, repairs, or updates a rule. Use <code>/molthub/add</code> to write one rule, <code>/molthub/review</code> to change a skill after an evaluation, and <code>/molthub/sync</code> to flush the fallback queue.</p>
 
 <h2>Output</h2>
 <pre><code>skill        active  probation  retired  oldest confirmed
@@ -98,9 +103,9 @@ hexagonal     0.8         2026-11-22  2027-02-22
 
 flags: debugging D11 has no evidence; 1 unsynced block in ~/.claude/CLAUDE.md</code></pre>
 <p>A fresh gist lists every skill as unseeded. That is expected: the first real run creates the skill file from its seed rules.</p></article>
-  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molt/inspect [scope] [--open]</code>. Claude Code: <code>/molt:inspect [scope] [--open]</code>. Install with <code>curl -fsSL https://elpic.github.io/molt/install.sh | bash</code>.</aside>
-  <p class="more"><a href="/molt/docs/commands/">All commands</a> · <a href="/molt/docs/">Guides</a> · <a href="/molt/">Home</a></p>
+  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molthub/inspect [scope] [--open]</code>. Claude Code: <code>/molthub:inspect [scope] [--open]</code>. Install with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>.</aside>
+  <p class="more"><a href="../../../docs/commands/">All commands</a> · <a href="../../../docs/">Guides</a> · <a href="../../../">Home</a></p>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../../">molthub</a><span>·</span><a href="../../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

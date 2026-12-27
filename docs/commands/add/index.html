@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>molt add: write one evidence-backed rule</title>
-<meta name="description" content="Use /molt/add to append one rule to a skill file in the gist. It seeds a missing file, merges by rule id, writes, and reads back.">
+<title>molthub add: write one evidence-backed rule</title>
+<meta name="description" content="Use /molthub/add to append one rule to a skill file in the gist. It seeds a missing file, merges by rule id, writes, and reads back.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/add/">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/add/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="molt add: write one evidence-backed rule">
-<meta property="og:description" content="Use /molt/add to append one rule to a skill file in the gist. It seeds a missing file, merges by rule id, writes, and reads back.">
-<meta property="og:url" content="https://elpic.github.io/molt/docs/commands/add/">
-<meta property="og:image" content="https://elpic.github.io/molt/og.png">
+<meta property="og:title" content="molthub add: write one evidence-backed rule">
+<meta property="og:description" content="Use /molthub/add to append one rule to a skill file in the gist. It seeds a missing file, merges by rule id, writes, and reads back.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/add/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="molt add: write one evidence-backed rule">
-<meta name="twitter:description" content="Use /molt/add to append one rule to a skill file in the gist. It seeds a missing file, merges by rule id, writes, and reads back.">
+<meta name="twitter:title" content="molthub add: write one evidence-backed rule">
+<meta name="twitter:description" content="Use /molthub/add to append one rule to a skill file in the gist. It seeds a missing file, merges by rule id, writes, and reads back.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -51,24 +52,28 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molt add: write one evidence-backed rule","description":"Use /molt/add to append one rule to a skill file in the gist. It seeds a missing file, merges by rule id, writes, and reads back.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molt"},"mainEntityOfPage":"https://elpic.github.io/molt/docs/commands/add/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub add: write one evidence-backed rule","description":"Use /molthub/add to append one rule to a skill file in the gist. It seeds a missing file, merges by rule id, writes, and reads back.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/add/"}</script>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><a href="/molt/docs/commands/">commands</a>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../../">elpic</a><span>/</span><a href="../../../">molthub</a><span>/</span><a href="../../../docs/commands/">commands</a>
+  <nav><a href="../../../">Home</a><a href="../../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">command</p>
   <h1>add</h1>
-  <p class="usage">/molt/add &lt;skill&gt; &lt;rule&gt;</p>
+  <p class="usage">/molthub/add &lt;skill&gt; &lt;rule&gt;</p>
   <p class="meta">Updated 2026-12-06 · writes the gist</p>
-  <article><p><code>/molt/add</code> writes one rule to one skill file in the gist. It is the manual version of the persist step in the evolve loop: evidence first, one change, then a read-back.</p>
+  <article><p><code>/molthub/add</code> writes one rule to one skill file in the gist. It is the manual version of the persist step in the evolve loop: evidence first, one change, then a read-back.</p>
 
 <h2>Usage</h2>
-<pre><code>/molt/add debugging "Log the failing seed before bisecting a flaky test."
-/molt/add code-review "Lead with blocking findings, then nits."
-/molt/add topic hexagonal-architecture "Ports and adapters fit when the domain has more than one delivery edge."</code></pre>
+<pre><code>/molthub/add debugging "Log the failing seed before bisecting a flaky test."
+/molthub/add code-review "Lead with blocking findings, then nits."
+/molthub/add topic hexagonal-architecture "Ports and adapters fit when the domain has more than one delivery edge."</code></pre>
 
 <h2>What happens</h2>
 <ol>
@@ -92,10 +97,10 @@
 </ul>
 
 <h2>When not to use it</h2>
-<p>If the run was not evaluated, do not add anything. If a rule needs to be narrowed, confirmed, or retired, use <code>/molt/review</code>.</p></article>
-  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molt/add &lt;skill&gt; &lt;rule&gt;</code>. Claude Code: <code>/molt:add &lt;skill&gt; &lt;rule&gt;</code>. Install with <code>curl -fsSL https://elpic.github.io/molt/install.sh | bash</code>.</aside>
-  <p class="more"><a href="/molt/docs/commands/">All commands</a> · <a href="/molt/docs/">Guides</a> · <a href="/molt/">Home</a></p>
+<p>If the run was not evaluated, do not add anything. If a rule needs to be narrowed, confirmed, or retired, use <code>/molthub/review</code>.</p></article>
+  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molthub/add &lt;skill&gt; &lt;rule&gt;</code>. Claude Code: <code>/molthub:add &lt;skill&gt; &lt;rule&gt;</code>. Install with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>.</aside>
+  <p class="more"><a href="../../../docs/commands/">All commands</a> · <a href="../../../docs/">Guides</a> · <a href="../../../">Home</a></p>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../../">molthub</a><span>·</span><a href="../../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

@@ -1,44 +1,44 @@
-// Promptfoo provider that runs the molt skill prompt through the OpenCode CLI.
+// Promptfoo provider that runs the molthub skill prompt through the OpenCode CLI.
 //
 // The prompt is assembled from the skill under test, optional store rules, and
 // the case input. No tools run: the model answers in text, so the assertion
 // tests the prompt, not the agent's environment.
 //
 // Environment:
-//   MOLT_PACK             pack root (default: this repo)
-//   MOLT_EVAL_MODEL       provider/model passed to `opencode run -m`
-//   MOLT_PROMPT_REF       git ref to read SKILL.md from, for baseline comparisons
-//   MOLT_EVAL_WITH_STORE  "1" to append the live store rules for the skill
-//   MOLT_EVAL_TRANSPORT   "cli" (default locally) or "http" (OpenCode Zen API)
-//   MOLT_EVAL_API_URL     chat completions URL for the http transport
+//   MOLTHUB_PACK             pack root (default: this repo)
+//   MOLTHUB_EVAL_MODEL       provider/model passed to `opencode run -m`
+//   MOLTHUB_PROMPT_REF       git ref to read SKILL.md from, for baseline comparisons
+//   MOLTHUB_EVAL_WITH_STORE  "1" to append the live store rules for the skill
+//   MOLTHUB_EVAL_TRANSPORT   "cli" (default locally) or "http" (OpenCode Zen API)
+//   MOLTHUB_EVAL_API_URL     chat completions URL for the http transport
 //   OPENCODE_API_KEY      bearer token for the http transport
-//   MOLT_EVAL_RETRIES     retries for an empty or failed HTTP response (default 2)
-//   MOLT_EVAL_RETRY_DELAY_MS  base delay between retries (default 2000)
-//   MOLT_EVAL_TIMEOUT_MS  per-case timeout (default 180000)
+//   MOLTHUB_EVAL_RETRIES     retries for an empty or failed HTTP response (default 2)
+//   MOLTHUB_EVAL_RETRY_DELAY_MS  base delay between retries (default 2000)
+//   MOLTHUB_EVAL_TIMEOUT_MS  per-case timeout (default 180000)
 
 const { execFileSync, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const PACK = process.env.MOLT_PACK || path.resolve(__dirname, '..');
-const LOCAL = process.env.MOLT_LOCAL_DIR || path.join(os.homedir(), '.molt-local');
-const TIMEOUT = Number(process.env.MOLT_EVAL_TIMEOUT_MS || 180000);
+const PACK = process.env.MOLTHUB_PACK || path.resolve(__dirname, '..');
+const LOCAL = process.env.MOLTHUB_LOCAL_DIR || path.join(os.homedir(), '.molthub-local');
+const TIMEOUT = Number(process.env.MOLTHUB_EVAL_TIMEOUT_MS || 180000);
 const API_URL =
-  process.env.MOLT_EVAL_API_URL || 'https://opencode.ai/zen/v1/chat/completions';
+  process.env.MOLTHUB_EVAL_API_URL || 'https://opencode.ai/zen/v1/chat/completions';
 
 function transport() {
-  if (process.env.MOLT_EVAL_TRANSPORT) {
-    return process.env.MOLT_EVAL_TRANSPORT;
+  if (process.env.MOLTHUB_EVAL_TRANSPORT) {
+    return process.env.MOLTHUB_EVAL_TRANSPORT;
   }
-  if (process.env.OPENCODE_API_KEY && process.env.MOLT_EVAL_MODEL) {
+  if (process.env.OPENCODE_API_KEY && process.env.MOLTHUB_EVAL_MODEL) {
     return 'http';
   }
   return 'cli';
 }
 
 function readSkill(skill) {
-  const ref = process.env.MOLT_PROMPT_REF;
+  const ref = process.env.MOLTHUB_PROMPT_REF;
   if (ref) {
     try {
       return execFileSync(
@@ -60,7 +60,7 @@ function readSkill(skill) {
 }
 
 function readRules(skill) {
-  if (process.env.MOLT_EVAL_WITH_STORE !== '1') {
+  if (process.env.MOLTHUB_EVAL_WITH_STORE !== '1') {
     return '';
   }
   try {
@@ -96,7 +96,7 @@ function buildPrompt(skill, input, extraRules, promptFile) {
 
   const rules = extraRules || readRules(skill);
   return [
-    `You are executing the molt skill "${skill}". Its procedure and seed rules follow.`,
+    `You are executing the molthub skill "${skill}". Its procedure and seed rules follow.`,
     'Follow them exactly. Do not use tools, edit files, or ask to continue; answer in text.',
     '',
     readSkill(skill).trim(),
@@ -131,8 +131,8 @@ function textFromJsonLines(stdout) {
 
 function runCli(task) {
   const args = ['run', '--format', 'json', '--archived'];
-  if (process.env.MOLT_EVAL_MODEL) {
-    args.push('-m', process.env.MOLT_EVAL_MODEL);
+  if (process.env.MOLTHUB_EVAL_MODEL) {
+    args.push('-m', process.env.MOLTHUB_EVAL_MODEL);
   }
   args.push(task);
   // detached + a group kill: opencode can spawn a server child that keeps the
@@ -198,16 +198,16 @@ async function httpOnce(task, key, model) {
 
 async function runHttp(task) {
   const key = process.env.OPENCODE_API_KEY;
-  const model = process.env.MOLT_EVAL_MODEL;
+  const model = process.env.MOLTHUB_EVAL_MODEL;
   if (!key) {
     throw new Error('OPENCODE_API_KEY is required for the http transport');
   }
   if (!model) {
-    throw new Error('MOLT_EVAL_MODEL is required for the http transport');
+    throw new Error('MOLTHUB_EVAL_MODEL is required for the http transport');
   }
 
-  const retries = Number(process.env.MOLT_EVAL_RETRIES || 2);
-  const baseDelay = Number(process.env.MOLT_EVAL_RETRY_DELAY_MS || 2000);
+  const retries = Number(process.env.MOLTHUB_EVAL_RETRIES || 2);
+  const baseDelay = Number(process.env.MOLTHUB_EVAL_RETRY_DELAY_MS || 2000);
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
@@ -229,7 +229,7 @@ class OpenCodeProvider {
   }
 
   id() {
-    return 'molt-opencode';
+    return 'molthub-opencode';
   }
 
   async callApi(_prompt, context) {
@@ -254,8 +254,8 @@ class OpenCodeProvider {
         metadata: {
           skill,
           transport: mode,
-          model: process.env.MOLT_EVAL_MODEL || '(opencode default)',
-          prompt_ref: process.env.MOLT_PROMPT_REF || 'working tree',
+          model: process.env.MOLTHUB_EVAL_MODEL || '(opencode default)',
+          prompt_ref: process.env.MOLTHUB_PROMPT_REF || 'working tree',
         },
       };
     } catch (error) {

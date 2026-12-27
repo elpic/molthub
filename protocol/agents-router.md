@@ -1,11 +1,11 @@
-# molt — agent router
+# molthub — agent router
 
 <!-- Append this block to AGENTS.md, GEMINI.md, CLAUDE.md, or an always-on Cursor
      rule. Fill in the STORE id and the fallback memory slot. -->
 
 ## Portable skills
 
-This machine keeps portable skills in `~/.molt/skills/`. Each one is a folder
+This machine keeps portable skills in `~/.molthub/skills/`. Each one is a folder
 with a stable procedure (`SKILL.md`), an eval rubric (`EVAL.md`), and the
 learning loop (`LEARNING.md`).
 
@@ -18,7 +18,7 @@ Before starting a task that matches a skill below:
 
 1. Load `rules-<skill>.yml` through the store client:
    `bash <pack>/scripts/store.sh read rules-<skill>.yml`. Say so in one line
-   before acting: `molt: <skill> — <active> active, <probation> probation`.
+   before acting: `molthub: <skill> — <active> active, <probation> probation`.
 2. Read `topics.yml` when it exists and load the `topic-*.md` files the task
    touches. If a central topic is missing or thin, research 1–3 primary sources
    first, write the topic file, and add it to the index (creating `topics.yml`
@@ -30,7 +30,7 @@ Before starting a task that matches a skill below:
 5. After the task, re-read the gist files and write back at most one rule change
    and one topic change, with dated evidence and sources. Read them back.
 
-If the gist is unreachable, use the `molt:<skill>` block in the memory slot,
+If the gist is unreachable, use the `molthub:<skill>` block in the memory slot,
 mark it `unsynced: true`, and reconcile at the start of the next reachable run. Defer topic
 learning. Never create a separate rules file.
 

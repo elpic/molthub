@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test the molt status summary without touching the real pack or store."""
+"""Test the molthub status summary without touching the real pack or store."""
 
 from __future__ import annotations
 
@@ -53,9 +53,9 @@ def main() -> int:
         env = os.environ.copy()
         env.update(
             {
-                "MOLT_DIR": str(pack),
-                "MOLT_LOCAL_DIR": str(root / "local"),
-                "MOLT_CACHE_DIR": str(root / "cache"),
+                "MOLTHUB_DIR": str(pack),
+                "MOLTHUB_LOCAL_DIR": str(root / "local"),
+                "MOLTHUB_CACHE_DIR": str(root / "cache"),
                 "CLAUDE_CONFIG_DIR": str(memory),
                 "OPENCODE_CONFIG_DIR": str(other),
             }
