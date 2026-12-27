@@ -3,7 +3,7 @@
 This directory holds the same briefs and the same checks, run against three
 prompts:
 
-- `molt-medium-post` — `skills/medium-post/SKILL.md` in this repo.
+- `molthub-medium-post` — `skills/medium-post/SKILL.md` in this repo.
 - `current-medium-story` — the writing guidance extracted verbatim from
   `~/.config/opencode/skills/medium-story/SKILL.md` and
   `medium-writer/playbooks/medium-hook.md`, with the Dia and publishing steps
@@ -18,14 +18,14 @@ prompts:
 The checks are `evals/medium_review.py`, derived from `medium-writer`'s
 `docs/review-criteria.md`. The comparison is about the **draft**, not the
 publishing pipeline: the baseline prompt normally runs inside Dia with tooling,
-while this run has tools disabled. That is the point — the molt skill is meant to
+while this run has tools disabled. That is the point — the molthub skill is meant to
 produce the same bar without the environment.
 
 ## Latest result
 
 2026-12-08, `opencode-go/deepseek-v4.1-flash`, 2 repeats on 3 briefs:
 
-| check | molt-medium-post | current-writing |
+| check | molthub-medium-post | current-writing |
 |---|---:|---:|
 | Title 40-70 | 6/6 | 6/6 |
 | Subtitle 80-160 | 6/6 | 6/6 |

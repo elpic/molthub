@@ -22,6 +22,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from site_links import relativize_paths
+
 API_URL = "https://opencode.ai/zen/v1/chat/completions"
 ALLOWED_TAGS = {
     "a", "p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "code", "pre",
@@ -47,7 +49,7 @@ def build_prompt(keyword: str, brief: str, top: dict | None) -> str:
     source = ""
     if top:
         source = f'\nCurrent top result: {top.get("site", "")}: {top.get("title", "")}\n'
-    return f"""You are writing one documentation page for molt, an open-source pack of self-evolving agent skills.
+    return f"""You are writing one documentation page for molthub, an open-source pack of self-evolving agent skills.
 
 Target query: {keyword}
 {source}
@@ -69,7 +71,7 @@ Body rules:
 - Do not include an h1. The template provides it.
 - Do not include script, style, iframe, images, or event handlers.
 - Cite the sources from the brief with links.
-- Link to https://elpic.github.io/molt/ and https://github.com/elpic/molt/tree/main/protocol.
+- Link to https://getmolthub.dev/ and https://github.com/elpic/molthub/tree/main/protocol.
 - Direct, technical voice. No hype. No em dashes. No invented statistics.
 """
 
@@ -95,7 +97,7 @@ def _request(prompt: str, model: str) -> dict:
     request = urllib.request.Request(API_URL, data=payload, method="POST")
     request.add_header("Authorization", f"Bearer {key}")
     request.add_header("Content-Type", "application/json")
-    request.add_header("User-Agent", "molt-findability-act/1.0")
+    request.add_header("User-Agent", "molthub-findability-act/1.0")
 
     last = ""
     for attempt in range(3):
@@ -212,7 +214,7 @@ def render_index(template: str, pages: list[dict]) -> str:
     items = []
     for item in pages:
         items.append(
-            f'<li><a href="/molt/{item["slug"]}/">{html.escape(item["title"])}</a>'
+            f'<li><a href="/molthub/{item["slug"]}/">{html.escape(item["title"])}</a>'
             f'<p>{html.escape(item["description"])}</p></li>'
         )
     return template.replace("{{ITEMS}}", "\n  ".join(items))
@@ -289,7 +291,7 @@ def main() -> int:
     index_template = args.index_template.read_text(encoding="utf-8")
     (docs / "index.html").write_text(render_index(index_template, pages), encoding="utf-8")
 
-    url = f"https://elpic.github.io/molt/{slug}/"
+    url = f"https://getmolthub.dev/{slug}/"
     sitemap = args.sitemap.read_text(encoding="utf-8")
     if url not in sitemap:
         entry = (
@@ -305,10 +307,12 @@ def main() -> int:
 
     home = args.home.read_text(encoding="utf-8")
     home = home.replace(
-        'href="https://github.com/elpic/molt/blob/main/install.md"',
-        'href="/molt/docs/"',
+        'href="https://github.com/elpic/molthub/blob/main/install.md"',
+        'href="/molthub/docs/"',
     )
     args.home.write_text(home, encoding="utf-8")
+
+    relativize_paths([page_path, docs / "index.html", args.home], Path("."))
 
     branch = f"findability/{slug}-{date}"
     pr = {

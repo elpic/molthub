@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>molt new: scaffold a local skill</title>
-<meta name="description" content="Use /molt/new to create a skill in ~/.molt-local/skills from the template, link it into Claude Code and OpenCode, and keep it out of the pack.">
+<title>molthub new: scaffold a local skill</title>
+<meta name="description" content="Use /molthub/new to create a skill in ~/.molthub-local/skills from the template, link it into Claude Code and OpenCode, and keep it out of the pack.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/new/">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/new/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="molt new: scaffold a local skill">
-<meta property="og:description" content="Use /molt/new to create a skill in ~/.molt-local/skills from the template, link it into Claude Code and OpenCode, and keep it out of the pack.">
-<meta property="og:url" content="https://elpic.github.io/molt/docs/commands/new/">
-<meta property="og:image" content="https://elpic.github.io/molt/og.png">
+<meta property="og:title" content="molthub new: scaffold a local skill">
+<meta property="og:description" content="Use /molthub/new to create a skill in ~/.molthub-local/skills from the template, link it into Claude Code and OpenCode, and keep it out of the pack.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/new/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="molt new: scaffold a local skill">
-<meta name="twitter:description" content="Use /molt/new to create a skill in ~/.molt-local/skills from the template, link it into Claude Code and OpenCode, and keep it out of the pack.">
+<meta name="twitter:title" content="molthub new: scaffold a local skill">
+<meta name="twitter:description" content="Use /molthub/new to create a skill in ~/.molthub-local/skills from the template, link it into Claude Code and OpenCode, and keep it out of the pack.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -51,43 +52,47 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molt new: scaffold a local skill","description":"Use /molt/new to create a skill in ~/.molt-local/skills from the template, link it into Claude Code and OpenCode, and keep it out of the pack.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molt"},"mainEntityOfPage":"https://elpic.github.io/molt/docs/commands/new/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub new: scaffold a local skill","description":"Use /molthub/new to create a skill in ~/.molthub-local/skills from the template, link it into Claude Code and OpenCode, and keep it out of the pack.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/new/"}</script>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><a href="/molt/docs/commands/">commands</a>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../../">elpic</a><span>/</span><a href="../../../">molthub</a><span>/</span><a href="../../../docs/commands/">commands</a>
+  <nav><a href="../../../">Home</a><a href="../../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">command</p>
   <h1>new</h1>
-  <p class="usage">/molt/new &lt;name&gt;</p>
+  <p class="usage">/molthub/new &lt;name&gt;</p>
   <p class="meta">Updated 2026-12-06 · local only</p>
-  <article><p><code>/molt/new</code> scaffolds a new skill on this machine. Rules are learned and live in the gist; skills are procedures and ship in the pack. A local skill is the middle step before it is contributed upstream.</p>
+  <article><p><code>/molthub/new</code> scaffolds a new skill on this machine. Rules are learned and live in the gist; skills are procedures and ship in the pack. A local skill is the middle step before it is contributed upstream.</p>
 
 <h2>Usage</h2>
-<pre><code>/molt/new release-notes</code></pre>
+<pre><code>/molthub/new release-notes</code></pre>
 <p>Names must use lowercase letters, digits, and hyphens. The command refuses anything else.</p>
 
 <h2>What it does</h2>
 <ol>
-<li>Copies <code>skills/_template</code> to <code>~/.molt-local/skills/&lt;name&gt;</code>.</li>
+<li>Copies <code>skills/_template</code> to <code>~/.molthub-local/skills/&lt;name&gt;</code>.</li>
 <li>Rewrites <code>SKILL.md</code>, <code>EVAL.md</code>, and <code>LEARNING.md</code> for the new skill: trigger, procedure, seed rules marked unverified, and success criteria.</li>
 <li>Links it into every installed harness, or tells you to rerun the installer.</li>
 <li>Leaves the pack untouched.</li>
 </ol>
 
 <h2>Where it lives</h2>
-<p>Local skills live in <code>~/.molt-local/skills/</code>. The installer links both the pack and the local directory, so they survive <code>git pull</code>. They are not in the upstream repository and do not appear on another machine.</p>
+<p>Local skills live in <code>~/.molthub-local/skills/</code>. The installer links both the pack and the local directory, so they survive <code>git pull</code>. They are not in the upstream repository and do not appear on another machine.</p>
 
 <h2>First use</h2>
 <p>The first real run seeds <code>rules-&lt;name&gt;.yml</code> in the gist from the new skill's seed rules, as `probation`. From then on it learns like any other skill.</p>
 
 <h2>Contributing it</h2>
 <p>When the procedure is stable, copy the folder to <code>skills/&lt;name&gt;</code> in the pack and open a pull request. Do not move learned rules into the pack; they stay in the gist.</p></article>
-  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molt/new &lt;name&gt;</code>. Claude Code: <code>/molt:new &lt;name&gt;</code>. Install with <code>curl -fsSL https://elpic.github.io/molt/install.sh | bash</code>.</aside>
-  <p class="more"><a href="/molt/docs/commands/">All commands</a> · <a href="/molt/docs/">Guides</a> · <a href="/molt/">Home</a></p>
+  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molthub/new &lt;name&gt;</code>. Claude Code: <code>/molthub:new &lt;name&gt;</code>. Install with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>.</aside>
+  <p class="more"><a href="../../../docs/commands/">All commands</a> · <a href="../../../docs/">Guides</a> · <a href="../../../">Home</a></p>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../../">molthub</a><span>·</span><a href="../../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

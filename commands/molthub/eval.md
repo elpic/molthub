@@ -3,7 +3,7 @@ description: Score whether the store is evolving and whether its rules and topic
 disable-model-invocation: true
 ---
 
-Evaluate the molt store: $ARGUMENTS
+Evaluate the molthub store: $ARGUMENTS
 
 Run the evaluator from the pack:
 
@@ -34,4 +34,4 @@ work. It never writes.
 6. `--json` returns the same data for a script.
 
 Do not change the store from this command. If the user wants the proposed update
-written, point at `/molt/review` or `/molt/add`.
+written, point at `/molthub/review` or `/molthub/add`.

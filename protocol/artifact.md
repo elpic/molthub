@@ -12,7 +12,7 @@ or the filesystem directly.
 
 ```text
 gist <id>/
-├── molt.md                       # store README
+├── molthub.md                       # store README
 ├── rules-planning.yml                     # skill rules
 ├── rules-debugging.yml
 ├── rules-code-review.yml
@@ -24,7 +24,7 @@ gist <id>/
 └── topics.yml                        # topic index, created with the first topic
 ```
 
-The store holds nothing else. `molt.md` is the README, not a rule file. The gist
+The store holds nothing else. `molthub.md` is the README, not a rule file. The gist
 description also says
 what it is, and a file that no run reads is a file that drifts. No `topics.yml`
 until a topic exists, and `scripts/prune-store.sh` removes either one if an
@@ -40,7 +40,7 @@ Two kinds of files, one namespace:
 
 | File | Holds | Indexed |
 |---|---|---|
-| `molt.md` | store README | no |
+| `molthub.md` | store README | no |
 | `rules-<skill>.yml` | procedural rules for a skill | no |
 | `topic-<slug>.md` | sourced domain knowledge | yes, in `topics.yml` |
 | `topics.yml` | topic index: slug, file, confidence, dates | — |
@@ -77,12 +77,12 @@ database instead. The skill format is the same; only the transport changes.
 Create the gist once, holding the skill files and nothing else:
 
 ```bash
-mkdir -p /tmp/molt
-bash scripts/seed-store.sh --dir /tmp/molt      # writes molt.md + rules-<skill>.yml
-gh gist create --desc "molt" /tmp/molt/molt.md /tmp/molt/rules-*.yml
+mkdir -p /tmp/molthub
+bash scripts/seed-store.sh --dir /tmp/molthub      # writes molthub.md + rules-<skill>.yml
+gh gist create --desc "molthub" /tmp/molthub/molthub.md /tmp/molthub/rules-*.yml
 ```
 
-Pass `molt.md` as well as the rule files. It sorts first, and GitHub names the
+Pass `molthub.md` as well as the rule files. It sorts first, and GitHub names the
 gist after its first file, so skipping it makes the header a skill name.
 
 It prints the gist URL. Copy the id (the part after the last `/`) into the
@@ -131,7 +131,7 @@ Announce the load in one line before acting, so the user sees which rules are in
 play and whether they are still on probation:
 
 ```text
-molt: debugging — 0 active, 6 probation
+molthub: debugging — 0 active, 6 probation
 ```
 
 The counts come from the file you just read, not from memory. Say `no store` when
@@ -146,9 +146,9 @@ command fails because the store is unreachable, use the fallback (below).
 Save the document to a temporary file, then write it through the client:
 
 ```bash
-mkdir -p /tmp/molt
-# write the document to /tmp/molt/rules-debugging.yml first
-bash <pack>/scripts/store.sh write rules-debugging.yml /tmp/molt/rules-debugging.yml
+mkdir -p /tmp/molthub
+# write the document to /tmp/molthub/rules-debugging.yml first
+bash <pack>/scripts/store.sh write rules-debugging.yml /tmp/molthub/rules-debugging.yml
 ```
 
 `write` creates the file when it does not exist and replaces it when it does.
@@ -175,8 +175,8 @@ intent. Two ways to write, and they differ in history:
   first:
 
 ```bash
-gh gist clone <id> /tmp/molt-store
-cd /tmp/molt-store
+gh gist clone <id> /tmp/molthub-store
+cd /tmp/molthub-store
 # edit rules-debugging.yml
 git commit -am "debugging: confirm D3 (+0.05); retire D6 as too slow"
 git push
@@ -212,7 +212,7 @@ the race window is tiny. A custom backend can implement stronger concurrency in
 A harness can lose `gh` auth, be offline, or run where shell is unavailable. Do
 not fall back to a local rules file. Fall back to **harness memory**:
 
-- write the compact document into a `molt:<skill>` block in the harness's memory
+- write the compact document into a `molthub:<skill>` block in the harness's memory
   file (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, or the memory tool);
 - mark the block `unsynced: true`;
 - say clearly that the change is local and not yet in the shared artifact.

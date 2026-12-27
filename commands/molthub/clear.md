@@ -3,13 +3,13 @@ description: Remove seeded or learned rules from the store, optionally reseeding
 disable-model-invocation: true
 ---
 
-Clear part of the molt store: $ARGUMENTS
+Clear part of the molthub store: $ARGUMENTS
 
 Interpret the target as one of:
 
 - `skill <name>` — remove `rules-<name>.yml`
 - `topic <slug>` — remove `topic-<slug>.md`, its entry in `topics.yml`, and `topics.yml` itself when it was the last topic
-- `all` — remove every `rules-<skill>.yml` and `topic-*.md`, and `topics.yml` when it exists. Keep `molt.md`.
+- `all` — remove every `rules-<skill>.yml` and `topic-*.md`, and `topics.yml` when it exists. Keep `molthub.md`.
 - `seeds` — remove only files whose rules are all `probation` and whose evidence notes all start with `seed:`
 
 If the scope is missing or ambiguous, list what is there and ask. Never guess before a destructive step.

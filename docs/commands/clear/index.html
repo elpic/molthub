@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>molt clear: remove seeded or learned rules from the store</title>
-<meta name="description" content="Use /molt/clear to delete a skill file, a topic, the seed-only files, or the whole rule set. It lists what goes first, and the gist keeps every revision.">
+<title>molthub clear: remove seeded or learned rules from the store</title>
+<meta name="description" content="Use /molthub/clear to delete a skill file, a topic, the seed-only files, or the whole rule set. It lists what goes first, and the gist keeps every revision.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/clear/">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/clear/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="molt clear: remove seeded or learned rules from the store">
-<meta property="og:description" content="Use /molt/clear to delete a skill file, a topic, the seed-only files, or the whole rule set. It lists what goes first, and the gist keeps every revision.">
-<meta property="og:url" content="https://elpic.github.io/molt/docs/commands/clear/">
-<meta property="og:image" content="https://elpic.github.io/molt/og.png">
+<meta property="og:title" content="molthub clear: remove seeded or learned rules from the store">
+<meta property="og:description" content="Use /molthub/clear to delete a skill file, a topic, the seed-only files, or the whole rule set. It lists what goes first, and the gist keeps every revision.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/clear/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="molt clear: remove seeded or learned rules from the store">
-<meta name="twitter:description" content="Use /molt/clear to delete a skill file, a topic, the seed-only files, or the whole rule set. It lists what goes first, and the gist keeps every revision.">
+<meta name="twitter:title" content="molthub clear: remove seeded or learned rules from the store">
+<meta name="twitter:description" content="Use /molthub/clear to delete a skill file, a topic, the seed-only files, or the whole rule set. It lists what goes first, and the gist keeps every revision.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -51,33 +52,37 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molt clear: remove seeded or learned rules from the store","description":"Use /molt/clear to delete a skill file, a topic, the seed-only files, or the whole rule set. It lists what goes first, and the gist keeps every revision.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molt"},"mainEntityOfPage":"https://elpic.github.io/molt/docs/commands/clear/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub clear: remove seeded or learned rules from the store","description":"Use /molthub/clear to delete a skill file, a topic, the seed-only files, or the whole rule set. It lists what goes first, and the gist keeps every revision.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/clear/"}</script>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><a href="/molt/docs/commands/">commands</a>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../../">elpic</a><span>/</span><a href="../../../">molthub</a><span>/</span><a href="../../../docs/commands/">commands</a>
+  <nav><a href="../../../">Home</a><a href="../../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">command</p>
   <h1>clear</h1>
-  <p class="usage">/molt/clear &lt;skill|topic|seeds|all&gt;</p>
+  <p class="usage">/molthub/clear &lt;skill|topic|seeds|all&gt;</p>
   <p class="meta">Updated 2026-12-06 · destructive</p>
-  <article><p><code>/molt/clear</code> removes rules from the store. It is the undo for a seeding experiment, a bad import, or a skill you no longer use.</p>
+  <article><p><code>/molthub/clear</code> removes rules from the store. It is the undo for a seeding experiment, a bad import, or a skill you no longer use.</p>
 
 <h2>Scopes</h2>
 <ul>
 <li><code>skill &lt;name&gt;</code> — remove <code>rules-&lt;name&gt;.yml</code> only.</li>
 <li><code>topic &lt;slug&gt;</code> — remove <code>topic-&lt;slug&gt;.md</code> and its entry in <code>topics.yml</code>, when the index exists.</li>
 <li><code>seeds</code> — remove files that still contain nothing but seed evidence. This is the one to reach for after an install that seeded everything and you do not want the hypotheses.</li>
-<li><code>all</code> — remove every skill and topic file, then <code>topics.yml</code>. Keep <code>molt.md</code>. It returns with the first new topic. The gist survives.</li>
+<li><code>all</code> — remove every skill and topic file, then <code>topics.yml</code>. Keep <code>molthub.md</code>. It returns with the first new topic. The gist survives.</li>
 </ul>
 
 <h2>Usage</h2>
-<pre><code>/molt/clear seeds
-/molt/clear skill debugging
-/molt/clear topic hexagonal-architecture
-/molt/clear all</code></pre>
+<pre><code>/molthub/clear seeds
+/molthub/clear skill debugging
+/molthub/clear topic hexagonal-architecture
+/molthub/clear all</code></pre>
 
 <h2>What it guarantees</h2>
 <ol>
@@ -88,13 +93,13 @@
 </ol>
 
 <h2>Nothing is lost</h2>
-<p>The gist keeps a revision per write, so a cleared rule is still in history. Clone the gist and <code>git revert</code> the revision, or <code>git show &lt;rev&gt;:rules-&lt;skill&gt;.yml</code> to recover a file. Use <code>/molt/history</code> to find the revision first.</p>
+<p>The gist keeps a revision per write, so a cleared rule is still in history. Clone the gist and <code>git revert</code> the revision, or <code>git show &lt;rev&gt;:rules-&lt;skill&gt;.yml</code> to recover a file. Use <code>/molthub/history</code> to find the revision first.</p>
 
 <h2>Reseeding</h2>
-<p>After a clear, <code>bash ~/.molt/scripts/seed-store.sh</code> writes the missing files again from each <code>SKILL.md</code>, as `probation` with seed evidence. The installer does this on a fresh install unless you pass <code>--no-seed</code>.</p></article>
-  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molt/clear &lt;skill|topic|seeds|all&gt;</code>. Claude Code: <code>/molt:clear &lt;skill|topic|seeds|all&gt;</code>. Install with <code>curl -fsSL https://elpic.github.io/molt/install.sh | bash</code>.</aside>
-  <p class="more"><a href="/molt/docs/commands/">All commands</a> · <a href="/molt/docs/">Guides</a> · <a href="/molt/">Home</a></p>
+<p>After a clear, <code>bash ~/.molthub/scripts/seed-store.sh</code> writes the missing files again from each <code>SKILL.md</code>, as `probation` with seed evidence. The installer does this on a fresh install unless you pass <code>--no-seed</code>.</p></article>
+  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molthub/clear &lt;skill|topic|seeds|all&gt;</code>. Claude Code: <code>/molthub:clear &lt;skill|topic|seeds|all&gt;</code>. Install with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>.</aside>
+  <p class="more"><a href="../../../docs/commands/">All commands</a> · <a href="../../../docs/">Guides</a> · <a href="../../../">Home</a></p>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../../">molthub</a><span>·</span><a href="../../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

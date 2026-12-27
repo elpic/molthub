@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Reference molt store backend, and the template for your own.
+"""Reference molthub store backend, and the template for your own.
 
 A backend is a program, in any language, that implements the CLI in
-protocol/backend.md. Point molt at it with:
+protocol/backend.md. Point molthub at it with:
 
     STORE: cmd python3 /path/to/backend-template.py /path/to/store
 
@@ -148,7 +148,7 @@ def cmd_open(root: Path) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Reference molt store backend.")
+    parser = argparse.ArgumentParser(description="Reference molthub store backend.")
     parser.add_argument("root", help="directory that holds the store files")
     parser.add_argument("command", choices=["list", "read", "write", "delete", "history", "open"])
     parser.add_argument("name", nargs="?")

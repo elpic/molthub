@@ -1,9 +1,9 @@
 ---
-description: Add one rule or topic to the YAML molt store with evidence
+description: Add one rule or topic to the YAML molthub store with evidence
 disable-model-invocation: true
 ---
 
-Add to the molt store: $ARGUMENTS
+Add to the molthub store: $ARGUMENTS
 
 Interpret the target as `<skill> <rule text>`. If the rule text is missing, ask for it and stop.
 

@@ -23,3 +23,6 @@ evals/results/
 
 # Raw comparison output; the summary lives in evals/compare/README.md
 evals/compare/results/
+
+# Static build output for Vercel
+dist/

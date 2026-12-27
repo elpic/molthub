@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HISTORY = Path(os.environ.get("MOLT_EVAL_HISTORY") or ROOT / "evals" / "history.jsonl")
+HISTORY = Path(os.environ.get("MOLTHUB_EVAL_HISTORY") or ROOT / "evals" / "history.jsonl")
 
 
 def load_results(path: Path) -> dict:
@@ -114,7 +114,7 @@ def report(last: int, as_json: bool) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Record and report molt behavior evals.")
+    parser = argparse.ArgumentParser(description="Record and report molthub behavior evals.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     rec = sub.add_parser("record", help="append one promptfoo result file to the history")

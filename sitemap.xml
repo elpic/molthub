@@ -1,95 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://elpic.github.io/molt/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://getmolthub.dev/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/agent-skills/</loc>
+    <loc>https://getmolthub.dev/agent-skills/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/ai-agent-skills/</loc>
+    <loc>https://getmolthub.dev/ai-agent-skills/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/</loc>
+    <loc>https://getmolthub.dev/docs/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/</loc>
+    <loc>https://getmolthub.dev/docs/commands/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- molt:commands:start -->
+  <!-- molthub:commands:start -->
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/inspect/</loc>
+    <loc>https://getmolthub.dev/docs/commands/inspect/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/add/</loc>
+    <loc>https://getmolthub.dev/docs/commands/add/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/review/</loc>
+    <loc>https://getmolthub.dev/docs/commands/review/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/sync/</loc>
+    <loc>https://getmolthub.dev/docs/commands/sync/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/doctor/</loc>
+    <loc>https://getmolthub.dev/docs/commands/doctor/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/new/</loc>
+    <loc>https://getmolthub.dev/docs/commands/new/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/history/</loc>
+    <loc>https://getmolthub.dev/docs/commands/history/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/clear/</loc>
+    <loc>https://getmolthub.dev/docs/commands/clear/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/eval/</loc>
+    <loc>https://getmolthub.dev/docs/commands/eval/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://elpic.github.io/molt/docs/commands/evals/</loc>
+    <loc>https://getmolthub.dev/docs/commands/evals/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-<!-- molt:commands:end -->
+<!-- molthub:commands:end -->
+  <url>
+    <loc>https://getmolthub.dev/self-evolving-agent-skills/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

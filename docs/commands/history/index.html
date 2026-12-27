@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>molt history: explain what changed in the store and why</title>
-<meta name="description" content="Use /molt/history to read the gist&#x27;s git revisions, see which rule ids moved, and read the evidence item that justified each change.">
+<title>molthub history: explain what changed in the store and why</title>
+<meta name="description" content="Use /molthub/history to read the gist&#x27;s git revisions, see which rule ids moved, and read the evidence item that justified each change.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/history/">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/history/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="molt history: explain what changed in the store and why">
-<meta property="og:description" content="Use /molt/history to read the gist&#x27;s git revisions, see which rule ids moved, and read the evidence item that justified each change.">
-<meta property="og:url" content="https://elpic.github.io/molt/docs/commands/history/">
-<meta property="og:image" content="https://elpic.github.io/molt/og.png">
+<meta property="og:title" content="molthub history: explain what changed in the store and why">
+<meta property="og:description" content="Use /molthub/history to read the gist&#x27;s git revisions, see which rule ids moved, and read the evidence item that justified each change.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/history/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="molt history: explain what changed in the store and why">
-<meta name="twitter:description" content="Use /molt/history to read the gist&#x27;s git revisions, see which rule ids moved, and read the evidence item that justified each change.">
+<meta name="twitter:title" content="molthub history: explain what changed in the store and why">
+<meta name="twitter:description" content="Use /molthub/history to read the gist&#x27;s git revisions, see which rule ids moved, and read the evidence item that justified each change.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -51,19 +52,23 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molt history: explain what changed in the store and why","description":"Use /molt/history to read the gist&#x27;s git revisions, see which rule ids moved, and read the evidence item that justified each change.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molt"},"mainEntityOfPage":"https://elpic.github.io/molt/docs/commands/history/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub history: explain what changed in the store and why","description":"Use /molthub/history to read the gist&#x27;s git revisions, see which rule ids moved, and read the evidence item that justified each change.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/history/"}</script>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><a href="/molt/docs/commands/">commands</a>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../../">elpic</a><span>/</span><a href="../../../">molthub</a><span>/</span><a href="../../../docs/commands/">commands</a>
+  <nav><a href="../../../">Home</a><a href="../../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">command</p>
   <h1>history</h1>
-  <p class="usage">/molt/history [skill] [--limit N] [--diff]</p>
+  <p class="usage">/molthub/history [skill] [--limit N] [--diff]</p>
   <p class="meta">Updated 2026-12-06 · read-only</p>
-  <article><p><code>/molt/history</code> answers a different question from <code>/molt/inspect</code>. Inspect shows what the store says now; history shows how it got there and why.</p>
+  <article><p><code>/molthub/history</code> answers a different question from <code>/molthub/inspect</code>. Inspect shows what the store says now; history shows how it got there and why.</p>
 
 <h2>Why a gist has history</h2>
 <p>A gist is a git repository. Every write to a rule file or a topic file is a revision, with a timestamp and an author. History reads those revisions instead of the current state.</p>
@@ -77,15 +82,15 @@
 </ul>
 
 <h2>Usage</h2>
-<pre><code>/molt/history
-/molt/history debugging
-/molt/history debugging --limit 5
-/molt/history --diff</code></pre>
+<pre><code>/molthub/history
+/molthub/history debugging
+/molthub/history debugging --limit 5
+/molthub/history --diff</code></pre>
 <p>Scope it to one skill, cap the number of revisions, or add <code>--diff</code> for the raw patch.</p>
 
 <h2>Output</h2>
 <pre><code>store 2c8aae63… · 12 revision(s)
-cache ~/.cache/molt/2c8aae63…
+cache ~/.cache/molthub/2c8aae63…
 
 a3a3b1f  2026-12-06 14:05  debugging: seed from SKILL.md
     rules-debugging.yml
@@ -98,13 +103,13 @@ a3a3b1f  2026-12-06 14:05  debugging: seed from SKILL.md
     +        note: 'seed: unverified baseline'</code></pre>
 
 <h2>Empty messages</h2>
-<p><code>store.sh write</code> creates a revision with an empty commit message when the backend is a gist. When that happens the command says so and falls back to the diff and the evidence items rather than inventing an intent. Writes made from a clone can use a real message; see <a href="https://github.com/elpic/molt/blob/main/protocol/artifact.md"><code>protocol/artifact.md</code></a>.</p>
+<p><code>store.sh write</code> creates a revision with an empty commit message when the backend is a gist. When that happens the command says so and falls back to the diff and the evidence items rather than inventing an intent. Writes made from a clone can use a real message; see <a href="https://github.com/elpic/molthub/blob/main/protocol/artifact.md"><code>protocol/artifact.md</code></a>.</p>
 
 <h2>Where the history lives</h2>
-<p>For a gist the client clones it once into <code>~/.cache/molt/gist-&lt;id&gt;</code> and pulls it on later runs. A directory backend uses its own git repository. A custom backend reports its own history, or exits <code>2</code> when it has none. Nothing is written to the store.</p></article>
-  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molt/history [skill] [--limit N] [--diff]</code>. Claude Code: <code>/molt:history [skill] [--limit N] [--diff]</code>. Install with <code>curl -fsSL https://elpic.github.io/molt/install.sh | bash</code>.</aside>
-  <p class="more"><a href="/molt/docs/commands/">All commands</a> · <a href="/molt/docs/">Guides</a> · <a href="/molt/">Home</a></p>
+<p>For a gist the client clones it once into <code>~/.cache/molthub/gist-&lt;id&gt;</code> and pulls it on later runs. A directory backend uses its own git repository. A custom backend reports its own history, or exits <code>2</code> when it has none. Nothing is written to the store.</p></article>
+  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molthub/history [skill] [--limit N] [--diff]</code>. Claude Code: <code>/molthub:history [skill] [--limit N] [--diff]</code>. Install with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>.</aside>
+  <p class="more"><a href="../../../docs/commands/">All commands</a> · <a href="../../../docs/">Guides</a> · <a href="../../../">Home</a></p>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../../">molthub</a><span>·</span><a href="../../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

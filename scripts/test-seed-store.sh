@@ -10,7 +10,7 @@
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-WORK=$(mktemp -d "${TMPDIR:-/tmp}/molt-seed-test.XXXXXX")
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/molthub-seed-test.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 
 fail() {
@@ -44,11 +44,11 @@ prefix: DM
 1. Do the thing.
 MD
 
-MOLT_DIR="$pack" MOLT_LOCAL_DIR="$WORK/local" \
+MOLTHUB_DIR="$pack" MOLTHUB_LOCAL_DIR="$WORK/local" \
   bash "$ROOT/scripts/seed-store.sh" --dir "$WORK/out" >/dev/null ||
   fail "seed-store.sh --dir failed"
 
-[ -f "$WORK/out/molt.md" ] || fail "molt.md was not rendered"
+[ -f "$WORK/out/molthub.md" ] || fail "molthub.md was not rendered"
 [ -f "$WORK/out/rules-demo.yml" ] || fail "rules-demo.yml was not rendered"
 
 python3 - "$WORK/out/rules-demo.yml" <<'PY' || fail "the rendered seed file is not valid YAML"

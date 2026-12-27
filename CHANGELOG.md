@@ -43,14 +43,14 @@ All notable changes are documented here. The format follows
 
 ### Added
 
-- `~/.molt-local` is now a documented local layer for skills, eval suites,
+- `~/.molthub-local` is now a documented local layer for skills, eval suites,
   checker overrides, and local history. `scripts/run-evals.sh --local` runs the
   local suites with the pack provider and writes to the local layer, so personal
   checks never live in the read-only clone.
-- The installer refuses to update a dirty `~/.molt` and points at the local
+- The installer refuses to update a dirty `~/.molthub` and points at the local
   layer, instead of failing on `git pull` or stashing a user's edits.
-- The OpenCode `molt-status` plugin now ships in the pack and announces every
-  skill as `Using molt <skill> — N active, M probation`, with the pack version
+- The OpenCode `molthub-status` plugin now ships in the pack and announces every
+  skill as `Using molthub <skill> — N active, M probation`, with the pack version
   and the rules' last-updated date. It discovers skills from the pack instead of
   a hardcoded list, so `medium-post` and future skills appear without a plugin
   change.
@@ -63,7 +63,7 @@ All notable changes are documented here. The format follows
   behavior cases and the same learning loop as the other skills.
 - `evals/medium_review.py` and `scripts/compare_medium.py`: the house Medium
   review bar as shared checks, and a bounded comparison against the writing
-  guidance from the current workflow. Over two repeats on three briefs, the molt
+  guidance from the current workflow. Over two repeats on three briefs, the molthub
   skill scored 54/54 (100%) and the current writing prompt 43/54 (80%).
 - A nightly `Behavior Evals` workflow (06:00 UTC, plus on demand) runs the latest
   tag as the baseline and the working tree as the current prompt, then fails only
@@ -74,10 +74,10 @@ All notable changes are documented here. The format follows
 - Behavior evals: `evals/suites/<skill>.yaml` states an input and the output the
   skill must produce, and `scripts/run-evals.sh` runs them through promptfoo and
   OpenCode. Each run appends a pass-rate summary to `evals/history.jsonl`, so a
-  prompt change is judged by behavior over time. `MOLT_PROMPT_REF` runs a released
-  baseline, `MOLT_EVAL_WITH_STORE=1` includes live rules, and
+  prompt change is judged by behavior over time. `MOLTHUB_PROMPT_REF` runs a released
+  baseline, `MOLTHUB_EVAL_WITH_STORE=1` includes live rules, and
   `scripts/test_eval_suites.py` validates the YAML in CI without a model.
-- `/molt/eval` scores whether the store is actually evolving. It compares the
+- `/molthub/eval` scores whether the store is actually evolving. It compares the
   current rules with the newest revision at or before the window start and
   reports evidence added, rules added or retired, refinements, status changes,
   and the confidence delta per skill. It also flags missing evidence, active
@@ -90,7 +90,7 @@ All notable changes are documented here. The format follows
   `LEARNING.md` enforce the pairing; `evals/suites/_template.yaml` is the shape.
 - `scripts/backend_memory.py`, an in-memory backend for tests. Import
   `MemoryBackend` for deterministic, disk-free fixtures, or point `STORE: cmd` at
-  it with `MOLT_MEMORY_STATE` for a cross-process scratch store.
+  it with `MOLTHUB_MEMORY_STATE` for a cross-process scratch store.
 - A store backend protocol. `scripts/store.sh` is the only transport for
   `list`, `read`, `write`, `delete`, and `history`, so the store can be a gist
   (default), a directory, or `cmd`: any program that implements the CLI. The
@@ -116,8 +116,8 @@ All notable changes are documented here. The format follows
   tag cannot change what runs. Dependabot still updates them weekly, and
   Integration fails on a floating tag.
 
-- Manual setup includes `molt.md` in `gh gist create`, so the gist header reads
-  `molt` on the first write instead of a skill name. The landing page tree and
+- Manual setup includes `molthub.md` in `gh gist create`, so the gist header reads
+  `molthub` on the first write instead of a skill name. The landing page tree and
   the protocol setup text match.
 
 ## [0.5.2] - 2026-12-07
@@ -155,15 +155,15 @@ All notable changes are documented here. The format follows
 
 ### Changed
 
-- The store README is `molt.md`, and rule files are `rules-<skill>.yml`.
-  `molt.md` sorts first, so the gist header reads `molt` instead of a skill
+- The store README is `molthub.md`, and rule files are `rules-<skill>.yml`.
+  `molthub.md` sorts first, so the gist header reads `molthub` instead of a skill
   name.
 
 ## [0.3.2] - 2026-12-07
 
 ### Fixed
 
-- The gist header no longer shows a skill name. A `_molt.yml` manifest sorted
+- The gist header no longer shows a skill name. A `_molthub.yml` manifest sorted
   first, so GitHub used it for the header.
 
 ### Changed
@@ -197,7 +197,7 @@ All notable changes are documented here. The format follows
 
 ### Changed
 
-- The store gist is named `molt`; the files stay one per skill.
+- The store gist is named `molthub`; the files stay one per skill.
 
 ## [0.2.0] - 2026-12-06
 
@@ -205,10 +205,10 @@ All notable changes are documented here. The format follows
 
 - YAML rule store: `protocol/rules-format.md`, the per-skill schema, a
   Markdown-to-YAML migrator, and a fixture test. The live store was migrated.
-- A skill announces itself in one line before it acts — `molt: debugging — 0
+- A skill announces itself in one line before it acts — `molthub: debugging — 0
   active, 6 probation` — so the user can see which rules are in play and whether
   they are still on probation. OpenCode also shows a toast.
-- Eight molt commands: `inspect`, `add`, `review`, `sync`, `doctor`, `new`,
+- Eight molthub commands: `inspect`, `add`, `review`, `sync`, `doctor`, `new`,
   `history`, and `clear`. They are static prompt files linked into Claude Code
   and OpenCode, not a runtime.
 - One docs page per command under `/docs/commands/<name>/`, with a commands
@@ -216,10 +216,10 @@ All notable changes are documented here. The format follows
 - `inspect --open` opens the store gist in the default browser.
 - Unsynced fallback blocks reconcile at the start of the next session without
   waiting for a manual command. The installer reports how many files are queued.
-- Local skills in `~/.molt-local/skills/`, linked by the installer and scaffolded
-  by `/molt:new`.
+- Local skills in `~/.molthub-local/skills/`, linked by the installer and scaffolded
+  by `/molthub:new`.
 - `scripts/prune-store.sh`: removes every file the store does not need, so the
-  set stays closed. The installer runs it after seeding and `/molt:sync` runs it
+  set stays closed. The installer runs it after seeding and `/molthub:sync` runs it
   before merging. `--no-prune` opts out.
 - `scripts/seed-store.sh --reseed` replaces files that still contain only seed
   evidence, so existing installs can adopt the curated seeds without touching
@@ -264,13 +264,13 @@ All notable changes are documented here. The format follows
 - OpenCode act job that drafts one page on Mondays and opens a pull request.
 - Security policy, code of conduct, contributing guide, and PR template.
 
-[Unreleased]: https://github.com/elpic/molt/compare/v0.5.2...HEAD
-[0.5.2]: https://github.com/elpic/molt/releases/tag/v0.5.2
-[0.5.1]: https://github.com/elpic/molt/releases/tag/v0.5.1
-[0.5.0]: https://github.com/elpic/molt/releases/tag/v0.5.0
-[0.4.0]: https://github.com/elpic/molt/releases/tag/v0.4.0
-[0.3.2]: https://github.com/elpic/molt/releases/tag/v0.3.2
-[0.3.1]: https://github.com/elpic/molt/releases/tag/v0.3.1
-[0.3.0]: https://github.com/elpic/molt/releases/tag/v0.3.0
-[0.2.0]: https://github.com/elpic/molt/releases/tag/v0.2.0
-[0.1.0]: https://github.com/elpic/molt/releases/tag/v0.1.0
+[Unreleased]: https://github.com/elpic/molthub/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/elpic/molthub/releases/tag/v0.5.2
+[0.5.1]: https://github.com/elpic/molthub/releases/tag/v0.5.1
+[0.5.0]: https://github.com/elpic/molthub/releases/tag/v0.5.0
+[0.4.0]: https://github.com/elpic/molthub/releases/tag/v0.4.0
+[0.3.2]: https://github.com/elpic/molthub/releases/tag/v0.3.2
+[0.3.1]: https://github.com/elpic/molthub/releases/tag/v0.3.1
+[0.3.0]: https://github.com/elpic/molthub/releases/tag/v0.3.0
+[0.2.0]: https://github.com/elpic/molthub/releases/tag/v0.2.0
+[0.1.0]: https://github.com/elpic/molthub/releases/tag/v0.1.0

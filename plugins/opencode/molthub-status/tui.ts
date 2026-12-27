@@ -4,11 +4,11 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 
-// Every skill in the pack (and in .molt-local) is a molt skill. Do not keep a
+// Every skill in the pack (and in .molthub-local) is a molthub skill. Do not keep a
 // hand-maintained list: a new skill was invisible until it was added here.
-const PACK = process.env.MOLT_DIR || path.join(os.homedir(), ".molt")
-const LOCAL = path.join(os.homedir(), ".molt-local", "skills")
-const CACHE = process.env.MOLT_CACHE_DIR || path.join(os.homedir(), ".cache", "molt")
+const PACK = process.env.MOLTHUB_DIR || path.join(os.homedir(), ".molthub")
+const LOCAL = path.join(os.homedir(), ".molthub-local", "skills")
+const CACHE = process.env.MOLTHUB_CACHE_DIR || path.join(os.homedir(), ".cache", "molthub")
 const MEMORY = [
   path.join(os.homedir(), ".config", "opencode", "AGENTS.md"),
   path.join(os.homedir(), ".claude", "CLAUDE.md"),
@@ -80,7 +80,7 @@ function counts(skill: string): { active: number; probation: number; updated: st
 }
 
 export default Plugin.define({
-  id: "molt.status.tui",
+  id: "molthub.status.tui",
   setup(context) {
     const tag = version()
 
@@ -94,8 +94,8 @@ export default Plugin.define({
         : " · rules loaded"
 
       context.ui.toast.show({
-        title: tag ? `molt ${tag}` : "molt",
-        message: `Using molt ${skill}${detail}`,
+        title: tag ? `molthub ${tag}` : "molthub",
+        message: `Using molthub ${skill}${detail}`,
         variant: "info",
         duration: 3500,
       })

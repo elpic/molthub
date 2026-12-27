@@ -13,10 +13,10 @@ Two ways to use it:
 2. **As a backend program** for `STORE: cmd`:
 
        STORE: cmd python3 <pack>/scripts/backend_memory.py
-       MOLT_MEMORY_STATE=/tmp/molt-memory.json
+       MOLTHUB_MEMORY_STATE=/tmp/molthub-memory.json
 
    Every process invocation loads and saves that JSON file, so the store
-   survives across `store.sh` calls. Point `MOLT_MEMORY_STATE` at a temp file
+   survives across `store.sh` calls. Point `MOLTHUB_MEMORY_STATE` at a temp file
    per test; delete the file to reset. This mode is scratch storage for testing,
    not a durable store.
 
@@ -146,10 +146,10 @@ class MemoryBackend:
 
 
 def default_state_path() -> Path:
-    explicit = os.environ.get("MOLT_MEMORY_STATE")
+    explicit = os.environ.get("MOLTHUB_MEMORY_STATE")
     if explicit:
         return Path(explicit).expanduser()
-    return Path(tempfile.gettempdir()) / "molt-memory.json"
+    return Path(tempfile.gettempdir()) / "molthub-memory.json"
 
 
 def fail(message: str, code: int = 1) -> int:
@@ -205,13 +205,13 @@ def run(store: MemoryBackend, command: str, positionals: list[str], options: dic
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="In-memory molt store backend.")
+    parser = argparse.ArgumentParser(description="In-memory molthub store backend.")
     parser.add_argument("command", choices=["list", "read", "write", "delete", "history", "backend", "open"])
     parser.add_argument("positionals", nargs="*")
     parser.add_argument("--rev")
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--format", choices=["text", "tsv"], default="text")
-    parser.add_argument("--state", help="JSON state file (default: $MOLT_MEMORY_STATE)")
+    parser.add_argument("--state", help="JSON state file (default: $MOLTHUB_MEMORY_STATE)")
     args = parser.parse_args()
 
     path = Path(args.state).expanduser() if args.state else default_state_path()

@@ -11,7 +11,7 @@ Find the `STORE:` line in this harness's memory/router. Your rule file is
 `topic-*.md`, indexed by `topics.yml` once a topic exists.
 
 If the file is missing, create it from the **Seed rules** in `SKILL.md` as
-Probation. If the store is unreachable, write a `molt:<skill>` block in harness
+Probation. If the store is unreachable, write a `molthub:<skill>` block in harness
 memory with `unsynced: true`. That block is a queue, not a second source of truth.
 
 Read it with:
@@ -21,7 +21,7 @@ bash <pack>/scripts/store.sh read rules-<skill>.yml
 bash <pack>/scripts/store.sh read topics.yml
 ```
 
-`<pack>` is the pack path from the molt block in harness memory. The client
+`<pack>` is the pack path from the molthub block in harness memory. The client
 resolves the backend, so the same commands work for a gist, a directory, or a
 custom program; never call `gh` or the filesystem directly.
 
@@ -32,7 +32,7 @@ custom program; never call `gh` or the filesystem directly.
 3. Apply a rule only when its `applies_to` matches the task. Run the topic's
    **fit check**.
 4. Say one line before acting so the user can see the skill in play:
-   `molt: <skill> — <active> active, <probation> probation`.
+   `molthub: <skill> — <active> active, <probation> probation`.
 
 ## After acting
 
@@ -54,11 +54,11 @@ custom program; never call `gh` or the filesystem directly.
    persisted until the read proves it:
 
    ```bash
-   mkdir -p /tmp/molt
-   bash <pack>/scripts/store.sh write rules-<skill>.yml /tmp/molt/rules-<skill>.yml
+   mkdir -p /tmp/molthub
+   bash <pack>/scripts/store.sh write rules-<skill>.yml /tmp/molthub/rules-<skill>.yml
    bash <pack>/scripts/store.sh read rules-<skill>.yml
    ```
-6. If the store is unreachable, write the `molt:<skill>` fallback block with
+6. If the store is unreachable, write the `molthub:<skill>` fallback block with
    `unsynced: true` and say the change is local. The next reachable run
    reconciles it before using the rules.
 7. Keep the active block around 2,000 tokens. Prune by evidence, not count.

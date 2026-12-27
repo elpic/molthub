@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score whether the molt store is actually evolving.
+"""Score whether the molthub store is actually evolving.
 
 Reads the store through scripts/store.sh, so it works for every backend. When
 the backend has history, it compares the current rules with the newest revision
@@ -49,7 +49,7 @@ class CliStore:
     def run(self, args: list[str]) -> subprocess.CompletedProcess:
         env = os.environ.copy()
         if self.spec:
-            env["MOLT_STORE"] = self.spec
+            env["MOLTHUB_STORE"] = self.spec
         return subprocess.run(
             ["bash", str(STORE_CLIENT), *args],
             text=True,
@@ -565,7 +565,7 @@ def strict_failure(payload: dict) -> bool:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Score molt store evolution and rule health.")
+    parser = argparse.ArgumentParser(description="Score molthub store evolution and rule health.")
     parser.add_argument("--since", type=int, default=30, help="window in days (default 30)")
     parser.add_argument(
         "--stale-days",

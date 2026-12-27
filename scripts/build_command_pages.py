@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one docs page per molt command.
+"""Build one docs page per molthub command.
 
 Reads docs/command-template.html, fills the placeholders from the PAGES table,
 and writes docs/commands/<name>/index.html. Standard library only.
@@ -11,42 +11,44 @@ import html
 import re
 from pathlib import Path
 
+from site_links import relativize_paths
+
 DATE = "2026-12-06"
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "docs" / "command-template.html"
 
 PAGES = {
     "inspect": {
-        "title": "molt inspect: read the rule store",
-        "description": "Use /molt/inspect to list every skill, rule status, topic confidence, and unsynced fallback block. Add --open to open the gist in the browser.",
+        "title": "molthub inspect: read the rule store",
+        "description": "Use /molthub/inspect to list every skill, rule status, topic confidence, and unsynced fallback block. Add --open to open the gist in the browser.",
         "tag": "read-only",
-        "command": "/molt/inspect [scope] [--open]",
-        "claude": "/molt:inspect [scope] [--open]",
+        "command": "/molthub/inspect [scope] [--open]",
+        "claude": "/molthub:inspect [scope] [--open]",
         "body": """
-<p><code>/molt/inspect</code> is the read-only view of the store. It answers one question: what does molt know right now? It reads the gist and the fallback blocks, then prints a compact report. It never writes.</p>
+<p><code>/molthub/inspect</code> is the read-only view of the store. It answers one question: what does molthub know right now? It reads the gist and the fallback blocks, then prints a compact report. It never writes.</p>
 
 <h2>What it shows</h2>
 <ul>
 <li><strong>Skills.</strong> Every <code>rules-&lt;skill&gt;.yml</code> in the gist with `active`, `probation`, and `retired` counts, the oldest evidence date, and any rule that has no evidence line.</li>
 <li><strong>Topics.</strong> <code>topic-*.md</code> files with confidence, updated date, and review after, read through <code>topics.yml</code> when it exists. Overdue topics are flagged.</li>
 <li><strong>Unseeded skills.</strong> Skills that have no file in the gist yet, so you know a first run will create one.</li>
-<li><strong>Fallback queue.</strong> Any <code>molt:&lt;skill&gt;</code> block marked <code>unsynced: true</code>.</li>
+<li><strong>Fallback queue.</strong> Any <code>molthub:&lt;skill&gt;</code> block marked <code>unsynced: true</code>.</li>
 </ul>
 
 <h2>Usage</h2>
-<pre><code>/molt/inspect
-/molt/inspect debugging
-/molt/inspect --open</code></pre>
+<pre><code>/molthub/inspect
+/molthub/inspect debugging
+/molthub/inspect --open</code></pre>
 <p>Scope it to one skill or one topic name. With no argument it reports everything.</p>
 
 <h2>Open the store</h2>
 <p><code>--open</code> asks the store client, <code>store.sh open</code>, to open the backend: a gist in the browser, a directory in the file manager, or whatever the custom backend supports. The report still prints, so you can inspect the summary and edit the raw files in one step.</p>
 
 <h2>How it finds the store</h2>
-<p>It reads the <code>STORE:</code> line from the molt block in harness memory and calls <code>store.sh</code>, which resolves a gist, a directory, or a custom program. If no store is configured it stops and tells you to run the installer with <code>--store</code> instead of guessing. If the backend is unreachable it reads the fallback blocks and says so.</p>
+<p>It reads the <code>STORE:</code> line from the molthub block in harness memory and calls <code>store.sh</code>, which resolves a gist, a directory, or a custom program. If no store is configured it stops and tells you to run the installer with <code>--store</code> instead of guessing. If the backend is unreachable it reads the fallback blocks and says so.</p>
 
 <h2>What it does not do</h2>
-<p>Inspect never seeds, repairs, or updates a rule. Use <code>/molt/add</code> to write one rule, <code>/molt/review</code> to change a skill after an evaluation, and <code>/molt/sync</code> to flush the fallback queue.</p>
+<p>Inspect never seeds, repairs, or updates a rule. Use <code>/molthub/add</code> to write one rule, <code>/molthub/review</code> to change a skill after an evaluation, and <code>/molthub/sync</code> to flush the fallback queue.</p>
 
 <h2>Output</h2>
 <pre><code>skill        active  probation  retired  oldest confirmed
@@ -61,18 +63,18 @@ flags: debugging D11 has no evidence; 1 unsynced block in ~/.claude/CLAUDE.md</c
 """,
     },
     "add": {
-        "title": "molt add: write one evidence-backed rule",
-        "description": "Use /molt/add to append one rule to a skill file in the gist. It seeds a missing file, merges by rule id, writes, and reads back.",
+        "title": "molthub add: write one evidence-backed rule",
+        "description": "Use /molthub/add to append one rule to a skill file in the gist. It seeds a missing file, merges by rule id, writes, and reads back.",
         "tag": "writes the gist",
-        "command": "/molt/add <skill> <rule>",
-        "claude": "/molt:add <skill> <rule>",
+        "command": "/molthub/add <skill> <rule>",
+        "claude": "/molthub:add <skill> <rule>",
         "body": """
-<p><code>/molt/add</code> writes one rule to one skill file in the gist. It is the manual version of the persist step in the evolve loop: evidence first, one change, then a read-back.</p>
+<p><code>/molthub/add</code> writes one rule to one skill file in the gist. It is the manual version of the persist step in the evolve loop: evidence first, one change, then a read-back.</p>
 
 <h2>Usage</h2>
-<pre><code>/molt/add debugging "Log the failing seed before bisecting a flaky test."
-/molt/add code-review "Lead with blocking findings, then nits."
-/molt/add topic hexagonal-architecture "Ports and adapters fit when the domain has more than one delivery edge."</code></pre>
+<pre><code>/molthub/add debugging "Log the failing seed before bisecting a flaky test."
+/molthub/add code-review "Lead with blocking findings, then nits."
+/molthub/add topic hexagonal-architecture "Ports and adapters fit when the domain has more than one delivery edge."</code></pre>
 
 <h2>What happens</h2>
 <ol>
@@ -96,21 +98,21 @@ flags: debugging D11 has no evidence; 1 unsynced block in ~/.claude/CLAUDE.md</c
 </ul>
 
 <h2>When not to use it</h2>
-<p>If the run was not evaluated, do not add anything. If a rule needs to be narrowed, confirmed, or retired, use <code>/molt/review</code>.</p>
+<p>If the run was not evaluated, do not add anything. If a rule needs to be narrowed, confirmed, or retired, use <code>/molthub/review</code>.</p>
 """,
     },
     "review": {
-        "title": "molt review: confirm, refine, or retire rules",
-        "description": "Use /molt/review to score one skill's rules against EVAL.md, flag contradictions and stale rules, and apply changes only after approval.",
+        "title": "molthub review: confirm, refine, or retire rules",
+        "description": "Use /molthub/review to score one skill's rules against EVAL.md, flag contradictions and stale rules, and apply changes only after approval.",
         "tag": "proposes changes",
-        "command": "/molt/review <skill>",
-        "claude": "/molt:review <skill>",
+        "command": "/molthub/review <skill>",
+        "claude": "/molthub:review <skill>",
         "body": """
-<p><code>/molt/review</code> scores one skill against its <code>EVAL.md</code> and proposes changes to its rules. It is read-only until you approve the diff.</p>
+<p><code>/molthub/review</code> scores one skill against its <code>EVAL.md</code> and proposes changes to its rules. It is read-only until you approve the diff.</p>
 
 <h2>Usage</h2>
-<pre><code>/molt/review debugging
-/molt/review code-review</code></pre>
+<pre><code>/molthub/review debugging
+/molthub/review code-review</code></pre>
 
 <h2>What it checks</h2>
 <ul>
@@ -142,16 +144,16 @@ flags: debugging D11 has no evidence; 1 unsynced block in ~/.claude/CLAUDE.md</c
 """,
     },
     "sync": {
-        "title": "molt sync: flush the offline queue",
-        "description": "molt reconciles unsynced fallback blocks automatically at session start. Use /molt/sync to force the merge when you do not want to wait.",
+        "title": "molthub sync: flush the offline queue",
+        "description": "molthub reconciles unsynced fallback blocks automatically at session start. Use /molthub/sync to force the merge when you do not want to wait.",
         "tag": "reconciles",
-        "command": "/molt/sync",
-        "claude": "/molt:sync",
+        "command": "/molthub/sync",
+        "claude": "/molthub:sync",
         "body": """
-<p>molt merges queued fallback changes at the start of the next session. <code>/molt/sync</code> forces that merge now.</p>
+<p>molthub merges queued fallback changes at the start of the next session. <code>/molthub/sync</code> forces that merge now.</p>
 
 <h2>When a queue exists</h2>
-<p>When the gist is unreachable, molt writes a compact <code>molt:&lt;skill&gt;</code> block into harness memory and marks it <code>unsynced: true</code>. That block is a queue, not a second source of truth.</p>
+<p>When the gist is unreachable, molthub writes a compact <code>molthub:&lt;skill&gt;</code> block into harness memory and marks it <code>unsynced: true</code>. That block is a queue, not a second source of truth.</p>
 <ul>
 <li>You worked offline or without <code>gh</code> auth.</li>
 <li>A run changed a rule but could not reach GitHub.</li>
@@ -160,8 +162,8 @@ flags: debugging D11 has no evidence; 1 unsynced block in ~/.claude/CLAUDE.md</c
 
 <h2>What it does</h2>
 <ol>
-<li>Prunes files the store does not need: anything that is not <code>molt.md</code>, <code>rules-&lt;skill&gt;.yml</code>, <code>topic-*.md</code>, or <code>topics.yml</code> with topics behind it.</li>
-<li>Finds every <code>molt:&lt;skill&gt;</code> block marked <code>unsynced: true</code>.</li>
+<li>Prunes files the store does not need: anything that is not <code>molthub.md</code>, <code>rules-&lt;skill&gt;.yml</code>, <code>topic-*.md</code>, or <code>topics.yml</code> with topics behind it.</li>
+<li>Finds every <code>molthub:&lt;skill&gt;</code> block marked <code>unsynced: true</code>.</li>
 <li>Reads the matching gist file.</li>
 <li>Merges by rule id, keeping every evidence item.</li>
 <li>Writes the merged file and reads it back.</li>
@@ -169,11 +171,11 @@ flags: debugging D11 has no evidence; 1 unsynced block in ~/.claude/CLAUDE.md</c
 </ol>
 
 <h2>Usage</h2>
-<pre><code>/molt/sync</code></pre>
+<pre><code>/molthub/sync</code></pre>
 <p>It reports what pruned, what merged, what failed, and anything still queued. If GitHub is still unreachable, the queue stays intact and nothing is pruned.</p>
 
 <h2>Automatic path</h2>
-<p>The molt block in harness memory tells the agent to reconcile at session start, before it uses any rules. The installer also reports how many unsynced files it found. The command exists for the cases where you want the merge immediately.</p>
+<p>The molthub block in harness memory tells the agent to reconcile at session start, before it uses any rules. The installer also reports how many unsynced files it found. The command exists for the cases where you want the merge immediately.</p>
 
 <h2>Guardrails</h2>
 <ul>
@@ -185,29 +187,29 @@ flags: debugging D11 has no evidence; 1 unsynced block in ~/.claude/CLAUDE.md</c
 """,
     },
     "doctor": {
-        "title": "molt doctor: check the install",
-        "description": "Use /molt/doctor to verify the pack, skill links, command links, store pointer, and gist reachability, with the exact fix for each failure.",
+        "title": "molthub doctor: check the install",
+        "description": "Use /molthub/doctor to verify the pack, skill links, command links, store pointer, and gist reachability, with the exact fix for each failure.",
         "tag": "read-only",
-        "command": "/molt/doctor",
-        "claude": "/molt:doctor",
+        "command": "/molthub/doctor",
+        "claude": "/molthub:doctor",
         "body": """
-<p><code>/molt/doctor</code> checks that the pack, the harness links, the store pointer, and the gist all line up. It is read-only and names the exact fix for each failure.</p>
+<p><code>/molthub/doctor</code> checks that the pack, the harness links, the store pointer, and the gist all line up. It is read-only and names the exact fix for each failure.</p>
 
 <h2>What it checks</h2>
 <ul>
 <li><strong>Status.</strong> <code>scripts/status.py</code> reports the version, update state, store, skill count, and rules not changed in 30 days.</li>
-<li><strong>Pack.</strong> The install directory exists, is a clone of <code>elpic/molt</code>, and how far it is behind <code>origin/main</code>.</li>
+<li><strong>Pack.</strong> The install directory exists, is a clone of <code>elpic/molthub</code>, and how far it is behind <code>origin/main</code>.</li>
 <li><strong>Skills.</strong> Every <code>skills/*/SKILL.md</code>, <code>EVAL.md</code>, and <code>LEARNING.md</code> exists, including local skills.</li>
 <li><strong>Links.</strong> Claude Code and OpenCode skills directories contain symlinks into the pack.</li>
-<li><strong>Commands.</strong> The <code>molt/</code> command files are linked into both harnesses.</li>
+<li><strong>Commands.</strong> The <code>molthub/</code> command files are linked into both harnesses.</li>
 <li><strong>Store.</strong> The <code>STORE:</code> lines in both memory files match and name a known backend.</li>
 <li><strong>Backend.</strong> <code>store.sh backend</code> resolves and <code>store.sh list</code> returns the skill and topic files.</li>
-<li><strong>File set.</strong> It holds <code>molt.md</code>, <code>rules-&lt;skill&gt;.yml</code>, <code>topic-*.md</code>, and <code>topics.yml</code> when topics exist. Nothing else: no <code>README.md</code>, no <code>topics.yml</code> without topics, no stray exports.</li>
+<li><strong>File set.</strong> It holds <code>molthub.md</code>, <code>rules-&lt;skill&gt;.yml</code>, <code>topic-*.md</code>, and <code>topics.yml</code> when topics exist. Nothing else: no <code>README.md</code>, no <code>topics.yml</code> without topics, no stray exports.</li>
 <li><strong>Fallback.</strong> Any <code>unsynced: true</code> blocks are reported.</li>
 </ul>
 
 <h2>Usage</h2>
-<pre><code>/molt/doctor</code></pre>
+<pre><code>/molthub/doctor</code></pre>
 
 <h2>Output</h2>
 <pre><code>pack       OK  d96207f
@@ -220,37 +222,37 @@ result     install looks correct</code></pre>
 
 <h2>Common fixes</h2>
 <ul>
-<li><strong>Pack behind.</strong> Run <code>git -C ~/.molt pull --ff-only</code> or rerun the installer.</li>
+<li><strong>Pack behind.</strong> Run <code>git -C ~/.molthub pull --ff-only</code> or rerun the installer.</li>
 <li><strong>Missing links.</strong> Rerun <code>install.sh</code>. It is idempotent and reuses the store.</li>
 <li><strong>Gist unreachable.</strong> Run <code>gh auth status</code>, then <code>gh auth login</code>.</li>
 <li><strong>No store.</strong> Rerun with <code>--store &lt;gist-id&gt;</code>. Never invent a store.</li>
-<li><strong>Extra files in the gist.</strong> Run <code>bash ~/.molt/scripts/prune-store.sh</code>. A gist keeps a revision per write, so a prune is reversible.</li>
+<li><strong>Extra files in the gist.</strong> Run <code>bash ~/.molthub/scripts/prune-store.sh</code>. A gist keeps a revision per write, so a prune is reversible.</li>
 </ul>
 """,
     },
     "new": {
-        "title": "molt new: scaffold a local skill",
-        "description": "Use /molt/new to create a skill in ~/.molt-local/skills from the template, link it into Claude Code and OpenCode, and keep it out of the pack.",
+        "title": "molthub new: scaffold a local skill",
+        "description": "Use /molthub/new to create a skill in ~/.molthub-local/skills from the template, link it into Claude Code and OpenCode, and keep it out of the pack.",
         "tag": "local only",
-        "command": "/molt/new <name>",
-        "claude": "/molt:new <name>",
+        "command": "/molthub/new <name>",
+        "claude": "/molthub:new <name>",
         "body": """
-<p><code>/molt/new</code> scaffolds a new skill on this machine. Rules are learned and live in the gist; skills are procedures and ship in the pack. A local skill is the middle step before it is contributed upstream.</p>
+<p><code>/molthub/new</code> scaffolds a new skill on this machine. Rules are learned and live in the gist; skills are procedures and ship in the pack. A local skill is the middle step before it is contributed upstream.</p>
 
 <h2>Usage</h2>
-<pre><code>/molt/new release-notes</code></pre>
+<pre><code>/molthub/new release-notes</code></pre>
 <p>Names must use lowercase letters, digits, and hyphens. The command refuses anything else.</p>
 
 <h2>What it does</h2>
 <ol>
-<li>Copies <code>skills/_template</code> to <code>~/.molt-local/skills/&lt;name&gt;</code>.</li>
+<li>Copies <code>skills/_template</code> to <code>~/.molthub-local/skills/&lt;name&gt;</code>.</li>
 <li>Rewrites <code>SKILL.md</code>, <code>EVAL.md</code>, and <code>LEARNING.md</code> for the new skill: trigger, procedure, seed rules marked unverified, and success criteria.</li>
 <li>Links it into every installed harness, or tells you to rerun the installer.</li>
 <li>Leaves the pack untouched.</li>
 </ol>
 
 <h2>Where it lives</h2>
-<p>Local skills live in <code>~/.molt-local/skills/</code>. The installer links both the pack and the local directory, so they survive <code>git pull</code>. They are not in the upstream repository and do not appear on another machine.</p>
+<p>Local skills live in <code>~/.molthub-local/skills/</code>. The installer links both the pack and the local directory, so they survive <code>git pull</code>. They are not in the upstream repository and do not appear on another machine.</p>
 
 <h2>First use</h2>
 <p>The first real run seeds <code>rules-&lt;name&gt;.yml</code> in the gist from the new skill's seed rules, as `probation`. From then on it learns like any other skill.</p>
@@ -260,13 +262,13 @@ result     install looks correct</code></pre>
 """,
     },
     "history": {
-        "title": "molt history: explain what changed in the store and why",
-        "description": "Use /molt/history to read the gist's git revisions, see which rule ids moved, and read the evidence item that justified each change.",
+        "title": "molthub history: explain what changed in the store and why",
+        "description": "Use /molthub/history to read the gist's git revisions, see which rule ids moved, and read the evidence item that justified each change.",
         "tag": "read-only",
-        "command": "/molt/history [skill] [--limit N] [--diff]",
-        "claude": "/molt:history [skill] [--limit N] [--diff]",
+        "command": "/molthub/history [skill] [--limit N] [--diff]",
+        "claude": "/molthub:history [skill] [--limit N] [--diff]",
         "body": """
-<p><code>/molt/history</code> answers a different question from <code>/molt/inspect</code>. Inspect shows what the store says now; history shows how it got there and why.</p>
+<p><code>/molthub/history</code> answers a different question from <code>/molthub/inspect</code>. Inspect shows what the store says now; history shows how it got there and why.</p>
 
 <h2>Why a gist has history</h2>
 <p>A gist is a git repository. Every write to a rule file or a topic file is a revision, with a timestamp and an author. History reads those revisions instead of the current state.</p>
@@ -280,15 +282,15 @@ result     install looks correct</code></pre>
 </ul>
 
 <h2>Usage</h2>
-<pre><code>/molt/history
-/molt/history debugging
-/molt/history debugging --limit 5
-/molt/history --diff</code></pre>
+<pre><code>/molthub/history
+/molthub/history debugging
+/molthub/history debugging --limit 5
+/molthub/history --diff</code></pre>
 <p>Scope it to one skill, cap the number of revisions, or add <code>--diff</code> for the raw patch.</p>
 
 <h2>Output</h2>
 <pre><code>store 2c8aae63… · 12 revision(s)
-cache ~/.cache/molt/2c8aae63…
+cache ~/.cache/molthub/2c8aae63…
 
 a3a3b1f  2026-12-06 14:05  debugging: seed from SKILL.md
     rules-debugging.yml
@@ -301,34 +303,34 @@ a3a3b1f  2026-12-06 14:05  debugging: seed from SKILL.md
     +        note: 'seed: unverified baseline'</code></pre>
 
 <h2>Empty messages</h2>
-<p><code>store.sh write</code> creates a revision with an empty commit message when the backend is a gist. When that happens the command says so and falls back to the diff and the evidence items rather than inventing an intent. Writes made from a clone can use a real message; see <a href="https://github.com/elpic/molt/blob/main/protocol/artifact.md"><code>protocol/artifact.md</code></a>.</p>
+<p><code>store.sh write</code> creates a revision with an empty commit message when the backend is a gist. When that happens the command says so and falls back to the diff and the evidence items rather than inventing an intent. Writes made from a clone can use a real message; see <a href="https://github.com/elpic/molthub/blob/main/protocol/artifact.md"><code>protocol/artifact.md</code></a>.</p>
 
 <h2>Where the history lives</h2>
-<p>For a gist the client clones it once into <code>~/.cache/molt/gist-&lt;id&gt;</code> and pulls it on later runs. A directory backend uses its own git repository. A custom backend reports its own history, or exits <code>2</code> when it has none. Nothing is written to the store.</p>
+<p>For a gist the client clones it once into <code>~/.cache/molthub/gist-&lt;id&gt;</code> and pulls it on later runs. A directory backend uses its own git repository. A custom backend reports its own history, or exits <code>2</code> when it has none. Nothing is written to the store.</p>
 """,
     },
     "clear": {
-        "title": "molt clear: remove seeded or learned rules from the store",
-        "description": "Use /molt/clear to delete a skill file, a topic, the seed-only files, or the whole rule set. It lists what goes first, and the gist keeps every revision.",
+        "title": "molthub clear: remove seeded or learned rules from the store",
+        "description": "Use /molthub/clear to delete a skill file, a topic, the seed-only files, or the whole rule set. It lists what goes first, and the gist keeps every revision.",
         "tag": "destructive",
-        "command": "/molt/clear <skill|topic|seeds|all>",
-        "claude": "/molt:clear <skill|topic|seeds|all>",
+        "command": "/molthub/clear <skill|topic|seeds|all>",
+        "claude": "/molthub:clear <skill|topic|seeds|all>",
         "body": """
-<p><code>/molt/clear</code> removes rules from the store. It is the undo for a seeding experiment, a bad import, or a skill you no longer use.</p>
+<p><code>/molthub/clear</code> removes rules from the store. It is the undo for a seeding experiment, a bad import, or a skill you no longer use.</p>
 
 <h2>Scopes</h2>
 <ul>
 <li><code>skill &lt;name&gt;</code> — remove <code>rules-&lt;name&gt;.yml</code> only.</li>
 <li><code>topic &lt;slug&gt;</code> — remove <code>topic-&lt;slug&gt;.md</code> and its entry in <code>topics.yml</code>, when the index exists.</li>
 <li><code>seeds</code> — remove files that still contain nothing but seed evidence. This is the one to reach for after an install that seeded everything and you do not want the hypotheses.</li>
-<li><code>all</code> — remove every skill and topic file, then <code>topics.yml</code>. Keep <code>molt.md</code>. It returns with the first new topic. The gist survives.</li>
+<li><code>all</code> — remove every skill and topic file, then <code>topics.yml</code>. Keep <code>molthub.md</code>. It returns with the first new topic. The gist survives.</li>
 </ul>
 
 <h2>Usage</h2>
-<pre><code>/molt/clear seeds
-/molt/clear skill debugging
-/molt/clear topic hexagonal-architecture
-/molt/clear all</code></pre>
+<pre><code>/molthub/clear seeds
+/molthub/clear skill debugging
+/molthub/clear topic hexagonal-architecture
+/molthub/clear all</code></pre>
 
 <h2>What it guarantees</h2>
 <ol>
@@ -339,20 +341,20 @@ a3a3b1f  2026-12-06 14:05  debugging: seed from SKILL.md
 </ol>
 
 <h2>Nothing is lost</h2>
-<p>The gist keeps a revision per write, so a cleared rule is still in history. Clone the gist and <code>git revert</code> the revision, or <code>git show &lt;rev&gt;:rules-&lt;skill&gt;.yml</code> to recover a file. Use <code>/molt/history</code> to find the revision first.</p>
+<p>The gist keeps a revision per write, so a cleared rule is still in history. Clone the gist and <code>git revert</code> the revision, or <code>git show &lt;rev&gt;:rules-&lt;skill&gt;.yml</code> to recover a file. Use <code>/molthub/history</code> to find the revision first.</p>
 
 <h2>Reseeding</h2>
-<p>After a clear, <code>bash ~/.molt/scripts/seed-store.sh</code> writes the missing files again from each <code>SKILL.md</code>, as `probation` with seed evidence. The installer does this on a fresh install unless you pass <code>--no-seed</code>.</p>
+<p>After a clear, <code>bash ~/.molthub/scripts/seed-store.sh</code> writes the missing files again from each <code>SKILL.md</code>, as `probation` with seed evidence. The installer does this on a fresh install unless you pass <code>--no-seed</code>.</p>
 """,
     },
     "eval": {
-        "title": "molt eval: prove the store is actually evolving",
-        "description": "Use /molt/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.",
+        "title": "molthub eval: prove the store is actually evolving",
+        "description": "Use /molthub/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.",
         "tag": "read-only",
-        "command": "/molt/eval [--since N] [--strict] [--json]",
-        "claude": "/molt:eval [--since N] [--strict] [--json]",
+        "command": "/molthub/eval [--since N] [--strict] [--json]",
+        "claude": "/molthub:eval [--since N] [--strict] [--json]",
         "body": """
-<p><code>/molt/eval</code> answers one question: are these prompts actually learning, or just sitting there? It reads the store and, when the backend has history, compares the current rules with the newest revision at or before the window start.</p>
+<p><code>/molthub/eval</code> answers one question: are these prompts actually learning, or just sitting there? It reads the store and, when the backend has history, compares the current rules with the newest revision at or before the window start.</p>
 
 <h2>What it measures</h2>
 <ul>
@@ -363,10 +365,10 @@ a3a3b1f  2026-12-06 14:05  debugging: seed from SKILL.md
 </ul>
 
 <h2>Usage</h2>
-<pre><code>/molt/eval
-/molt/eval --since 90
-/molt/eval --strict
-/molt/eval --json</code></pre>
+<pre><code>/molthub/eval
+/molthub/eval --since 90
+/molthub/eval --strict
+/molthub/eval --json</code></pre>
 <p><code>--strict</code> exits non-zero when a skill is stagnant or decaying, or when health fails. Use it in a periodic check, not on every session.</p>
 
 <h2>Output</h2>
@@ -387,17 +389,17 @@ next: review one stuck skill and write one evidence-backed change.</code></pre>
 <p>It calls <code>store.sh</code>, so the same check works for a gist, a directory, or a custom backend. A backend without history reports <code>unknown</code> instead of pretending the rules are still. Gist history comes from a cached clone; a git-backed directory uses its own log.</p>
 
 <h2>What it does not do</h2>
-<p>It never writes. A proposal for a stuck skill belongs in <code>/molt/review</code> or <code>/molt/add</code>, where the evidence and the read-back are explicit.</p>
+<p>It never writes. A proposal for a stuck skill belongs in <code>/molthub/review</code> or <code>/molthub/add</code>, where the evidence and the read-back are explicit.</p>
 """,
     },
     "evals": {
-        "title": "molt evals: test prompt behavior with input and expected output",
-        "description": "Use /molt/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.",
+        "title": "molthub evals: test prompt behavior with input and expected output",
+        "description": "Use /molthub/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.",
         "tag": "behavior",
-        "command": "/molt/evals [skill] [--filter-pattern <regex>]",
-        "claude": "/molt:evals [skill] [--filter-pattern <regex>]",
+        "command": "/molthub/evals [skill] [--filter-pattern <regex>]",
+        "claude": "/molthub:evals [skill] [--filter-pattern <regex>]",
         "body": """
-<p><code>/molt/evals</code> is the behavioral layer. <code>/molt/eval</code> asks whether the store is moving; <code>/molt/evals</code> asks whether the prompt produces the right behavior for a given input.</p>
+<p><code>/molthub/evals</code> is the behavioral layer. <code>/molthub/eval</code> asks whether the store is moving; <code>/molthub/evals</code> asks whether the prompt produces the right behavior for a given input.</p>
 
 <h2>The case format</h2>
 <p>Cases are plain YAML under <code>evals/suites/&lt;skill&gt;.yaml</code>, run by <a href="https://www.promptfoo.dev/">promptfoo</a>:</p>
@@ -420,16 +422,16 @@ next: review one stuck skill and write one evidence-backed change.</code></pre>
 <p>Every run appends a compact summary to <code>evals/history.jsonl</code>. The report prints pass rate per skill over time, so a prompt change that improves or regresses behavior is visible instead of anecdotal.</p>
 <pre><code>at                   label       ref           debugging  planning  overall
 2026-12-07T12:49:47Z v0.7.0      v0.7.0        2/2        2/2       12/12</code></pre>
-<p>Set <code>MOLT_PROMPT_REF=v0.7.0</code> to run the released prompt, <code>MOLT_EVAL_WITH_STORE=1</code> to include live store rules, and <code>MOLT_EVAL_MODEL</code> to pin a model.</p>
+<p>Set <code>MOLTHUB_PROMPT_REF=v0.7.0</code> to run the released prompt, <code>MOLTHUB_EVAL_WITH_STORE=1</code> to include live store rules, and <code>MOLTHUB_EVAL_MODEL</code> to pin a model.</p>
 
 <h2>Rules need cases</h2>
-<p>A behavioral rule without a case is an untested instruction. When a run adds or refines a rule, add a case that fails without it, or say why it cannot be tested. <code>/molt/add</code> and <code>/molt/review</code> enforce the check, and the nightly run tells you whether the rule helped.</p>
+<p>A behavioral rule without a case is an untested instruction. When a run adds or refines a rule, add a case that fails without it, or say why it cannot be tested. <code>/molthub/add</code> and <code>/molthub/review</code> enforce the check, and the nightly run tells you whether the rule helped.</p>
 
 <h2>Nightly CI</h2>
 <p>The <code>Behavior Evals</code> workflow runs at 06:00 UTC and on demand. It runs the latest tag as the baseline and the working tree as the current prompt, then fails only when a skill regresses or a transport error appears. It calls the OpenCode Zen API with the OIDC exchange, so the runner needs no signed-in CLI. Comparison and raw results go to the job summary and a 30-day artifact.</p>
 
 <h2>Requirements</h2>
-<p>Node with <code>npx</code>, and an OpenCode model (local CLI, or <code>OPENCODE_API_KEY</code> plus <code>MOLT_EVAL_MODEL</code> for the HTTP transport). <code>python3 scripts/test_eval_suites.py</code> validates the YAML without a model and runs in CI. Every skill needs at least two cases; start from <code>_template.yaml</code>.</p>
+<p>Node with <code>npx</code>, and an OpenCode model (local CLI, or <code>OPENCODE_API_KEY</code> plus <code>MOLTHUB_EVAL_MODEL</code> for the HTTP transport). <code>python3 scripts/test_eval_suites.py</code> validates the YAML without a model and runs in CI. Every skill needs at least two cases; start from <code>_template.yaml</code>.</p>
 """,
     },
 }
@@ -439,8 +441,8 @@ next: review one stuck skill and write one evidence-backed change.</code></pre>
 # One entry per command drives every listing: the docs pages, the commands
 # index, the README and install.md tables, llms.txt, the sitemap, and the
 # homepage grid. Add a PAGES entry, a summary, and an icon; run this script.
-MARK_START = "<!-- molt:commands:start -->"
-MARK_END = "<!-- molt:commands:end -->"
+MARK_START = "<!-- molthub:commands:start -->"
+MARK_END = "<!-- molthub:commands:end -->"
 
 SUMMARIES = {'inspect': 'List skills, rule counts, topics, confidence, and flags. Add <code>--open</code> to '
             'open the store in the browser.',
@@ -547,7 +549,7 @@ def render_items() -> str:
     lines = []
     for name, summary in ((n, SUMMARIES[n]) for n in PAGES):
         lines.append(
-            f'    <li><a href="/molt/docs/commands/{name}/">{name}</a>'
+            f'    <li><a href="/molthub/docs/commands/{name}/">{name}</a>'
             f"<p>{summary}</p></li>"
         )
     return "\n".join(lines)
@@ -579,7 +581,7 @@ def render_llms_list() -> str:
         text = plain(SUMMARIES[name])
         text = text[0].lower() + text[1:]
         lines.append(
-            f"- [{name}](https://elpic.github.io/molt/docs/commands/{name}/): {text}"
+            f"- [{name}](https://getmolthub.dev/docs/commands/{name}/): {text}"
         )
     return "\n".join(lines)
 
@@ -589,7 +591,7 @@ def render_sitemap() -> str:
     for name in PAGES:
         blocks.append(
             "  <url>\n"
-            f"    <loc>https://elpic.github.io/molt/docs/commands/{name}/</loc>\n"
+            f"    <loc>https://getmolthub.dev/docs/commands/{name}/</loc>\n"
             f"    <lastmod>{DATE}</lastmod>\n"
             "    <changefreq>monthly</changefreq>\n"
             "    <priority>0.7</priority>\n"
@@ -602,11 +604,11 @@ def render_home_cards() -> str:
     cards = []
     for name in PAGES:
         cards.append(
-            f'<a href="/molt/docs/commands/{name}/" class="group rounded-xl border '
+            f'<a href="/molthub/docs/commands/{name}/" class="group rounded-xl border '
             'border-border bg-card p-6 transition-colors hover:border-primary/40">'
             '<div class="flex items-center justify-between">'
             f"{ICONS[name]}{ARROW}</div>"
-            f'<h3 class="mt-5 font-mono text-base font-semibold">/molt/{name}</h3>'
+            f'<h3 class="mt-5 font-mono text-base font-semibold">/molthub/{name}</h3>'
             f'<p class="mt-2 text-sm leading-relaxed text-muted-foreground">'
             f"{SUMMARIES[name]}</p></a>"
         )
@@ -628,7 +630,7 @@ def build_docs_index() -> None:
     n = len(PAGES)
     values = {
         "DESCRIPTION": (
-            f"{count_word(n)} molt commands for reading, writing, reviewing, and "
+            f"{count_word(n)} molthub commands for reading, writing, reviewing, and "
             "syncing the shared rule store. Prompt files, not a runtime."
         ),
         "LEDE": (
@@ -676,6 +678,11 @@ def main() -> None:
     write_between("llms.txt", render_llms_list())
     write_between("sitemap.xml", render_sitemap())
     write_between("index.html", render_home_cards())
+    relativize_paths(
+        [ROOT / "index.html", ROOT / "docs" / "commands" / "index.html"]
+        + [ROOT / "docs" / "commands" / name / "index.html" for name in PAGES],
+        ROOT,
+    )
 
 
 if __name__ == "__main__":

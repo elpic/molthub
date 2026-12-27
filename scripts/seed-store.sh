@@ -14,17 +14,17 @@
 # README.md and no topic index. --skeleton omits the seed rules and leaves an
 # empty rules list, for `--no-seed` installs.
 #
-# The store id falls back to MOLT_STORE, then to the STORE: line in harness
+# The store id falls back to MOLTHUB_STORE, then to the STORE: line in harness
 # memory. Prefixes come from `prefix:` in SKILL.md frontmatter.
 
 set -euo pipefail
 shopt -s nullglob
 
-PACK="${MOLT_DIR:-$HOME/.molt}"
-LOCAL="${MOLT_LOCAL_DIR:-$HOME/.molt-local}"
+PACK="${MOLTHUB_DIR:-$HOME/.molthub}"
+LOCAL="${MOLTHUB_LOCAL_DIR:-$HOME/.molthub-local}"
 TODAY=$(date +%Y-%m-%d)
 
-STORE_SPEC="${MOLT_STORE:-}"
+STORE_SPEC="${MOLTHUB_STORE:-}"
 ONLY=""
 RESEED=0
 OUT_DIR=""
@@ -35,7 +35,7 @@ WORK=""
 say() { printf '%s\n' "$*"; }
 
 store() {
-  MOLT_STORE="$STORE_SPEC" bash "$PACK/scripts/store.sh" "$@"
+  MOLTHUB_STORE="$STORE_SPEC" bash "$PACK/scripts/store.sh" "$@"
 }
 
 usage() {
@@ -77,13 +77,13 @@ prefix_for() {
 
 readme_body() {
   cat <<'EOF'
-# molt
+# molthub
 
-This gist is the shared rule store for molt. It holds one `rules-<skill>.yml`
+This gist is the shared rule store for molthub. It holds one `rules-<skill>.yml`
 file per skill, topic knowledge in `topic-<slug>.md`, and `topics.yml` once a
 topic exists.
 
-Schema: https://github.com/elpic/molt/blob/main/protocol/rules-format.md
+Schema: https://github.com/elpic/molthub/blob/main/protocol/rules-format.md
 
 The gist is unlisted, not private. Do not store secrets or confidential detail.
 EOF
@@ -111,7 +111,7 @@ seed_rules() {
     END { if (item != "") print item }
   ' "$skill_md" > "$seeds"
   {
-    printf '# molt, one file per skill. Schema: protocol/rules-format.md\n'
+    printf '# molthub, one file per skill. Schema: protocol/rules-format.md\n'
     printf 'version: 1\n'
     printf 'skill: %s\n' "$skill"
     printf 'prefix: %s\n' "$prefix"
@@ -199,7 +199,7 @@ render_all() {
   local out_dir="$1" root dir skill out rendered=0
   mkdir -p "$out_dir"
   if [ -z "$ONLY" ]; then
-    readme_body > "$out_dir/molt.md"
+    readme_body > "$out_dir/molthub.md"
   fi
   for root in "$PACK/skills" "$LOCAL/skills"; do
     [ -d "$root" ] || continue
@@ -236,10 +236,10 @@ main() {
 
   local added=0 kept=0 replaced=0
 
-  if [ -z "$ONLY" ] && ! has_file "$files" "molt.md"; then
-    readme_body > "$WORK/molt.md"
-    write_file "molt.md" "$WORK/molt.md"
-    report "add molt.md" "added molt.md"
+  if [ -z "$ONLY" ] && ! has_file "$files" "molthub.md"; then
+    readme_body > "$WORK/molthub.md"
+    write_file "molthub.md" "$WORK/molthub.md"
+    report "add molthub.md" "added molthub.md"
     added=$((added + 1))
   fi
 

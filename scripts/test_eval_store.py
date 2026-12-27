@@ -225,7 +225,7 @@ def test_memory_cli() -> None:
         state = Path(work) / "memory.json"
         store.save(state)
         env = os.environ.copy()
-        env["MOLT_MEMORY_STATE"] = str(state)
+        env["MOLTHUB_MEMORY_STATE"] = str(state)
         env["PYTHONPATH"] = str(Path(__file__).resolve().parent)
         result = subprocess.run(
             [
@@ -252,7 +252,7 @@ def test_memory_cli() -> None:
             ["bash", str(Path(__file__).resolve().parent / "store.sh"), "history", "--format", "tsv"],
             text=True,
             capture_output=True,
-            env={**env, "MOLT_STORE": f"cmd {sys.executable} {Path(__file__).resolve().parent / 'backend_memory.py'}"},
+            env={**env, "MOLTHUB_STORE": f"cmd {sys.executable} {Path(__file__).resolve().parent / 'backend_memory.py'}"},
             check=False,
         )
         check(history.returncode == 0, history.stderr)

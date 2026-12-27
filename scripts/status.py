@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""One compact molt status: version, update state, store, skills, stale rules.
+"""One compact molthub status: version, update state, store, skills, stale rules.
 
-Used by `commands/molt/doctor.md` and by the installer summary. It is read-only
+Used by `commands/molthub/doctor.md` and by the installer summary. It is read-only
 and offline: it reports what the local pack and the store cache know, not a
 fresh fetch. Run the installer to update.
 
@@ -20,9 +20,9 @@ from datetime import date, timedelta
 from pathlib import Path
 
 HOME = Path.home()
-PACK = Path(os.environ.get("MOLT_DIR", HOME / ".molt"))
-LOCAL = Path(os.environ.get("MOLT_LOCAL_DIR", HOME / ".molt-local"))
-CACHE = Path(os.environ.get("MOLT_CACHE_DIR", HOME / ".cache" / "molt"))
+PACK = Path(os.environ.get("MOLTHUB_DIR", HOME / ".molthub"))
+LOCAL = Path(os.environ.get("MOLTHUB_LOCAL_DIR", HOME / ".molthub-local"))
+CACHE = Path(os.environ.get("MOLTHUB_CACHE_DIR", HOME / ".cache" / "molthub"))
 MEMORY = [
     Path(os.environ.get("CLAUDE_CONFIG_DIR", HOME / ".claude")) / "CLAUDE.md",
     Path(os.environ.get("OPENCODE_CONFIG_DIR", HOME / ".config" / "opencode")) / "AGENTS.md",
@@ -128,7 +128,7 @@ def stale(spec: str, names: list[str], days: int) -> tuple[list[dict], bool]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Show molt version, store, and stale rules.")
+    parser = argparse.ArgumentParser(description="Show molthub version, store, and stale rules.")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--stale-days", type=int, default=30)
     args = parser.parse_args()
@@ -150,14 +150,14 @@ def main() -> int:
         print(json.dumps(payload, indent=2))
         return 0
 
-    print(f"molt {payload['version']} · {payload['skills']} skills")
+    print(f"molthub {payload['version']} · {payload['skills']} skills")
     print(f"store {payload['store']}" + ("" if payload["store_cached"] else " · cache not available"))
     if payload["behind"] is None:
         print("update unknown (run git fetch, or reinstall)")
     elif payload["behind"] == 0:
         print("update up to date")
     else:
-        print(f"update {payload['behind']} commit(s) behind; run ~/.molt/install.sh")
+        print(f"update {payload['behind']} commit(s) behind; run ~/.molthub/install.sh")
     if stale_rows:
         detail = "; ".join(
             f"{row['skill']} ({row['updated']}, {row['age_days']}d)" for row in stale_rows

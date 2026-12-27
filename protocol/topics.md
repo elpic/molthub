@@ -10,7 +10,7 @@ simple:
 
 ```text
 gist <id>/
-├── molt.md                       # store README
+├── molthub.md                       # store README
 ├── rules-planning.yml                     # skill rules
 ├── rules-debugging.yml
 ├── ...

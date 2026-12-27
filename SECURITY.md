@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report privately through GitHub's
-[security advisory](https://github.com/elpic/molt/security/advisories/new) form.
+[security advisory](https://github.com/elpic/molthub/security/advisories/new) form.
 Do not open a public issue for an exploitable problem.
 
 Include the version, the command, and the smallest reproduction you can. This is

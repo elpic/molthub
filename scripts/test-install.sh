@@ -10,7 +10,7 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 BASH_BIN="${BASH_BIN:-/bin/bash}"
-WORK=$(mktemp -d "${TMPDIR:-/tmp}/molt-test.XXXXXX")
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/molthub-test.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 
 fail() {
@@ -118,13 +118,13 @@ write_memory() {
   mkdir -p "$dir"
   {
     printf '# memory\n\n'
-    printf '<!-- molt:config:start -->\n'
+    printf '<!-- molthub:config:start -->\n'
     printf 'STORE: gist %s\n' "$store"
-    printf '<!-- molt:config:end -->\n'
+    printf '<!-- molthub:config:end -->\n'
     if [ -n "$unsynced" ]; then
-      printf '\n<!-- molt:debugging:start -->\n'
+      printf '\n<!-- molthub:debugging:start -->\n'
       printf 'unsynced: true\n'
-      printf '<!-- molt:debugging:end -->\n'
+      printf '<!-- molthub:debugging:end -->\n'
     fi
   } > "$dir/CLAUDE.md"
 }
@@ -138,8 +138,8 @@ run_install() {
     FAKE_GIST_DIR="${FAKE_GIST_DIR:-}" \
     FAKE_GH_SEED_FAIL="${FAKE_GH_SEED_FAIL:-0}" \
     PATH="$home/bin:$PATH" \
-    MOLT_DIR="$pack" \
-    MOLT_LOCAL_DIR="$home/local" \
+    MOLTHUB_DIR="$pack" \
+    MOLTHUB_LOCAL_DIR="$home/local" \
     CLAUDE_CONFIG_DIR="$home/claude" \
     OPENCODE_CONFIG_DIR="$home/opencode" \
     "$BASH_BIN" "$pack/install.sh" "$@" >"$out" 2>&1
@@ -162,14 +162,14 @@ test_default_install() {
     fail "empty argument array broke the bootstrap re-exec"
   fi
   grep -q 'reusing store' "$out" || fail "store was not reused"
-  grep -q 'unsynced molt blocks' "$out" || fail "unsynced queue was not reported"
+  grep -q 'unsynced molthub blocks' "$out" || fail "unsynced queue was not reported"
   grep -q 'seeding did not finish' "$out" || fail "failed seeding was not tolerated"
   grep -q '^STORE: gist deadbeef' "$home/claude/CLAUDE.md" || fail "store pointer changed"
   [ -L "$home/claude/skills/debugging" ] || fail "Claude skill link missing"
   [ -L "$home/opencode/skills/debugging" ] || fail "OpenCode skill link missing"
-  [ -L "$home/claude/commands/molt/sync.md" ] || fail "Claude sync command missing"
-  [ -L "$home/opencode/commands/molt/sync.md" ] || fail "OpenCode sync command missing"
-  [ -L "$home/opencode/plugins/molt-status" ] || fail "OpenCode status plugin link missing"
+  [ -L "$home/claude/commands/molthub/sync.md" ] || fail "Claude sync command missing"
+  [ -L "$home/opencode/commands/molthub/sync.md" ] || fail "OpenCode sync command missing"
+  [ -L "$home/opencode/plugins/molthub-status" ] || fail "OpenCode status plugin link missing"
   FAKE_GH_MODE=fail
   FAKE_GH_SEED_FAIL=0
   ok "default install, store reuse, links, unsynced reporting, and seed failure"
@@ -193,12 +193,12 @@ test_new_store_holds_only_skill_files() {
     cat "$log" >&2
     fail "the new store was created with README.md or index.md"
   fi
-  grep -q 'molt.md' "$log" || fail "the new store was created without molt.md"
+  grep -q 'molthub.md' "$log" || fail "the new store was created without molthub.md"
   grep -q 'rules-planning.yml' "$log" || fail "the new store was not created from skill files"
   grep -q '^STORE: gist feedfacecafebeef' "$home/claude/CLAUDE.md" || fail "created store id was not recorded"
   FAKE_GH_MODE=fail
   FAKE_GH_LOG=""
-  ok "a new store is created with molt.md and YAML rule files, no README.md or topic index"
+  ok "a new store is created with molthub.md and YAML rule files, no README.md or topic index"
 }
 
 test_dirty_pack_refused() {
@@ -226,7 +226,7 @@ test_file_store() {
     fail "installer exited non-zero with a file store"
   fi
 
-  [ -f "$store/molt.md" ] || fail "file store has no molt.md"
+  [ -f "$store/molthub.md" ] || fail "file store has no molthub.md"
   ls "$store"/rules-*.yml >/dev/null 2>&1 || fail "file store has no rule files"
   grep -q "^STORE: file $store" "$home/claude/CLAUDE.md" || fail "file store pointer is missing"
 
@@ -306,7 +306,7 @@ test_flags_survive_reexec() {
     fail "installer exited non-zero with flags"
   fi
   [ ! -e "$home/claude/skills" ] || fail "--no-claude was lost across the re-exec"
-  [ ! -e "$home/opencode/commands/molt" ] || fail "--no-commands was lost across the re-exec"
+  [ ! -e "$home/opencode/commands/molthub" ] || fail "--no-commands was lost across the re-exec"
   [ -L "$home/opencode/skills/debugging" ] || fail "OpenCode skill link missing"
   grep -q '^STORE: gist deadbeef' "$home/opencode/AGENTS.md" || fail "--store was lost across the re-exec"
   ok "flags survive the bootstrap re-exec"
@@ -350,7 +350,7 @@ rules:
       - date: 2026-12-01
         note: learned in a real run
 YAML
-  printf 'molt store\n' > "$gist/molt.md"
+  printf 'molthub store\n' > "$gist/molthub.md"
   : > "$log"
 
   FAKE_GH_MODE=auth-ok
@@ -375,7 +375,7 @@ YAML
   write_memory "$home2/claude" deadbeef
   mkdir -p "$gist2"
   printf '# planning rules\n\n- a learned planning rule\n' > "$gist2/planning.md"
-  printf 'molt store\n' > "$gist2/molt.md"
+  printf 'molthub store\n' > "$gist2/molthub.md"
   : > "$log2"
 
   FAKE_GH_MODE=auth-ok
@@ -401,7 +401,7 @@ YAML
   write_memory "$home3/claude" deadbeef
   mkdir -p "$gist3"
   printf 'version: 1\nskill: planning\nrules:\n  - id: PL7\n    status: active\n' > "$gist3/planning.yml"
-  printf 'molt store\n' > "$gist3/molt.md"
+  printf 'molthub store\n' > "$gist3/molthub.md"
   : > "$log3"
 
   FAKE_GH_MODE=auth-ok

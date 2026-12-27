@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily findability report for elpic.github.io/molt.
+"""Daily findability report for getmolthub.dev.
 
 Uses DataForSEO's Live Google Organic endpoint for a short keyword list.
 Standard library only. Reads credentials from DATAFORSEO_LOGIN and
@@ -23,8 +23,8 @@ from pathlib import Path
 
 API_URL = "https://api.dataforseo.com/v3/serp/google/organic/live/advanced"
 TARGET_HOST = "elpic.github.io"
-TARGET_PATH = "/molt"
-DEFAULT_TARGET = "https://elpic.github.io/molt/"
+TARGET_PATH = "/molthub"
+DEFAULT_TARGET = "https://getmolthub.dev/"
 
 
 def read_keywords(path: Path, limit: int) -> list[str]:
@@ -59,7 +59,7 @@ def _post_task(task: dict) -> dict:
     request.add_header("Authorization", auth_header())
     request.add_header("Content-Type", "application/json")
     request.add_header("Accept", "application/json")
-    request.add_header("User-Agent", "molt-findability/1.0")
+    request.add_header("User-Agent", "molthub-findability/1.0")
 
     data: dict | None = None
     last_error = ""
@@ -170,7 +170,7 @@ def is_target(item: dict) -> bool:
         str(item.get(field) or "")
         for field in ("breadcrumb", "website_name", "url", "domain")
     ).lower()
-    return TARGET_HOST in haystack or (TARGET_PATH in haystack and "molt" in haystack)
+    return TARGET_HOST in haystack or (TARGET_PATH in haystack and "molthub" in haystack)
 
 
 def position_of(items: list[dict]) -> int | None:
@@ -209,18 +209,18 @@ Target: {target}
 ### Page brief
 
 ```text
-Add a new page to the molt site at /{slug}/.
+Add a new page to the molthub site at /{slug}/.
 
 Goal: rank for "{keyword}" and answer the intent behind it.
 
-Keep the existing design system exactly: near-black background, off-white text, Inter, 72px/600 hero with -1.8px tracking, JetBrains Mono for code, thin borders, green/cyan glow, breadcrumb "elpic / molt".
+Keep the existing design system exactly: near-black background, off-white text, Inter, 72px/600 hero with -1.8px tracking, JetBrains Mono for code, thin borders, green/cyan glow, breadcrumb "elpic / molthub".
 
 Requirements:
 * Write a title tag and meta description for "{keyword}".
 * Use an H1 that matches the query.
 * Answer the query in the first 100 words.
 * Add 3 to 5 sections with concrete examples.
-* Link to https://elpic.github.io/molt/ and the protocol docs.
+* Link to https://getmolthub.dev/ and the protocol docs.
 * Cite the sources below. Do not invent statistics.
 * No em dashes.
 

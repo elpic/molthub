@@ -7,7 +7,7 @@
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-WORK=$(mktemp -d "${TMPDIR:-/tmp}/molt-store-test.XXXXXX")
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/molthub-store-test.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 
 fail() {
@@ -82,19 +82,19 @@ test_file_backend() {
   printf 'first\n' > "$store/rules-demo.yml"
   printf 'second\n' > "$WORK/source.yml"
 
-  MOLT_STORE="file $store" bash "$ROOT/scripts/store.sh" backend |
+  MOLTHUB_STORE="file $store" bash "$ROOT/scripts/store.sh" backend |
     grep -qx "file $store" || fail "backend did not report the file backend"
-  MOLT_STORE="file $store" bash "$ROOT/scripts/store.sh" list |
+  MOLTHUB_STORE="file $store" bash "$ROOT/scripts/store.sh" list |
     grep -qx 'rules-demo.yml' || fail "list missed a file"
-  MOLT_STORE="file $store" bash "$ROOT/scripts/store.sh" read rules-demo.yml |
+  MOLTHUB_STORE="file $store" bash "$ROOT/scripts/store.sh" read rules-demo.yml |
     grep -qx 'first' || fail "read returned the wrong content"
-  MOLT_STORE="file $store" bash "$ROOT/scripts/store.sh" write rules-other.yml "$WORK/source.yml"
-  MOLT_STORE="file $store" bash "$ROOT/scripts/store.sh" read rules-other.yml |
+  MOLTHUB_STORE="file $store" bash "$ROOT/scripts/store.sh" write rules-other.yml "$WORK/source.yml"
+  MOLTHUB_STORE="file $store" bash "$ROOT/scripts/store.sh" read rules-other.yml |
     grep -qx 'second' || fail "write did not persist"
-  MOLT_STORE="file $store" bash "$ROOT/scripts/store.sh" delete rules-other.yml
+  MOLTHUB_STORE="file $store" bash "$ROOT/scripts/store.sh" delete rules-other.yml
   [ ! -f "$store/rules-other.yml" ] || fail "delete did not remove the file"
 
-  if MOLT_STORE="file $store" bash "$ROOT/scripts/store.sh" history >/dev/null 2>&1; then
+  if MOLTHUB_STORE="file $store" bash "$ROOT/scripts/store.sh" history >/dev/null 2>&1; then
     fail "history succeeded on a store that is not a git repository"
   else
     [ "$?" = 2 ] || fail "history should exit 2 when unsupported"
@@ -117,11 +117,11 @@ test_file_history() {
   local first
   first=$(git -C "$store" rev-list --max-parents=0 HEAD)
 
-  MOLT_STORE="file $store" bash "$ROOT/scripts/store.sh" history --format tsv > "$WORK/history.tsv"
+  MOLTHUB_STORE="file $store" bash "$ROOT/scripts/store.sh" history --format tsv > "$WORK/history.tsv"
   grep -q 'add DM1' "$WORK/history.tsv" || fail "history missed a revision"
-  MOLT_STORE="file $store" bash "$ROOT/scripts/store.sh" read rules-demo.yml --rev "$first" > "$WORK/old.yml"
+  MOLTHUB_STORE="file $store" bash "$ROOT/scripts/store.sh" read rules-demo.yml --rev "$first" > "$WORK/old.yml"
   grep -q 'rules: \[\]' "$WORK/old.yml" || fail "read --rev returned the current file, not the revision"
-  MOLT_STORE="file $store" bash "$ROOT/scripts/store.sh" history --format text > "$WORK/history.txt"
+  MOLTHUB_STORE="file $store" bash "$ROOT/scripts/store.sh" history --format text > "$WORK/history.txt"
   grep -q 'add DM1' "$WORK/history.txt" || fail "text history missed a revision"
   ok "file backend reads history and revisions from git"
 }
@@ -132,12 +132,12 @@ test_cmd_backend() {
   local spec="cmd python3 $ROOT/scripts/backend-template.py $store"
 
   printf 'version: 1\nrules: []\n' > "$WORK/seed.yml"
-  MOLT_STORE="$spec" bash "$ROOT/scripts/store.sh" write rules-demo.yml "$WORK/seed.yml"
-  MOLT_STORE="$spec" bash "$ROOT/scripts/store.sh" list |
+  MOLTHUB_STORE="$spec" bash "$ROOT/scripts/store.sh" write rules-demo.yml "$WORK/seed.yml"
+  MOLTHUB_STORE="$spec" bash "$ROOT/scripts/store.sh" list |
     grep -qx 'rules-demo.yml' || fail "cmd backend list failed"
-  MOLT_STORE="$spec" bash "$ROOT/scripts/store.sh" read rules-demo.yml |
+  MOLTHUB_STORE="$spec" bash "$ROOT/scripts/store.sh" read rules-demo.yml |
     grep -q 'rules: \[\]' || fail "cmd backend read failed"
-  MOLT_STORE="$spec" bash "$ROOT/scripts/store.sh" delete rules-demo.yml
+  MOLTHUB_STORE="$spec" bash "$ROOT/scripts/store.sh" delete rules-demo.yml
   [ ! -f "$store/rules-demo.yml" ] || fail "cmd backend delete failed"
   ok "cmd backend delegates to a Python program"
 }
@@ -148,9 +148,9 @@ test_discovery() {
   printf 'x\n' > "$store/rules-demo.yml"
   {
     printf '# memory\n\n'
-    printf '<!-- molt:config:start -->\n'
+    printf '<!-- molthub:config:start -->\n'
     printf 'STORE: file %s\n' "$store"
-    printf '<!-- molt:config:end -->\n'
+    printf '<!-- molthub:config:end -->\n'
   } > "$WORK/memory/CLAUDE.md"
 
   CLAUDE_CONFIG_DIR="$WORK/memory" \
@@ -163,7 +163,7 @@ test_gist_backend() {
   local gist="$WORK/gist" repo="$WORK/gist-repo"
   mkdir -p "$gist" "$repo"
   printf 'version: 1\nrules: []\n' > "$gist/rules-demo.yml"
-  printf 'molt\n' > "$gist/molt.md"
+  printf 'molthub\n' > "$gist/molthub.md"
 
   cp -R "$gist/." "$repo/"
   git -C "$repo" init -q
@@ -180,57 +180,57 @@ test_gist_backend() {
 
   local env_path="$WORK/bin:$PATH"
   PATH="$env_path" FAKE_GIST_DIR="$gist" FAKE_GIST_REPO="$repo" \
-    MOLT_STORE="gist abc123" MOLT_CACHE_DIR="$WORK/cache" \
+    MOLTHUB_STORE="gist abc123" MOLTHUB_CACHE_DIR="$WORK/cache" \
     bash "$ROOT/scripts/store.sh" backend |
     grep -qx 'gist abc123' || fail "gist backend was not reported"
   PATH="$env_path" FAKE_GIST_DIR="$gist" FAKE_GIST_REPO="$repo" \
-    MOLT_STORE="gist abc123" MOLT_CACHE_DIR="$WORK/cache" \
+    MOLTHUB_STORE="gist abc123" MOLTHUB_CACHE_DIR="$WORK/cache" \
     bash "$ROOT/scripts/store.sh" list |
-    grep -qx 'molt.md' || fail "gist list missed a file"
+    grep -qx 'molthub.md' || fail "gist list missed a file"
   PATH="$env_path" FAKE_GIST_DIR="$gist" FAKE_GIST_REPO="$repo" \
-    MOLT_STORE="gist abc123" MOLT_CACHE_DIR="$WORK/cache" \
+    MOLTHUB_STORE="gist abc123" MOLTHUB_CACHE_DIR="$WORK/cache" \
     bash "$ROOT/scripts/store.sh" read rules-demo.yml |
     grep -q 'rules: \[\]' || fail "gist read failed"
 
   printf 'version: 1\nrules:\n  - id: DM2\n' > "$WORK/new.yml"
   PATH="$env_path" FAKE_GIST_DIR="$gist" FAKE_GIST_REPO="$repo" \
-    MOLT_STORE="gist abc123" MOLT_CACHE_DIR="$WORK/cache" \
+    MOLTHUB_STORE="gist abc123" MOLTHUB_CACHE_DIR="$WORK/cache" \
     bash "$ROOT/scripts/store.sh" write rules-demo.yml "$WORK/new.yml"
   grep -q 'DM2' "$gist/rules-demo.yml" || fail "gist write did not reach the store"
 
   PATH="$env_path" FAKE_GIST_DIR="$gist" FAKE_GIST_REPO="$repo" \
-    MOLT_STORE="gist abc123" MOLT_CACHE_DIR="$WORK/cache" \
+    MOLTHUB_STORE="gist abc123" MOLTHUB_CACHE_DIR="$WORK/cache" \
     bash "$ROOT/scripts/store.sh" history --format tsv > "$WORK/gist-history.tsv"
   grep -q 'add DM1' "$WORK/gist-history.tsv" || fail "gist history missed a revision"
 
   PATH="$env_path" FAKE_GIST_DIR="$gist" FAKE_GIST_REPO="$repo" \
-    MOLT_STORE="gist abc123" MOLT_CACHE_DIR="$WORK/cache" \
-    bash "$ROOT/scripts/store.sh" delete molt.md
-  [ ! -f "$gist/molt.md" ] || fail "gist delete did not reach the store"
+    MOLTHUB_STORE="gist abc123" MOLTHUB_CACHE_DIR="$WORK/cache" \
+    bash "$ROOT/scripts/store.sh" delete molthub.md
+  [ ! -f "$gist/molthub.md" ] || fail "gist delete did not reach the store"
   ok "gist backend lists, reads, writes, deletes, and reads history"
 }
 
 test_memory_backend() {
   local state="$WORK/memory-store.json"
   local spec="cmd python3 $ROOT/scripts/backend_memory.py"
-  export MOLT_MEMORY_STATE="$state"
+  export MOLTHUB_MEMORY_STATE="$state"
 
   printf 'version: 1\nrules: []\n' > "$WORK/memory.yml"
-  MOLT_STORE="$spec" bash "$ROOT/scripts/store.sh" write rules-demo.yml "$WORK/memory.yml"
+  MOLTHUB_STORE="$spec" bash "$ROOT/scripts/store.sh" write rules-demo.yml "$WORK/memory.yml"
   [ -f "$state" ] || fail "the memory backend did not persist its state file"
-  MOLT_STORE="$spec" bash "$ROOT/scripts/store.sh" list |
+  MOLTHUB_STORE="$spec" bash "$ROOT/scripts/store.sh" list |
     grep -qx 'rules-demo.yml' || fail "memory backend list failed"
-  MOLT_STORE="$spec" bash "$ROOT/scripts/store.sh" read rules-demo.yml |
+  MOLTHUB_STORE="$spec" bash "$ROOT/scripts/store.sh" read rules-demo.yml |
     grep -q 'rules: \[\]' || fail "memory backend read failed"
-  MOLT_STORE="$spec" bash "$ROOT/scripts/store.sh" history --format tsv > "$WORK/memory-history.tsv"
+  MOLTHUB_STORE="$spec" bash "$ROOT/scripts/store.sh" history --format tsv > "$WORK/memory-history.tsv"
   grep -q 'memory: write' "$WORK/memory-history.tsv" || fail "memory backend history failed"
-  MOLT_STORE="$spec" bash "$ROOT/scripts/store.sh" delete rules-demo.yml
-  MOLT_STORE="$spec" bash "$ROOT/scripts/store.sh" list > "$WORK/memory-list.txt"
+  MOLTHUB_STORE="$spec" bash "$ROOT/scripts/store.sh" delete rules-demo.yml
+  MOLTHUB_STORE="$spec" bash "$ROOT/scripts/store.sh" list > "$WORK/memory-list.txt"
   if grep -qx 'rules-demo.yml' "$WORK/memory-list.txt"; then
     fail "memory backend delete failed"
   fi
 
-  unset MOLT_MEMORY_STATE
+  unset MOLTHUB_MEMORY_STATE
   ok "memory backend persists list, read, write, delete, and history across processes"
 }
 

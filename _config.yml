@@ -1,14 +1,20 @@
-# GitHub Pages configuration.
-# The site is a single static page plus the installer script.
-title: molt
+# GitHub Pages configuration (secondary mirror of getmolthub.dev).
+# The canonical site is served by Vercel from the same repository.
+title: molthub
 description: Portable agent skills with one shared, evolving rule gist.
 
-# Do not publish the pack as web pages; only index.html and install.sh are served.
+# Do not publish the pack, scripts, or docs templates as web pages.
 exclude:
   - skills
   - commands
   - protocol
+  - evals
+  - plugins
   - journal
+  - findability
+  - scripts
+  - tests
+  - dist
   - AGENTS.md
   - CLAUDE.md
   - CONTRIBUTING.md
@@ -20,9 +26,7 @@ exclude:
   - CODE_OF_CONDUCT.md
   - SECURITY.md
   - CHANGELOG.md
-  - findability
-  - scripts
-  - tests
+  - vercel.json
   - .github
   - .gitignore
   - .editorconfig

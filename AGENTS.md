@@ -60,7 +60,7 @@ git ls-files 'skills/**/RULES.md' | grep . && echo "rule state must not be commi
 
 ## Commands
 
-`commands/molt/*.md` are static prompts, not code.
+`commands/molthub/*.md` are static prompts, not code.
 
 - One file per command. Shared frontmatter is `description`; add
   `disable-model-invocation: true` so Claude never runs one on its own.
@@ -83,7 +83,7 @@ git ls-files 'skills/**/RULES.md' | grep . && echo "rule state must not be commi
   `history` and `read --rev` for a revision. Unsupported operations exit 2.
 - `scripts/backend-template.py` is the reference implementation to copy.
   `scripts/backend_memory.py` is the in-memory backend for tests: import
-  `MemoryBackend` in process, or set `STORE: cmd` plus `MOLT_MEMORY_STATE` for a
+  `MemoryBackend` in process, or set `STORE: cmd` plus `MOLTHUB_MEMORY_STATE` for a
   cross-process scratch store.
 - Test with `/bin/bash scripts/test-store.sh`; it uses a fake `gh`, a memory
   backend, and no network.
@@ -101,28 +101,28 @@ git ls-files 'skills/**/RULES.md' | grep . && echo "rule state must not be commi
 
 ## Local layer
 
-- `~/.molt-local` is the only place for local edits: `skills/`, `evals/suites/`,
+- `~/.molthub-local` is the only place for local edits: `skills/`, `evals/suites/`,
   `evals/checks.py`, and (later) `plugins/`. It is outside the clone and survives
   updates. See `protocol/local.md`.
-- Never edit `~/.molt` for a personal change. The installer refuses to update a
+- Never edit `~/.molthub` for a personal change. The installer refuses to update a
   dirty pack and points at the local layer. Do not auto-stash a user's edits.
 - Local eval suites use `file://checks.py:<name>` and run with
   `scripts/run-evals.sh --local`; their history is
-  `~/.molt-local/evals/history.jsonl`, separate from the pack's.
+  `~/.molthub-local/evals/history.jsonl`, separate from the pack's.
 - A local skill with a pack name shadows it; the installer links the pack first
   and the local layer second.
 
 ## Visibility and status
 
-- `plugins/opencode/molt-status/` is a TUI plugin that announces every pack skill
-  as `Using molt <skill> — N active, M probation`. It discovers skills from the
-  pack and `.molt-local`; never reintroduce a hardcoded skill list.
+- `plugins/opencode/molthub-status/` is a TUI plugin that announces every pack skill
+  as `Using molthub <skill> — N active, M probation`. It discovers skills from the
+  pack and `.molthub-local`; never reintroduce a hardcoded skill list.
 - The installer links the plugin only when the destination is free. Do not
   overwrite an existing real directory.
 - `scripts/status.py` is the offline status line: version, update state, store,
   skills, and stale rules. `doctor` and the installer use it.
 - Hooks and toasts make state visible; they cannot make a rule evolve. Do not add
-  a hook that fabricates or forces a rule update. Use `molt eval --strict` and
+  a hook that fabricates or forces a rule update. Use `molthub eval --strict` and
   the status stale line to detect stagnation.
 
 ## Eval
@@ -133,8 +133,8 @@ git ls-files 'skills/**/RULES.md' | grep . && echo "rule state must not be commi
   `assert` expectations. `evals/promptfooconfig.yaml` wires them to
   `evals/provider.js`, which runs the skill through OpenCode with tools off.
 - `bash scripts/run-evals.sh` runs the cases and appends a pass-rate summary to
-  `evals/history.jsonl`. Use `MOLT_PROMPT_REF` for a released baseline and
-  `MOLT_EVAL_WITH_STORE=1` to include live rules. It needs Node and a signed-in
+  `evals/history.jsonl`. Use `MOLTHUB_PROMPT_REF` for a released baseline and
+  `MOLTHUB_EVAL_WITH_STORE=1` to include live rules. It needs Node and a signed-in
   model, so it is not a CI check.
 - `scripts/test_eval_suites.py` validates the suites without a model and runs in
   CI. Every skill needs at least two cases; do not loosen an assertion to make a
@@ -142,7 +142,7 @@ git ls-files 'skills/**/RULES.md' | grep . && echo "rule state must not be commi
 - `evals/medium_review.py` is the house Medium bar as Python assertions, shared
   by the medium-post suite and `scripts/compare_medium.py`. Change a threshold
   only with a reason, not to make a draft pass.
-- `scripts/compare_medium.py` runs the molt skill against the extracted current
+- `scripts/compare_medium.py` runs the molthub skill against the extracted current
   writing prompt on the same briefs. It is the evidence for "better", not a
   claim; keep the baseline snapshot honest.
 - A behavioral rule needs a case that fails without it. `add` and `review` ask
@@ -150,8 +150,8 @@ git ls-files 'skills/**/RULES.md' | grep . && echo "rule state must not be commi
 - `.github/workflows/behavior.yml` runs nightly and on demand: latest tag as the
   baseline, working tree as current, fail only on a regression or transport
   error. It uses the OpenCode OIDC exchange and the Zen HTTP API; the model is
-  the `MOLT_EVAL_MODEL` variable or the workflow input.
-- `commands/molt/eval.md` and `commands/molt/evals.md` are the prompt wrappers.
+  the `MOLTHUB_EVAL_MODEL` variable or the workflow input.
+- `commands/molthub/eval.md` and `commands/molthub/evals.md` are the prompt wrappers.
   Neither writes. A stuck skill gets a proposal through `review` or `add`.
 - Test with
   `uv run --no-project --with pyyaml python scripts/test_eval_store.py`.

@@ -3,11 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guides · molt</title>
-<meta name="description" content="Practical guides to agent skills, self-evolving skills, memory, and the harnesses molt supports.">
+<title>Guides · molthub</title>
+<meta name="description" content="Practical guides to agent skills, self-evolving skills, memory, and the harnesses molthub supports.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/">
+<link rel="canonical" href="https://getmolthub.dev/docs/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guides · molthub">
+<meta property="og:description" content="Practical guides to agent skills, self-evolving skills, memory, and the harnesses molthub supports.">
+<meta property="og:url" content="https://getmolthub.dev/docs/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="molthub: self-evolving agent skills that learn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guides · molthub">
+<meta name="twitter:description" content="Practical guides to agent skills, self-evolving skills, memory, and the harnesses molthub supports.">
+<meta name="twitter:image" content="https://getmolthub.dev/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Guides · molthub","url":"https://getmolthub.dev/docs/","description":"Practical guides to agent skills, self-evolving skills, memory, and the harnesses molthub supports.","isPartOf":{"@type":"WebSite","name":"molthub","url":"https://getmolthub.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getmolthub.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getmolthub.dev/docs/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -36,28 +50,37 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><span>guides</span>
-  <nav><a href="/molt/">Home</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../">elpic</a><span>/</span><a href="../">molthub</a><span>/</span><span>guides</span>
+  <nav><a href="../">Home</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">guides</p>
   <h1>Practical guides.</h1>
-  <p class="lede">Agent skills, self-evolving rules, memory, and the harnesses molt supports. Each guide targets one real question and cites its sources.</p>
-  <ul class="guides"><li><a href="/molt/ai-agent-skills/">Agent Skills: Definition, Examples, and How They Work</a><p>Agent skills are reusable capabilities that AI agents load from SKILL.md files to perform specific tasks. Learn how agent skills work, with examples and tooling.</p></li>
-  <li><a href="/molt/agent-skills/">Agent Skills: A Practical Guide for LLM Agents</a><p>Agent skills are reusable instructions, tools, and workflows that LLM agents load on demand. Learn how to write, package, and evolve skills with the molt open protocol.</p></li></ul>
+  <p class="lede">Agent skills, self-evolving rules, memory, and the harnesses molthub supports. Each guide targets one real question and cites its sources.</p>
+  <ul class="guides"><li><a href="../self-evolving-agent-skills/">Self-Evolving Agent Skills: How AI Agents Learn and Improve</a><p>Self-evolving agent skills let AI agents remember what worked, evaluate each run, and persist evidence-backed rules in one shared gist. See how molthub works.</p></li>
+  <li><a href="../ai-agent-skills/">Agent Skills: Definition, Examples, and How They Work</a><p>Agent skills are reusable capabilities that AI agents load from SKILL.md files to perform specific tasks. Learn how agent skills work, with examples and tooling.</p></li>
+  <li><a href="../agent-skills/">Agent Skills: A Practical Guide for LLM Agents</a><p>Agent skills are reusable instructions, tools, and workflows that LLM agents load on demand. Learn how to write, package, and evolve skills with the molthub open protocol.</p></li></ul>
   <h2 class="section">Commands</h2>
   <ul class="guides">
-    <li><a href="/molt/docs/commands/inspect/">inspect</a><p>List skills, rule counts, topics, confidence, and flags. Add <code>--open</code> to open the gist in the browser.</p></li>
-    <li><a href="/molt/docs/commands/add/">add</a><p>Write one rule with dated evidence, then read it back and prove it persisted.</p></li>
-    <li><a href="/molt/docs/commands/review/">review</a><p>Score one skill and propose confirm, refine, or retire changes before writing.</p></li>
-    <li><a href="/molt/docs/commands/sync/">sync</a><p>Merge unsynced fallback blocks at session start or on demand.</p></li>
-    <li><a href="/molt/docs/commands/doctor/">doctor</a><p>Check the pack, links, store pointer, and gist reachability.</p></li>
-    <li><a href="/molt/docs/commands/new/">new</a><p>Scaffold a local skill without touching the shared pack.</p></li>
+    <li><a href="commands/inspect/">inspect</a><p>List skills, rule counts, topics, confidence, and flags. Add <code>--open</code> to open the gist in the browser.</p></li>
+    <li><a href="commands/add/">add</a><p>Write one rule with dated evidence, then read it back and prove it persisted.</p></li>
+    <li><a href="commands/review/">review</a><p>Score one skill and propose confirm, refine, or retire changes before writing.</p></li>
+    <li><a href="commands/sync/">sync</a><p>Merge unsynced fallback blocks at session start or on demand.</p></li>
+    <li><a href="commands/doctor/">doctor</a><p>Check the pack, links, store pointer, and gist reachability.</p></li>
+    <li><a href="commands/new/">new</a><p>Scaffold a local skill without touching the shared pack.</p></li>
+    <li><a href="commands/history/">history</a><p>Read the store's revisions and the evidence item behind each rule change.</p></li>
+    <li><a href="commands/clear/">clear</a><p>Remove a skill, a topic, the seed-only files, or everything. A versioned backend keeps every revision.</p></li>
+    <li><a href="commands/eval/">eval</a><p>Score whether the store is evolving: evidence, additions, retirements, confidence, stale rules, and topics past review.</p></li>
+    <li><a href="commands/evals/">evals</a><p>Run the YAML behavior cases through promptfoo and OpenCode, with a pass-rate history.</p></li>
   </ul>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../">molthub</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

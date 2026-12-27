@@ -1,6 +1,6 @@
 # Store backends
 
-The store is the small set of files a skill reads and writes: `molt.md`,
+The store is the small set of files a skill reads and writes: `molthub.md`,
 `rules-<skill>.yml`, `topic-<slug>.md`, and `topics.yml`. **Where** those files
 live is a backend, and a backend is replaceable without touching a skill, a
 command, or the rule format.
@@ -22,7 +22,7 @@ STORE: cmd <program> [args...]       # any executable that implements this CLI
 
 `--store` on the installer accepts the same forms, plus `gist:<id>`,
 `file:<path>`, `cmd:<program>`, a full gist URL, and a bare gist id. The installer
-writes the canonical form. `MOLT_STORE` overrides the `STORE:` line for one
+writes the canonical form. `MOLTHUB_STORE` overrides the `STORE:` line for one
 command, which is how the scripts pass a spec down.
 
 ## The client
@@ -66,7 +66,7 @@ Rules:
   checks instead of failing.
 - **No hidden state.** A write is a full-file replace. The caller fetches,
   merges by rule id, writes, and reads back; the backend does not merge.
-- **Names are flat.** A store is one namespace: `molt.md`,
+- **Names are flat.** A store is one namespace: `molthub.md`,
   `rules-<skill>.yml`, `topic-<slug>.md`, `topics.yml`. Reject a name that
   contains a path separator.
 - **History is optional.** With `--format tsv`, print
@@ -80,7 +80,7 @@ Rules:
 the starting point for your own backend. Standard library only.
 
 ```text
-STORE: cmd python3 ~/stores/sqlite-backend.py ~/stores/molt.db
+STORE: cmd python3 ~/stores/sqlite-backend.py ~/stores/molthub.db
 ```
 
 `STORE: cmd` word-splits the command, so keep the program path free of spaces or
@@ -110,7 +110,7 @@ never turn it into a shell command.
 
   ```text
   STORE: cmd python3 <pack>/scripts/backend_memory.py
-  MOLT_MEMORY_STATE=/tmp/molt-memory.json
+  MOLTHUB_MEMORY_STATE=/tmp/molthub-memory.json
   ```
 
   Every invocation loads and saves that file, so `store.sh` works across

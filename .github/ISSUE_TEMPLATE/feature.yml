@@ -13,7 +13,7 @@ body:
     id: proposal
     attributes:
       label: Proposed change
-      description: What should molt do?
+      description: What should molthub do?
     validations:
       required: true
   - type: dropdown

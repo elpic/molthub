@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>molt evals: test prompt behavior with input and expected output</title>
-<meta name="description" content="Use /molt/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.">
+<title>molthub evals: test prompt behavior with input and expected output</title>
+<meta name="description" content="Use /molthub/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://elpic.github.io/molt/docs/commands/evals/">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="canonical" href="https://getmolthub.dev/docs/commands/evals/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="molt evals: test prompt behavior with input and expected output">
-<meta property="og:description" content="Use /molt/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.">
-<meta property="og:url" content="https://elpic.github.io/molt/docs/commands/evals/">
-<meta property="og:image" content="https://elpic.github.io/molt/og.png">
+<meta property="og:title" content="molthub evals: test prompt behavior with input and expected output">
+<meta property="og:description" content="Use /molthub/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/evals/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="molt evals: test prompt behavior with input and expected output">
-<meta name="twitter:description" content="Use /molt/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.">
+<meta name="twitter:title" content="molthub evals: test prompt behavior with input and expected output">
+<meta name="twitter:description" content="Use /molthub/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -51,19 +52,23 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molt evals: test prompt behavior with input and expected output","description":"Use /molt/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molt"},"mainEntityOfPage":"https://elpic.github.io/molt/docs/commands/evals/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub evals: test prompt behavior with input and expected output","description":"Use /molthub/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/evals/"}</script>
+<meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
+<script>if (location.hostname === "getmolthub.dev" || location.hostname.endsWith(".vercel.app")) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); }</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a href="/molt/">elpic</a><span>/</span><a href="/molt/">molt</a><span>/</span><a href="/molt/docs/commands/">commands</a>
-  <nav><a href="/molt/">Home</a><a href="/molt/docs/">Guides</a><a href="https://github.com/elpic/molt/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molt">GitHub</a></nav>
+  <a href="../../../">elpic</a><span>/</span><a href="../../../">molthub</a><span>/</span><a href="../../../docs/commands/">commands</a>
+  <nav><a href="../../../">Home</a><a href="../../../docs/">Guides</a><a href="https://github.com/elpic/molthub/tree/main/protocol">Protocol</a><a href="https://github.com/elpic/molthub">GitHub</a></nav>
 </div></header>
 <main class="wrap">
   <p class="kicker">command</p>
   <h1>evals</h1>
-  <p class="usage">/molt/evals [skill] [--filter-pattern &lt;regex&gt;]</p>
+  <p class="usage">/molthub/evals [skill] [--filter-pattern &lt;regex&gt;]</p>
   <p class="meta">Updated 2026-12-06 · behavior</p>
-  <article><p><code>/molt/evals</code> is the behavioral layer. <code>/molt/eval</code> asks whether the store is moving; <code>/molt/evals</code> asks whether the prompt produces the right behavior for a given input.</p>
+  <article><p><code>/molthub/evals</code> is the behavioral layer. <code>/molthub/eval</code> asks whether the store is moving; <code>/molthub/evals</code> asks whether the prompt produces the right behavior for a given input.</p>
 
 <h2>The case format</h2>
 <p>Cases are plain YAML under <code>evals/suites/&lt;skill&gt;.yaml</code>, run by <a href="https://www.promptfoo.dev/">promptfoo</a>:</p>
@@ -86,19 +91,19 @@
 <p>Every run appends a compact summary to <code>evals/history.jsonl</code>. The report prints pass rate per skill over time, so a prompt change that improves or regresses behavior is visible instead of anecdotal.</p>
 <pre><code>at                   label       ref           debugging  planning  overall
 2026-12-07T12:49:47Z v0.7.0      v0.7.0        2/2        2/2       12/12</code></pre>
-<p>Set <code>MOLT_PROMPT_REF=v0.7.0</code> to run the released prompt, <code>MOLT_EVAL_WITH_STORE=1</code> to include live store rules, and <code>MOLT_EVAL_MODEL</code> to pin a model.</p>
+<p>Set <code>MOLTHUB_PROMPT_REF=v0.7.0</code> to run the released prompt, <code>MOLTHUB_EVAL_WITH_STORE=1</code> to include live store rules, and <code>MOLTHUB_EVAL_MODEL</code> to pin a model.</p>
 
 <h2>Rules need cases</h2>
-<p>A behavioral rule without a case is an untested instruction. When a run adds or refines a rule, add a case that fails without it, or say why it cannot be tested. <code>/molt/add</code> and <code>/molt/review</code> enforce the check, and the nightly run tells you whether the rule helped.</p>
+<p>A behavioral rule without a case is an untested instruction. When a run adds or refines a rule, add a case that fails without it, or say why it cannot be tested. <code>/molthub/add</code> and <code>/molthub/review</code> enforce the check, and the nightly run tells you whether the rule helped.</p>
 
 <h2>Nightly CI</h2>
 <p>The <code>Behavior Evals</code> workflow runs at 06:00 UTC and on demand. It runs the latest tag as the baseline and the working tree as the current prompt, then fails only when a skill regresses or a transport error appears. It calls the OpenCode Zen API with the OIDC exchange, so the runner needs no signed-in CLI. Comparison and raw results go to the job summary and a 30-day artifact.</p>
 
 <h2>Requirements</h2>
-<p>Node with <code>npx</code>, and an OpenCode model (local CLI, or <code>OPENCODE_API_KEY</code> plus <code>MOLT_EVAL_MODEL</code> for the HTTP transport). <code>python3 scripts/test_eval_suites.py</code> validates the YAML without a model and runs in CI. Every skill needs at least two cases; start from <code>_template.yaml</code>.</p></article>
-  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molt/evals [skill] [--filter-pattern &lt;regex&gt;]</code>. Claude Code: <code>/molt:evals [skill] [--filter-pattern &lt;regex&gt;]</code>. Install with <code>curl -fsSL https://elpic.github.io/molt/install.sh | bash</code>.</aside>
-  <p class="more"><a href="/molt/docs/commands/">All commands</a> · <a href="/molt/docs/">Guides</a> · <a href="/molt/">Home</a></p>
+<p>Node with <code>npx</code>, and an OpenCode model (local CLI, or <code>OPENCODE_API_KEY</code> plus <code>MOLTHUB_EVAL_MODEL</code> for the HTTP transport). <code>python3 scripts/test_eval_suites.py</code> validates the YAML without a model and runs in CI. Every skill needs at least two cases; start from <code>_template.yaml</code>.</p></article>
+  <aside class="callout"><strong>Run it.</strong> OpenCode: <code>/molthub/evals [skill] [--filter-pattern &lt;regex&gt;]</code>. Claude Code: <code>/molthub:evals [skill] [--filter-pattern &lt;regex&gt;]</code>. Install with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>.</aside>
+  <p class="more"><a href="../../../docs/commands/">All commands</a> · <a href="../../../docs/">Guides</a> · <a href="../../../">Home</a></p>
 </main>
-<footer class="site"><div class="wrap"><a href="/molt/">molt</a><span>·</span><a href="/molt/docs/">guides</a><span>·</span><a href="https://github.com/elpic/molt">GitHub</a><span>·</span><span>MIT</span></div></footer>
+<footer class="site"><div class="wrap"><a href="../../../">molthub</a><span>·</span><a href="../../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>
 </html>

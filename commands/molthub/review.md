@@ -1,9 +1,9 @@
 ---
-description: Review one molt skill and propose confirm, refine, or retire changes
+description: Review one molthub skill and propose confirm, refine, or retire changes
 disable-model-invocation: true
 ---
 
-Review the molt skill named by $ARGUMENTS.
+Review the molthub skill named by $ARGUMENTS.
 
 1. Read the `STORE:` line, load `rules-<skill>.yml`, and load the topic files it touches from `topics.yml`.
 2. Read `<pack>/skills/<skill>/EVAL.md` and `LEARNING.md` for the success criteria and the learning loop.
