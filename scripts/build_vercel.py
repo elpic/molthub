@@ -69,8 +69,8 @@ def copy_tree(src: Path, dest: Path) -> None:
     shutil.copytree(src, dest, ignore=ignore)
 
 
-def inject_version(path: Path) -> None:
-    """Best-effort latest git tag injection, matching the delivery workflow."""
+def latest_tag() -> str | None:
+    """Return the newest release tag, falling back to ls-remote without tags."""
     try:
         tag = subprocess.check_output(
             ["git", "describe", "--tags", "--abbrev=0"],
@@ -78,8 +78,34 @@ def inject_version(path: Path) -> None:
             text=True,
             stderr=subprocess.DEVNULL,
         ).strip()
+        if tag:
+            return tag
     except (subprocess.CalledProcessError, FileNotFoundError):
-        return
+        pass
+    try:
+        out = subprocess.check_output(
+            ["git", "ls-remote", "--tags", "--refs", "https://github.com/elpic/molthub.git"],
+            cwd=ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
+            timeout=30,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+    tags: list[str] = []
+    for line in out.splitlines():
+        _, _, ref = line.partition("refs/tags/")
+        if re.fullmatch(r"v\d+\.\d+\.\d+", ref):
+            tags.append(ref)
+    if not tags:
+        return None
+    tags.sort(key=lambda t: tuple(int(part) for part in t[1:].split(".")))
+    return tags[-1]
+
+
+def inject_version(path: Path) -> None:
+    """Inject the latest release tag into the version badges."""
+    tag = latest_tag()
     if not tag:
         return
     text = path.read_text(encoding="utf-8")
