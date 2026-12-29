@@ -22,8 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 API_URL = "https://api.dataforseo.com/v3/serp/google/organic/live/advanced"
-TARGET_HOST = "elpic.github.io"
-TARGET_PATH = "/molthub"
+TARGET_HOST = "getmolthub.dev"
 DEFAULT_TARGET = "https://getmolthub.dev/"
 
 
@@ -170,7 +169,7 @@ def is_target(item: dict) -> bool:
         str(item.get(field) or "")
         for field in ("breadcrumb", "website_name", "url", "domain")
     ).lower()
-    return TARGET_HOST in haystack or (TARGET_PATH in haystack and "molthub" in haystack)
+    return TARGET_HOST in haystack
 
 
 def position_of(items: list[dict]) -> int | None:
