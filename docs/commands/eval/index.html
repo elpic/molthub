@@ -4,19 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>molthub eval: prove the store is actually evolving</title>
-<meta name="description" content="Use /molthub/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.">
+<meta name="description" content="Use /molthub/eval to compare the store with its history: evidence, rule changes, confidence movement, stale rules, and topics past review.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
 <link rel="canonical" href="https://getmolthub.dev/docs/commands/eval/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="molthub eval: prove the store is actually evolving">
-<meta property="og:description" content="Use /molthub/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.">
+<meta property="og:description" content="Use /molthub/eval to compare the store with its history: evidence, rule changes, confidence movement, stale rules, and topics past review.">
 <meta property="og:url" content="https://getmolthub.dev/docs/commands/eval/">
 <meta property="og:image" content="https://getmolthub.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="molthub: self-evolving agent skills that learn">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="molthub eval: prove the store is actually evolving">
-<meta name="twitter:description" content="Use /molthub/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.">
+<meta name="twitter:description" content="Use /molthub/eval to compare the store with its history: evidence, rule changes, confidence movement, stale rules, and topics past review.">
+<meta name="twitter:image" content="https://getmolthub.dev/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -56,7 +60,7 @@
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub eval: prove the store is actually evolving","description":"Use /molthub/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/eval/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"molthub eval: prove the store is actually evolving","description":"Use /molthub/eval to compare the store with its history: evidence, rule changes, confidence movement, stale rules, and topics past review.","datePublished":"2026-12-06","dateModified":"2026-12-29","author":{"@type":"Person","name":"elpic"},"publisher":{"@type":"Organization","name":"molthub"},"mainEntityOfPage":"https://getmolthub.dev/docs/commands/eval/"}</script>
 <meta name="google-site-verification" content="X4Wvd2rXtg971gaiF20zp2K6LvzjP2GmTvZpQTiZ_eU">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZNE0BKST0"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-7ZNE0BKST0");</script>
@@ -71,7 +75,7 @@
   <p class="kicker">command</p>
   <h1>eval</h1>
   <p class="usage">/molthub/eval [--since N] [--strict] [--json]</p>
-  <p class="meta">Updated 2026-12-06 · read-only</p>
+  <p class="meta">Updated 2026-12-29 · read-only</p>
   <article><p><code>/molthub/eval</code> answers one question: are these prompts actually learning, or just sitting there? It reads the store and, when the backend has history, compares the current rules with the newest revision at or before the window start.</p>
 
 <h2>What it measures</h2>

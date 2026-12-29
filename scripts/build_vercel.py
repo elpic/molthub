@@ -24,6 +24,7 @@ ROOT_FILES = [
     "llms.txt",
     "og.png",
     "favicon.svg",
+    "404.html",
 ]
 
 PUBLIC_DIRS = [

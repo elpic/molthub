@@ -1,23 +1,23 @@
 [
   {
-    "slug": "self-evolving-agent-skills",
-    "title": "Self-Evolving Agent Skills: How AI Agents Learn and Improve",
-    "description": "Self-evolving agent skills let AI agents remember what worked, evaluate each run, and persist evidence-backed rules in one shared gist. See how molthub works.",
-    "date": "2026-12-27",
-    "keyword": "self-evolving agent skills"
-  },
-  {
     "slug": "ai-agent-skills",
     "title": "Agent Skills: Definition, Examples, and How They Work",
-    "description": "Agent skills are reusable capabilities that AI agents load from SKILL.md files to perform specific tasks. Learn how agent skills work, with examples and tooling.",
-    "date": "2026-12-06",
+    "description": "Agent skills are reusable instructions an AI agent loads on demand. See definitions, examples, how SKILL.md discovery works, and how molthub evolves skills.",
+    "date": "2026-12-29",
     "keyword": "ai agent skills"
   },
   {
     "slug": "agent-skills",
     "title": "Agent Skills: A Practical Guide for LLM Agents",
-    "description": "Agent skills are reusable instructions, tools, and workflows that LLM agents load on demand. Learn how to write, package, and evolve skills with the molthub open protocol.",
-    "date": "2026-12-06",
+    "description": "Learn what agent skills are, how SKILL.md folders load across Claude Code, OpenCode, Codex, and Cursor, and how molthub shares learned rules.",
+    "date": "2026-12-29",
     "keyword": "agent skills"
+  },
+  {
+    "slug": "self-evolving-agent-skills",
+    "title": "Self-Evolving Agent Skills: How AI Agents Learn and Improve",
+    "description": "Self-evolving agent skills let AI agents remember what worked, evaluate each run, and persist evidence-backed rules in one shared gist. See how molthub works.",
+    "date": "2026-12-27",
+    "keyword": "self-evolving agent skills"
   }
 ]

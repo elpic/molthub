@@ -6,35 +6,129 @@
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/install.sh",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
       ]
     },
     {
       "source": "/llms.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
       ]
     },
     {
       "source": "/robots.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
       ]
     },
     {
       "source": "/sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
       ]
     }
   ],
   "redirects": [
-    { "source": "/molt/:path*", "destination": "/:path*", "permanent": true }
+    {
+      "source": "/molt/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/docs",
+      "destination": "/docs/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands",
+      "destination": "/docs/commands/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands/inspect",
+      "destination": "/docs/commands/inspect/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands/add",
+      "destination": "/docs/commands/add/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands/review",
+      "destination": "/docs/commands/review/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands/sync",
+      "destination": "/docs/commands/sync/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands/doctor",
+      "destination": "/docs/commands/doctor/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands/new",
+      "destination": "/docs/commands/new/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands/history",
+      "destination": "/docs/commands/history/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands/clear",
+      "destination": "/docs/commands/clear/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands/eval",
+      "destination": "/docs/commands/eval/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/commands/evals",
+      "destination": "/docs/commands/evals/",
+      "permanent": true
+    },
+    {
+      "source": "/agent-skills",
+      "destination": "/agent-skills/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-agent-skills",
+      "destination": "/ai-agent-skills/",
+      "permanent": true
+    },
+    {
+      "source": "/self-evolving-agent-skills",
+      "destination": "/self-evolving-agent-skills/",
+      "permanent": true
+    }
   ]
 }

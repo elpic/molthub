@@ -8,12 +8,14 @@ and writes docs/commands/<name>/index.html. Standard library only.
 from __future__ import annotations
 
 import html
+import json
 import re
 from pathlib import Path
 
 from site_links import relativize_paths
 
-DATE = "2026-12-06"
+PUBLISHED = "2026-12-06"
+DATE = "2026-12-29"
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "docs" / "command-template.html"
 
@@ -349,7 +351,7 @@ a3a3b1f  2026-12-06 14:05  debugging: seed from SKILL.md
     },
     "eval": {
         "title": "molthub eval: prove the store is actually evolving",
-        "description": "Use /molthub/eval to compare the store with its history: evidence added, rules added or retired, confidence moved, stale rules, and topics past review. --strict fails when a skill stalls.",
+        "description": "Use /molthub/eval to compare the store with its history: evidence, rule changes, confidence movement, stale rules, and topics past review.",
         "tag": "read-only",
         "command": "/molthub/eval [--since N] [--strict] [--json]",
         "claude": "/molthub:eval [--since N] [--strict] [--json]",
@@ -393,8 +395,8 @@ next: review one stuck skill and write one evidence-backed change.</code></pre>
 """,
     },
     "evals": {
-        "title": "molthub evals: test prompt behavior with input and expected output",
-        "description": "Use /molthub/evals to run the YAML behavior cases through promptfoo and OpenCode. Every case names an input and the output it expects, and each run is appended to a pass-rate history.",
+        "title": "molthub evals: YAML behavior cases for agent skills",
+        "description": "Use /molthub/evals to run YAML behavior cases with promptfoo and OpenCode. Each case defines an input and expected output; runs append to a pass-rate history.",
         "tag": "behavior",
         "command": "/molthub/evals [skill] [--filter-pattern <regex>]",
         "claude": "/molthub:evals [skill] [--filter-pattern <regex>]",
@@ -628,16 +630,53 @@ def write_between(rel: str, body: str) -> None:
 def build_docs_index() -> None:
     template = (ROOT / "docs" / "commands-index-template.html").read_text(encoding="utf-8")
     n = len(PAGES)
+    description = (
+        f"{count_word(n)} molthub commands for reading, writing, reviewing, and "
+        "syncing the shared rule store. Prompt files, not a runtime."
+    )
+    base = "https://getmolthub.dev"
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "name": "Molthub commands",
+                "url": f"{base}/docs/commands/",
+                "description": description,
+                "isPartOf": {"@type": "WebSite", "name": "molthub", "url": f"{base}/"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{base}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"{base}/docs/"},
+                    {"@type": "ListItem", "position": 3, "name": "Commands", "item": f"{base}/docs/commands/"},
+                ],
+            },
+            {
+                "@type": "ItemList",
+                "name": "molthub commands",
+                "numberOfItems": n,
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": i,
+                        "name": name,
+                        "url": f"{base}/docs/commands/{name}/",
+                    }
+                    for i, name in enumerate(PAGES, 1)
+                ],
+            },
+        ],
+    }
     values = {
-        "DESCRIPTION": (
-            f"{count_word(n)} molthub commands for reading, writing, reviewing, and "
-            "syncing the shared rule store. Prompt files, not a runtime."
-        ),
+        "DESCRIPTION": description,
         "LEDE": (
             f"{count_word(n)} prompt files for the shared rule store. They use the "
             "GitHub CLI you already have and do not run a server."
         ),
         "ITEMS": render_items(),
+        "JSONLD": json.dumps(jsonld, ensure_ascii=False, separators=(",", ":")),
     }
     out = template
     for key, value in values.items():
@@ -658,6 +697,7 @@ def main() -> None:
             "DESCRIPTION": html.escape(page["description"]),
             "SLUG": slug,
             "DATE": DATE,
+            "PUBLISHED": PUBLISHED,
             "TAG": html.escape(page["tag"]),
             "H1": html.escape(name),
             "COMMAND": html.escape(page["command"]),

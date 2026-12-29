@@ -3,12 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commands · molthub</title>
+<title>Molthub commands — inspect, add, review, sync & eval</title>
 <meta name="description" content="Ten molthub commands for reading, writing, reviewing, and syncing the shared rule store. Prompt files, not a runtime.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="canonical" href="https://getmolthub.dev/docs/commands/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Molthub commands — inspect, add, review, sync & eval">
+<meta property="og:description" content="Ten molthub commands for reading, writing, reviewing, and syncing the shared rule store. Prompt files, not a runtime.">
+<meta property="og:url" content="https://getmolthub.dev/docs/commands/">
+<meta property="og:image" content="https://getmolthub.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="molthub: self-evolving agent skills that learn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Molthub commands — inspect, add, review, sync & eval">
+<meta name="twitter:description" content="Ten molthub commands for reading, writing, reviewing, and syncing the shared rule store. Prompt files, not a runtime.">
+<meta name="twitter:image" content="https://getmolthub.dev/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Molthub commands","url":"https://getmolthub.dev/docs/commands/","description":"Ten molthub commands for reading, writing, reviewing, and syncing the shared rule store. Prompt files, not a runtime.","isPartOf":{"@type":"WebSite","name":"molthub","url":"https://getmolthub.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getmolthub.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getmolthub.dev/docs/"},{"@type":"ListItem","position":3,"name":"Commands","item":"https://getmolthub.dev/docs/commands/"}]},{"@type":"ItemList","name":"molthub commands","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"inspect","url":"https://getmolthub.dev/docs/commands/inspect/"},{"@type":"ListItem","position":2,"name":"add","url":"https://getmolthub.dev/docs/commands/add/"},{"@type":"ListItem","position":3,"name":"review","url":"https://getmolthub.dev/docs/commands/review/"},{"@type":"ListItem","position":4,"name":"sync","url":"https://getmolthub.dev/docs/commands/sync/"},{"@type":"ListItem","position":5,"name":"doctor","url":"https://getmolthub.dev/docs/commands/doctor/"},{"@type":"ListItem","position":6,"name":"new","url":"https://getmolthub.dev/docs/commands/new/"},{"@type":"ListItem","position":7,"name":"history","url":"https://getmolthub.dev/docs/commands/history/"},{"@type":"ListItem","position":8,"name":"clear","url":"https://getmolthub.dev/docs/commands/clear/"},{"@type":"ListItem","position":9,"name":"eval","url":"https://getmolthub.dev/docs/commands/eval/"},{"@type":"ListItem","position":10,"name":"evals","url":"https://getmolthub.dev/docs/commands/evals/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -37,6 +50,7 @@
   .guides a{font-size:20px;font-weight:600;color:var(--text)}
   .guides a:hover{color:var(--accent)}
   .guides p{margin:6px 0 0;color:var(--muted);font-size:14px}
+  .about p{color:#d7dbe3;margin:0 0 16px}
   footer.site{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;color:var(--muted);font:12px var(--mono)}
   footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap}
 </style>
@@ -66,6 +80,12 @@
     <li><a href="../../docs/commands/eval/">eval</a><p>Score whether the store is evolving: evidence, additions, retirements, confidence, stale rules, and topics past review. <code>--strict</code> fails when a skill stalls.</p></li>
     <li><a href="../../docs/commands/evals/">evals</a><p>Run the YAML behavior cases: input plus expected output, through promptfoo and OpenCode, with a pass-rate history that shows whether prompts improved.</p></li>
   </ul>
+  <div class="about">
+    <h2 class="section">How commands work</h2>
+    <p>Each command is a prompt file in <code>commands/molthub/</code>, linked into Claude Code and OpenCode by the installer. They are instructions for the agent, not a CLI binary or a server process.</p>
+    <p>Commands read and write the shared store through <code>scripts/store.sh</code>, which resolves the gist, directory, or command backend configured on the <code>STORE:</code> line in harness memory. Nothing is written until the command reads the file back to confirm the change.</p>
+    <p>Install molthub first with <code>curl -fsSL https://getmolthub.dev/install.sh | bash</code>. After that, run <code>/molthub/inspect</code> to see the store, <code>/molthub/add</code> or <code>/molthub/review</code> to change rules, and <code>/molthub/sync</code> to merge offline fallback blocks.</p>
+  </div>
 </main>
 <footer class="site"><div class="wrap"><a href="../../">molthub</a><span>·</span><a href="../../docs/">guides</a><span>·</span><a href="https://github.com/elpic/molthub">GitHub</a><span>·</span><span>MIT</span></div></footer>
 </body>

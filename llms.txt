@@ -4,8 +4,11 @@
 
 ## Pages
 
+- [Home](https://getmolthub.dev/): Install molthub and read about the recall-act-evaluate-persist loop, seven bundled skills, harness setup, topic files, and guardrails.
+- [Guides](https://getmolthub.dev/docs/): Index of practical guides to agent skills, self-evolving rules, memory, and the harnesses molthub supports.
+- [Agent skills guide](https://getmolthub.dev/agent-skills/): How agent skills are structured, loaded by harnesses, and improved with a shared rule store.
+- [AI agent skills guide](https://getmolthub.dev/ai-agent-skills/): Definition, concrete examples, discovery and loading, and how to build portable agent skills with molthub.
 - [Self-evolving agent skills](https://getmolthub.dev/self-evolving-agent-skills/): How self-evolving agent skills work — recall, act, evaluate, persist, shared rule store, evidence, and guardrails.
-- [Home](/): Install molthub and read about the recall-act-evaluate-persist loop, seven bundled skills, harness setup, topic files, and guardrails.
 
 ## Documentation
 
